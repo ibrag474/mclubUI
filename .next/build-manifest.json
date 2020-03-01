@@ -1,42 +1,29 @@
 {
-  "devFiles": [],
+  "devFiles": [
+    "static/development/dll/dll_9814ef4e1ae322003944.js",
+    "static/development/dll/dll_9814ef4e1ae322003944.js.map"
+  ],
   "pages": {
-    "/": [
-      "static/runtime/webpack-91b117697e716c22a78b.js",
-      "static/chunks/framework.ad13eced0f07a9df2bbe.js",
-      "static/chunks/commons.c28bac984b597bbefc5b.js",
-      "static/chunks/a4281ef9f108e97b5629e6770793b40836d79f59.f49c6309a6eff0b7082d.js",
-      "static/runtime/main-10ea0cc63cccb7e1fb99.js"
-    ],
     "/_app": [
-      "static/runtime/webpack-91b117697e716c22a78b.js",
-      "static/chunks/framework.ad13eced0f07a9df2bbe.js",
-      "static/chunks/commons.c28bac984b597bbefc5b.js",
-      "static/chunks/a4281ef9f108e97b5629e6770793b40836d79f59.f49c6309a6eff0b7082d.js",
-      "static/runtime/main-10ea0cc63cccb7e1fb99.js",
-      "static/dPnYL3o6wXinxwjbMti3G/_buildManifest.js"
+      "static/runtime/webpack.js",
+      "static/runtime/main.js",
+      "static/development/_buildManifest.js"
     ],
     "/_error": [
-      "static/runtime/webpack-91b117697e716c22a78b.js",
-      "static/chunks/framework.ad13eced0f07a9df2bbe.js",
-      "static/chunks/commons.c28bac984b597bbefc5b.js",
-      "static/runtime/main-10ea0cc63cccb7e1fb99.js"
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ],
     "/_polyfills": [
-      "static/runtime/polyfills-ca767adcfe74e5592607.js"
+      "static/runtime/polyfills.js",
+      "static/runtime/polyfills.js.map"
     ],
-    "/about": [
-      "static/runtime/webpack-91b117697e716c22a78b.js",
-      "static/chunks/framework.ad13eced0f07a9df2bbe.js",
-      "static/chunks/commons.c28bac984b597bbefc5b.js",
-      "static/runtime/main-10ea0cc63cccb7e1fb99.js"
+    "/login": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ],
-    "/index": [
-      "static/runtime/webpack-91b117697e716c22a78b.js",
-      "static/chunks/framework.ad13eced0f07a9df2bbe.js",
-      "static/chunks/commons.c28bac984b597bbefc5b.js",
-      "static/chunks/a4281ef9f108e97b5629e6770793b40836d79f59.f49c6309a6eff0b7082d.js",
-      "static/runtime/main-10ea0cc63cccb7e1fb99.js"
+    "/register": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ]
   }
 }
