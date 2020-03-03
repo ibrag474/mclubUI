@@ -1,7 +1,7 @@
 module.exports =
 /******/ (function(modules) { // webpackBootstrap
 /******/ 	// The module cache
-/******/ 	var installedModules = require('../../../ssr-module-cache.js');
+/******/ 	var installedModules = require('../../../../ssr-module-cache.js');
 /******/
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
@@ -88,10 +88,44 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 5);
+/******/ 	return __webpack_require__(__webpack_require__.s = 4);
 /******/ })
 /************************************************************************/
 /******/ ({
+
+/***/ "./api/advertsAPI.js":
+/*!***************************!*\
+  !*** ./api/advertsAPI.js ***!
+  \***************************/
+/*! exports provided: searchAdverts, getMyAdverts */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "searchAdverts", function() { return searchAdverts; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getMyAdverts", function() { return getMyAdverts; });
+/* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
+
+
+function searchAdverts(query, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/search', {
+    params: {
+      query: query
+    }
+  }).then(res => {
+    callback(res.data.adverts);
+  });
+}
+
+function getMyAdverts(callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/my').then(res => {
+    callback(res.data.adverts);
+  });
+}
+
+
+
+/***/ }),
 
 /***/ "./api/api.js":
 /*!********************!*\
@@ -171,161 +205,85 @@ class Token {
 
 /***/ }),
 
-/***/ "./api/authAPI.js":
-/*!************************!*\
-  !*** ./api/authAPI.js ***!
-  \************************/
-/*! exports provided: login, register */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "login", function() { return login; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "register", function() { return register; });
-/* harmony import */ var _api_api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/api */ "./api/api.js");
-
-function login(credentials, callback) {
-  _api_api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/auth/login', {
-    email: credentials.email,
-    password: credentials.password
-  }).then(res => {
-    callback(res.data.success);
-  });
-}
-function register() {}
-
-/***/ }),
-
-/***/ "./pages/login.js":
-/*!************************!*\
-  !*** ./pages/login.js ***!
-  \************************/
+/***/ "./pages/my-adverts/edit.js":
+/*!**********************************!*\
+  !*** ./pages/my-adverts/edit.js ***!
+  \**********************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Login; });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _api_authAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../api/authAPI */ "./api/authAPI.js");
-/* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/auth */ "./api/auth.js");
-var _jsxFileName = "/home/ibragim/mclubUI/pages/login.js";
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next/router */ "next/router");
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
+var _jsxFileName = "/home/ibragim/mclubUI/pages/my-adverts/edit.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
 
 
 
-class Login extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
-  constructor() {
-    super();
-    this.token = new _api_auth__WEBPACK_IMPORTED_MODULE_2__["default"]();
-    this.handleEmailChange = this.handleEmailChange.bind(this);
-    this.handlePasswordChange = this.handlePasswordChange.bind(this);
-    this.handleSubmit = this.handleSubmit.bind(this);
+
+class EditAdvert extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+  constructor(props) {
+    super(props);
+    this.router;
     this.state = {
-      email: "",
-      password: ""
+      advert: {},
+      query: {}
     };
   }
 
-  handleEmailChange(e) {
+  componentDidMount() {
     this.setState({
-      email: e.currentTarget.value
+      query: this.props.query
     });
-  }
-
-  handlePasswordChange(e) {
-    this.setState({
-      password: e.currentTarget.value
-    });
-  }
-
-  handleSubmit(e) {
-    e.preventDefault();
-
-    if (this.state.email == "" || this.state.password == "") {
-      this.setState({
-        email: e.currentTarget.elements.email.value,
-        password: e.currentTarget.elements.password.value
-      });
-      Object(_api_authAPI__WEBPACK_IMPORTED_MODULE_1__["login"])({
-        email: e.currentTarget.elements.email.value,
-        password: e.currentTarget.elements.password.value
-      }, res => {
-        this.token.setToken(res.token);
-      });
-    } else {
-      Object(_api_authAPI__WEBPACK_IMPORTED_MODULE_1__["login"])(this.state, res => {
-        this.token.setToken(res.token);
-      });
-    }
+    /*getMyAdvert(res => {
+        this.setState({ adverts: res })
+    })*/
   }
 
   render() {
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 43
+        lineNumber: 21
       },
       __self: this
     }, __jsx("h1", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 44
+        lineNumber: 22
       },
       __self: this
-    }, "Prisijungti"), __jsx("form", {
-      onSubmit: this.handleSubmit,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 45
-      },
-      __self: this
-    }, __jsx("input", {
-      name: "email",
-      type: "email",
-      placeholder: "El. pa\u0161tas",
-      onChange: this.handleEmailChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 46
-      },
-      __self: this
-    }), __jsx("input", {
-      name: "password",
-      type: "password",
-      placeholder: "Slapta\u017Eodis",
-      onChange: this.handlePasswordChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 47
-      },
-      __self: this
-    }), __jsx("input", {
-      type: "submit",
-      value: "Prisijungti",
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 48
-      },
-      __self: this
-    })));
+    }, "Redaguojamas skelbimas [ID=", this.state.query.id, "]"));
   }
 
 }
 
+/* harmony default export */ __webpack_exports__["default"] = (() => {
+  const router = Object(next_router__WEBPACK_IMPORTED_MODULE_1__["useRouter"])();
+  return __jsx(EditAdvert, {
+    query: router.query,
+    __source: {
+      fileName: _jsxFileName,
+      lineNumber: 31
+    },
+    __self: undefined
+  });
+});
+
 /***/ }),
 
-/***/ 5:
-/*!******************************!*\
-  !*** multi ./pages/login.js ***!
-  \******************************/
+/***/ 4:
+/*!****************************************!*\
+  !*** multi ./pages/my-adverts/edit.js ***!
+  \****************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /home/ibragim/mclubUI/pages/login.js */"./pages/login.js");
+module.exports = __webpack_require__(/*! /home/ibragim/mclubUI/pages/my-adverts/edit.js */"./pages/my-adverts/edit.js");
 
 
 /***/ }),
@@ -375,4 +333,4 @@ module.exports = require("react-cookie");
 /***/ })
 
 /******/ });
-//# sourceMappingURL=login.js.map
+//# sourceMappingURL=edit.js.map

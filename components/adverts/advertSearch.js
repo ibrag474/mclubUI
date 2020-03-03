@@ -22,7 +22,6 @@ export class AdvertsList extends React.Component {
           <h3>{advert.title}</h3>
           <p>{advert.description}</p>
           <p>{advert.priceincents}</p>
-          <p>{advert.category}</p>
         </div>
       })
     }
