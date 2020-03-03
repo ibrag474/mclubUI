@@ -1,9 +1,17 @@
-export function setToken() {
-  
-}
+import {Cookies} from 'react-cookie'
 
-export function getToken() {
-    if (cookies(ctx).auth) {
-        return cookies(ctx).auth
+export default class Token {
+    constructor() {
+        this.cookies = new Cookies()
+    }
+
+    setToken(token) {
+        this.cookies.set('auth', token, {sameSite: "strict"})
+    }
+
+    getToken() {
+        if (this.cookies.get('auth')) {
+            return this.cookies.get('auth')
+        }
     }
 }

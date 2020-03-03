@@ -1,9 +1,11 @@
 import React from 'react'
 import {login} from '../api/authAPI'
+import Token from '../api/auth'
 
 export default class Login extends React.Component {
     constructor() {
         super()
+        this.token = new Token()
         this.handleEmailChange = this.handleEmailChange.bind(this)
         this.handlePasswordChange = this.handlePasswordChange.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
@@ -20,9 +22,20 @@ export default class Login extends React.Component {
 
     handleSubmit(e) {
         e.preventDefault()
-        login(this.state, res => {
-            document.cookie = "auth=" + res.token + "; sameSite=strict;"
-        })
+        if (this.state.email == "" || this.state.password == "") {
+            this.setState({
+                email: e.currentTarget.elements.email.value,
+                password: e.currentTarget.elements.password.value
+            })
+            login({email: e.currentTarget.elements.email.value,
+                password: e.currentTarget.elements.password.value}, res => {
+                this.token.setToken(res.token)
+            })
+        } else {
+            login(this.state, res => {
+                this.token.setToken(res.token)
+            })
+        }
     }
 
     render() {
@@ -30,8 +43,8 @@ export default class Login extends React.Component {
             <div>
                 <h1>Prisijungti</h1>
                 <form onSubmit={this.handleSubmit}>
-                    <input type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/>
-                    <input type="password" placeholder="Slaptažodis" onChange={this.handlePasswordChange} required/>
+                    <input name="email" type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/>
+                    <input name="password" type="password" placeholder="Slaptažodis" onChange={this.handlePasswordChange} required/>
                     <input type="submit" value="Prisijungti"/>
                 </form>
             </div>

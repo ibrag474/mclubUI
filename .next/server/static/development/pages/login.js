@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 4);
+/******/ 	return __webpack_require__(__webpack_require__.s = 5);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -104,26 +104,36 @@ module.exports =
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "axios");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var next_cookies__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next-cookies */ "next-cookies");
-/* harmony import */ var next_cookies__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_cookies__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next/router */ "next/router");
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/auth */ "./api/auth.js");
 
 
 
-/* harmony default export */ __webpack_exports__["default"] = (axios__WEBPACK_IMPORTED_MODULE_0___default.a.create({
+const axiosInstance = axios__WEBPACK_IMPORTED_MODULE_0___default.a.create({
   baseURL: `http://192.168.1.235:8080/`
-}));
-axios__WEBPACK_IMPORTED_MODULE_0___default.a.interceptors.request.use(config => {
-  config.headers.token = _api_auth__WEBPACK_IMPORTED_MODULE_2__["getToken"].getToken();
+});
+axiosInstance.interceptors.request.use(function (config) {
+  let token = new _api_auth__WEBPACK_IMPORTED_MODULE_2__["default"]();
+  config.headers.token = token.getToken();
   return config;
-}, null);
-axios__WEBPACK_IMPORTED_MODULE_0___default.a.interceptors.response.use(null, error => {
-  // Any status codes that falls outside the range of 2xx cause this function to trigger
-  // Do something with response error
-  console.log(error.response.status); //if (error.)
+});
+axiosInstance.interceptors.response.use(function (response) {
+  return response;
+}, function (error) {
+  if (error.response.status) {
+    const {
+      pathname
+    } = next_router__WEBPACK_IMPORTED_MODULE_1___default.a;
+
+    if (pathname != '/login') {
+      next_router__WEBPACK_IMPORTED_MODULE_1___default.a.push('/login');
+    }
+  }
 
   return Promise.reject(error);
 });
+/* harmony default export */ __webpack_exports__["default"] = (axiosInstance);
 
 /***/ }),
 
@@ -131,18 +141,32 @@ axios__WEBPACK_IMPORTED_MODULE_0___default.a.interceptors.response.use(null, err
 /*!*********************!*\
   !*** ./api/auth.js ***!
   \*********************/
-/*! exports provided: setToken, getToken */
+/*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "setToken", function() { return setToken; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getToken", function() { return getToken; });
-function setToken() {}
-function getToken() {
-  if (cookies(ctx).auth) {
-    return cookies(ctx).auth;
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Token; });
+/* harmony import */ var react_cookie__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react-cookie */ "react-cookie");
+/* harmony import */ var react_cookie__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react_cookie__WEBPACK_IMPORTED_MODULE_0__);
+
+class Token {
+  constructor() {
+    this.cookies = new react_cookie__WEBPACK_IMPORTED_MODULE_0__["Cookies"]();
   }
+
+  setToken(token) {
+    this.cookies.set('auth', token, {
+      sameSite: "strict"
+    });
+  }
+
+  getToken() {
+    if (this.cookies.get('auth')) {
+      return this.cookies.get('auth');
+    }
+  }
+
 }
 
 /***/ }),
@@ -185,13 +209,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _api_authAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../api/authAPI */ "./api/authAPI.js");
+/* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/auth */ "./api/auth.js");
 var _jsxFileName = "/home/ibragim/mclubUI/pages/login.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+
 
 
 class Login extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
   constructor() {
     super();
+    this.token = new _api_auth__WEBPACK_IMPORTED_MODULE_2__["default"]();
     this.handleEmailChange = this.handleEmailChange.bind(this);
     this.handlePasswordChange = this.handlePasswordChange.bind(this);
     this.handleSubmit = this.handleSubmit.bind(this);
@@ -215,49 +242,65 @@ class Login extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 
   handleSubmit(e) {
     e.preventDefault();
-    Object(_api_authAPI__WEBPACK_IMPORTED_MODULE_1__["login"])(this.state, res => {
-      document.cookie = "auth=" + res.token + "; sameSite=strict;";
-    });
+
+    if (this.state.email == "" || this.state.password == "") {
+      this.setState({
+        email: e.currentTarget.elements.email.value,
+        password: e.currentTarget.elements.password.value
+      });
+      Object(_api_authAPI__WEBPACK_IMPORTED_MODULE_1__["login"])({
+        email: e.currentTarget.elements.email.value,
+        password: e.currentTarget.elements.password.value
+      }, res => {
+        this.token.setToken(res.token);
+      });
+    } else {
+      Object(_api_authAPI__WEBPACK_IMPORTED_MODULE_1__["login"])(this.state, res => {
+        this.token.setToken(res.token);
+      });
+    }
   }
 
   render() {
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 30
+        lineNumber: 43
       },
       __self: this
     }, __jsx("h1", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 31
+        lineNumber: 44
       },
       __self: this
     }, "Prisijungti"), __jsx("form", {
       onSubmit: this.handleSubmit,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 32
+        lineNumber: 45
       },
       __self: this
     }, __jsx("input", {
+      name: "email",
       type: "email",
       placeholder: "El. pa\u0161tas",
       onChange: this.handleEmailChange,
       required: true,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 33
+        lineNumber: 46
       },
       __self: this
     }), __jsx("input", {
+      name: "password",
       type: "password",
       placeholder: "Slapta\u017Eodis",
       onChange: this.handlePasswordChange,
       required: true,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 34
+        lineNumber: 47
       },
       __self: this
     }), __jsx("input", {
@@ -265,7 +308,7 @@ class Login extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
       value: "Prisijungti",
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 35
+        lineNumber: 48
       },
       __self: this
     })));
@@ -275,7 +318,7 @@ class Login extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 
 /***/ }),
 
-/***/ 4:
+/***/ 5:
 /*!******************************!*\
   !*** multi ./pages/login.js ***!
   \******************************/
@@ -298,14 +341,14 @@ module.exports = require("axios");
 
 /***/ }),
 
-/***/ "next-cookies":
-/*!*******************************!*\
-  !*** external "next-cookies" ***!
-  \*******************************/
+/***/ "next/router":
+/*!******************************!*\
+  !*** external "next/router" ***!
+  \******************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-module.exports = require("next-cookies");
+module.exports = require("next/router");
 
 /***/ }),
 
@@ -317,6 +360,17 @@ module.exports = require("next-cookies");
 /***/ (function(module, exports) {
 
 module.exports = require("react");
+
+/***/ }),
+
+/***/ "react-cookie":
+/*!*******************************!*\
+  !*** external "react-cookie" ***!
+  \*******************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("react-cookie");
 
 /***/ })
 

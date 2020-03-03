@@ -1,7 +1,7 @@
 import React from 'react'
-import * as Adverts from '../../api/adverts'
+import {searchAdverts} from '../../api/advertsAPI'
 
-class AdvertsList extends React.Component {
+export class AdvertsList extends React.Component {
     constructor(props) {
       super(props)
       this.state = { adverts: [] }
@@ -22,6 +22,7 @@ class AdvertsList extends React.Component {
           <h3>{advert.title}</h3>
           <p>{advert.description}</p>
           <p>{advert.priceincents}</p>
+          <p>{advert.category}</p>
         </div>
       })
     }
@@ -41,7 +42,7 @@ class AdvertsList extends React.Component {
   
     handleSearch(e) {
       e.preventDefault()
-      Adverts.searchAdverts(this.state.searchQuery, res => {
+      searchAdverts(this.state.searchQuery, res => {
         this.setState({searchResults: res})
       })
     }

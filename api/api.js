@@ -1,20 +1,27 @@
 import axios from 'axios'
-import cookies from 'next-cookies'
-import {getToken as Auth} from '../api/auth'
+import Router from 'next/router'
+import Token from '../api/auth'
 
-export default axios.create({
-    baseURL: `http://192.168.1.235:8080/`
-  });
+const axiosInstance = axios.create({
+  baseURL: `http://192.168.1.235:8080/`
+});
 
-axios.interceptors.request.use(config => {
-  config.headers.token = Auth.getToken()
+axiosInstance.interceptors.request.use(function (config) {
+  let token = new Token()
+  config.headers.token = token.getToken()
   return config;
-}, null);
+});
 
-axios.interceptors.response.use(null, error => {
-  // Any status codes that falls outside the range of 2xx cause this function to trigger
-  // Do something with response error
-  console.log(error.response.status)
-  //if (error.)
+axiosInstance.interceptors.response.use(function (response) {
+  return response;
+}, function (error) {
+  if (error.response.status) {
+    const { pathname } = Router
+    if (pathname != '/login') {
+      Router.push('/login')
+    }
+  }
   return Promise.reject(error);
 });
+
+export default axiosInstance
