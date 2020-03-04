@@ -15,7 +15,7 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
-  if (error.response.status) {
+  if (error.response.status == 401) {
     const { pathname } = Router
     if (pathname != '/login') {
       Router.push('/login')

@@ -1,9 +1,13 @@
 import React from 'react'
 import { AdvertsList } from '../../components/adverts/advertSearch'
-import {getMyAdverts} from '../../api/advertsAPI'
+import {getMyAdverts, deleteAdvert} from '../../api/advertsAPI'
 import Link from 'next/link'
 
 class MyAdvertsList extends AdvertsList {
+    constructor(props) {
+        super(props)
+    }
+
     render() {
         return this.state.adverts.map(advert => {
           return <div key={advert.advertid}>
@@ -14,6 +18,7 @@ class MyAdvertsList extends AdvertsList {
             <Link href={`/my-adverts/edit?id=${advert.advertid}`}>
                 <a>Redaguoti</a>
             </Link>
+            <a href="#delete" style={{marginLeft: '10px'}} onClick={e => {this.props.onAdvertDelete(e, advert.advertid)}}>Ištrinti</a>
           </div>
         })
       }
@@ -22,6 +27,7 @@ class MyAdvertsList extends AdvertsList {
 export default class MyAdverts extends React.Component {
     constructor() {
         super()
+        this.handleDelete = this.handleDelete.bind(this)
         this.state = { adverts: [] }
     }
 
@@ -31,6 +37,14 @@ export default class MyAdverts extends React.Component {
         })
     }
 
+    handleDelete(e, advertid) {
+        e.preventDefault()
+        deleteAdvert(advertid, res => {
+            const noDeletedElement = this.state.adverts.filter(advert => advert.advertid !== advertid);
+            this.setState({adverts: noDeletedElement})
+        })
+      }
+
     render() {
         return (
             <div>
@@ -38,7 +52,7 @@ export default class MyAdverts extends React.Component {
                 <Link href="/my-adverts/add">
                     <a>Įdėti skelbimą</a>
                 </Link>
-                <MyAdvertsList adverts={this.state.adverts} />
+                <MyAdvertsList onAdvertDelete={(e, advertid) => {this.handleDelete(e, advertid)}} adverts={this.state.adverts} />
             </div>
         )
     }
