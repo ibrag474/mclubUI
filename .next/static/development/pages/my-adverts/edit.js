@@ -108,8 +108,8 @@ axiosInstance.interceptors.response.use(function (response) {
   if (error.response.status == 401) {
     var pathname = next_router__WEBPACK_IMPORTED_MODULE_2___default.a.pathname;
 
-    if (pathname != '/login') {
-      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
+    if (pathname != '/auth/login') {
+      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/auth/login');
     }
   }
 
@@ -147,6 +147,8 @@ var Token = /*#__PURE__*/function () {
     key: "setToken",
     value: function setToken(token) {
       this.cookies.set('auth', token, {
+        path: '/',
+        maxAge: 895,
         sameSite: "strict"
       });
     }
@@ -11626,7 +11628,7 @@ var EditAdvert = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 2:
+/***/ 1:
 /*!********************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js ***!
   \********************************************************************************************************************************************/
@@ -11649,5 +11651,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[2,"static/runtime/webpack.js"]]]);
+},[[1,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=edit.js.map

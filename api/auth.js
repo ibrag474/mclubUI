@@ -6,7 +6,7 @@ export default class Token {
     }
 
     setToken(token) {
-        this.cookies.set('auth', token, {sameSite: "strict"})
+        this.cookies.set('auth', token, {path: '/',maxAge: 895, sameSite: "strict"})
     }
 
     getToken() {

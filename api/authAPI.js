@@ -10,6 +10,14 @@ export function login(credentials, callback) {
     })
 } 
 
-export function register() {
-    
+export function register(credentials, callback) {
+    API.post('/auth/register', {
+        email: credentials.email,
+        password: credentials.password,
+        name: credentials.name,
+        surname: credentials.surname
+    })
+    .then(res => {
+        callback(res.data.success)
+    })
 }

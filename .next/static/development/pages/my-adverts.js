@@ -108,8 +108,8 @@ axiosInstance.interceptors.response.use(function (response) {
   if (error.response.status == 401) {
     var pathname = next_router__WEBPACK_IMPORTED_MODULE_2___default.a.pathname;
 
-    if (pathname != '/login') {
-      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/login');
+    if (pathname != '/auth/login') {
+      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/auth/login');
     }
   }
 
@@ -147,6 +147,8 @@ var Token = /*#__PURE__*/function () {
     key: "setToken",
     value: function setToken(token) {
       this.cookies.set('auth', token, {
+        path: '/',
+        maxAge: 895,
         sameSite: "strict"
       });
     }
@@ -254,7 +256,7 @@ var AdvertsList = /*#__PURE__*/function (_React$Component) {
             lineNumber: 24
           },
           __self: this
-        }, advert.priceincents));
+        }, advert.priceincents / 100));
       });
     }
   }]);
@@ -13050,7 +13052,7 @@ var MyAdvertsList = /*#__PURE__*/function (_AdvertsList) {
             lineNumber: 16
           },
           __self: this
-        }, advert.priceincents), __jsx("p", {
+        }, advert.priceincents / 100), __jsx("p", {
           __source: {
             fileName: _jsxFileName,
             lineNumber: 17

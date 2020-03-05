@@ -200,8 +200,8 @@ axiosInstance.interceptors.response.use(function (response) {
       pathname
     } = next_router__WEBPACK_IMPORTED_MODULE_1___default.a;
 
-    if (pathname != '/login') {
-      next_router__WEBPACK_IMPORTED_MODULE_1___default.a.push('/login');
+    if (pathname != '/auth/login') {
+      next_router__WEBPACK_IMPORTED_MODULE_1___default.a.push('/auth/login');
     }
   }
 
@@ -231,6 +231,8 @@ class Token {
 
   setToken(token) {
     this.cookies.set('auth', token, {
+      path: '/',
+      maxAge: 895,
       sameSite: "strict"
     });
   }
@@ -310,7 +312,7 @@ class AdvertsList extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component
           lineNumber: 24
         },
         __self: this
-      }, advert.priceincents));
+      }, advert.priceincents / 100));
     });
   }
 
@@ -2139,7 +2141,7 @@ class MyAdvertsList extends _components_adverts_advertSearch__WEBPACK_IMPORTED_M
           lineNumber: 16
         },
         __self: this
-      }, advert.priceincents), __jsx("p", {
+      }, advert.priceincents / 100), __jsx("p", {
         __source: {
           fileName: _jsxFileName,
           lineNumber: 17

@@ -13,7 +13,7 @@ class MyAdvertsList extends AdvertsList {
           return <div key={advert.advertid}>
             <h3>{advert.title}</h3>
             <p>{advert.description}</p>
-            <p>{advert.priceincents}</p>
+            <p>{advert.priceincents / 100}</p>
             <p>{advert.category}</p>
             <Link href={`/my-adverts/edit?id=${advert.advertid}`}>
                 <a>Redaguoti</a>
