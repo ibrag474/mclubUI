@@ -19,12 +19,6 @@ class Register extends React.Component {
         this.state = {email: "", password: "", repassword: "", name: "", surname: ""}
     }
 
-    componentDidMount() {
-        if (this.token.getToken != null) {
-            Router.push('/')
-        }
-    }
-
     handleNameChange(e) {
         this.setState({name: e.currentTarget.value})
     }

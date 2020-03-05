@@ -14,11 +14,6 @@ export default class Login extends React.Component {
         this.state = {email: "", password: ""}
     }
 
-    componentDidMount() {
-        if (this.token.getToken != null) {
-            //Router.push('/')
-        }
-    }
 
     handleEmailChange(e) {
         this.setState({email: e.currentTarget.value})
