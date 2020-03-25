@@ -2,6 +2,7 @@ import React from 'react'
 import Router from 'next/router'
 import {register} from '../../api/authAPI'
 import PasswordInput from '../../components/auth/passwordInput'
+import Header from '../../components/header/header'
 
 String.prototype.capitalize = function() {
     return this.charAt(0).toUpperCase() + this.slice(1);
@@ -67,7 +68,8 @@ class Register extends React.Component {
 }
 
 export default () => {
-    return (
-        <Register />
-    )
+    return [
+        <Header key={0} title="Sukurti paskyrą"/>,
+        <Register key={1} />
+    ]
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import Router from 'next/router'
 import {login} from '../../api/authAPI'
 import Token from '../../api/auth'
-import { useCookies } from 'react-cookie'
+import Header from '../../components/header/header'
 
 export default class Login extends React.Component {
     constructor() {
@@ -54,4 +54,11 @@ export default class Login extends React.Component {
             </div>
         )
     }
+}
+
+export default () => {
+    return [
+        <Header key={0} title="Prisijungti"/>,
+        <Login key={1}/>
+    ]
 }

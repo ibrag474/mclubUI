@@ -2,6 +2,7 @@ import React from 'react'
 import { AdvertsList } from '../../components/adverts/advertSearch'
 import {getMyAdverts, deleteAdvert} from '../../api/advertsAPI'
 import Link from 'next/link'
+import Header from '../../components/header/header'
 
 class MyAdvertsList extends AdvertsList {
     constructor(props) {
@@ -24,7 +25,7 @@ class MyAdvertsList extends AdvertsList {
       }
 }
 
-export default class MyAdverts extends React.Component {
+class MyAdverts extends React.Component {
     constructor() {
         super()
         this.handleDelete = this.handleDelete.bind(this)
@@ -56,4 +57,11 @@ export default class MyAdverts extends React.Component {
             </div>
         )
     }
+}
+
+export default () => {
+    return [
+        <Header key={0} title="Mano skelbimai"/>,
+        <MyAdverts key= {1}/>
+    ]
 }

@@ -3,6 +3,7 @@ import Router from 'next/router'
 import { useRouter } from 'next/router';
 import {editAdvert} from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
+import Header from '../../components/header/header'
 
 class EditAdvertForm extends AdvertForm {
     render() {
@@ -50,7 +51,8 @@ class EditAdvert extends React.Component {
 
 export default () => {
     const router = useRouter();
-    return (
-        <EditAdvert query={router.query} />
-    )
+    return [
+        <Header key={0} title="Redaguoti skelbimą"/>,
+        <EditAdvert key={1} query={router.query} />
+    ]
 }
