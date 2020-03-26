@@ -4,7 +4,7 @@ import {login} from '../../api/authAPI'
 import Token from '../../api/auth'
 import Header from '../../components/header/header'
 
-export default class Login extends React.Component {
+class Login extends React.Component {
     constructor() {
         super()
         this.token = new Token()

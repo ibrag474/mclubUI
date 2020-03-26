@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 7);
+/******/ 	return __webpack_require__(__webpack_require__.s = 4);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -110,7 +110,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
-
 function searchAdverts(query, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/search', {
     params: {
@@ -120,13 +119,11 @@ function searchAdverts(query, callback) {
     callback(res.data.adverts);
   });
 }
-
 function getMyAdverts(callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/my').then(res => {
     callback(res.data.adverts);
   });
 }
-
 function getAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/advert', {
     params: {
@@ -136,7 +133,6 @@ function getAdvert(advertid, callback) {
     callback(res.data.advert);
   });
 }
-
 function postAdvert(advert, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert', {
     advert: advert
@@ -144,7 +140,6 @@ function postAdvert(advert, callback) {
     callback(res.data.success);
   });
 }
-
 function editAdvert(advert, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/adverts/advert', {
     advert: advert
@@ -152,7 +147,6 @@ function editAdvert(advert, callback) {
     callback(res.data.success);
   });
 }
-
 function deleteAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].delete('/adverts/advert', {
     params: {
@@ -162,8 +156,6 @@ function deleteAdvert(advertid, callback) {
     callback(res.data.success);
   });
 }
-
-
 
 /***/ }),
 
@@ -2407,7 +2399,7 @@ class Home extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 
 /***/ }),
 
-/***/ 7:
+/***/ 4:
 /*!******************************!*\
   !*** multi ./pages/index.js ***!
   \******************************/

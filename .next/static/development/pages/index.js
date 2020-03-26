@@ -17,7 +17,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
-
 function searchAdverts(query, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/search', {
     params: {
@@ -27,13 +26,11 @@ function searchAdverts(query, callback) {
     callback(res.data.adverts);
   });
 }
-
 function getMyAdverts(callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/my').then(function (res) {
     callback(res.data.adverts);
   });
 }
-
 function getAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/advert', {
     params: {
@@ -43,7 +40,6 @@ function getAdvert(advertid, callback) {
     callback(res.data.advert);
   });
 }
-
 function postAdvert(advert, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert', {
     advert: advert
@@ -51,7 +47,6 @@ function postAdvert(advert, callback) {
     callback(res.data.success);
   });
 }
-
 function editAdvert(advert, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/adverts/advert', {
     advert: advert
@@ -59,7 +54,6 @@ function editAdvert(advert, callback) {
     callback(res.data.success);
   });
 }
-
 function deleteAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"]["delete"]('/adverts/advert', {
     params: {
@@ -69,8 +63,6 @@ function deleteAdvert(advertid, callback) {
     callback(res.data.success);
   });
 }
-
-
 
 /***/ }),
 
@@ -14061,7 +14053,7 @@ var Home = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 5:
+/***/ 2:
 /*!***************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js ***!
   \***************************************************************************************************************/
@@ -14084,5 +14076,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[5,"static/runtime/webpack.js"]]]);
+},[[2,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=index.js.map

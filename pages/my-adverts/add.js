@@ -2,18 +2,29 @@ import React from 'react'
 import Router from 'next/router'
 import {postAdvert} from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
+import { AdvertAddImgForm }from '../../components/adverts/advertImage'
 import Header from '../../components/header/header'
 
 class AddAdvert extends React.Component {
     constructor() {
         super()
         this.handleOnSubmit = this.handleOnSubmit.bind(this)
+        this.handleImages = this.handleImages.bind(this)
+        this.state = {images: []}
     }
 
-    handleOnSubmit(advert) {
+    handleOnSubmit(adv) {
+        let advert = adv
+        advert.images = this.state.images
         postAdvert(advert, res => {
             Router.push('/my-adverts')
         })
+    }
+
+    handleImages(images) {
+        if (this.state.images != images) {
+            this.setState({images: images})
+        }
     }
 
     render() {
@@ -21,6 +32,7 @@ class AddAdvert extends React.Component {
             <div>
                 <h1>Įkelti skelbimą</h1>
                 <AdvertForm onFormSubmit={this.handleOnSubmit}/>
+                <AdvertAddImgForm onImagesUpload={this.handleImages}/>
             </div>
         )
     }

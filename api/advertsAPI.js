@@ -1,6 +1,6 @@
 import API from './api'
 
-function searchAdverts(query, callback) {
+export function searchAdverts(query, callback) {
   API.get('/adverts/search', {
     params: {
       query: query,
@@ -11,14 +11,14 @@ function searchAdverts(query, callback) {
     })
 }
 
-function getMyAdverts(callback) {
+export function getMyAdverts(callback) {
   API.get('/adverts/my')
     .then(res => {
       callback(res.data.adverts)
     })
 }
 
-function getAdvert(advertid, callback) {
+export function getAdvert(advertid, callback) {
   API.get('/adverts/advert', {
     params: {
       advertid: advertid
@@ -29,7 +29,7 @@ function getAdvert(advertid, callback) {
   })
 }
 
-function postAdvert(advert, callback) {
+export function postAdvert(advert, callback) {
   API.post('/adverts/advert', {
     advert: advert
   })
@@ -38,7 +38,7 @@ function postAdvert(advert, callback) {
   })
 }
 
-function editAdvert(advert, callback) {
+export function editAdvert(advert, callback) {
   API.put('/adverts/advert', {
       advert: advert
   })
@@ -47,7 +47,7 @@ function editAdvert(advert, callback) {
   })
 }
 
-function deleteAdvert(advertid, callback) {
+export function deleteAdvert(advertid, callback) {
   API.delete('/adverts/advert', {
     params: {
       advertid: advertid
@@ -57,5 +57,3 @@ function deleteAdvert(advertid, callback) {
     callback(res.data.success)
   })
 }
-
-export { searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert }

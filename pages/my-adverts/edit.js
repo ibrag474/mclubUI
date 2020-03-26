@@ -4,8 +4,18 @@ import { useRouter } from 'next/router';
 import {editAdvert} from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
 import Header from '../../components/header/header'
+import { ManageImages } from '../../components/adverts/advertImage'
 
 class EditAdvertForm extends AdvertForm {
+    constructor() {
+        super()
+        this.loadManagePhotos = this.loadManagePhotos.bind(this)
+    }
+    
+    loadManagePhotos() {
+        this.setState({manageImagesClicked: true})
+    }
+
     render() {
         return (
             <div>
@@ -15,6 +25,10 @@ class EditAdvertForm extends AdvertForm {
                     <br/><input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents} onChange={this.handlePriceChange} required />
                     <br/><input type="submit" value="Paskelbti"/>
                 </form>
+                {
+                    this.state.manageImagesClicked ?
+                    <ManageImages images={this.state.images} advertid={this.props.advertid}/> : <button onClick={this.loadManagePhotos}>Tvarkyti nuotraukas</button>
+                }
             </div>
         )
     }
@@ -24,7 +38,7 @@ class EditAdvert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOnSubmit = this.handleOnSubmit.bind(this)
-        this.state = { query: {} }
+        this.state = { query: {}, manageImagesClicked: false }
     }
 
     componentDidMount() {

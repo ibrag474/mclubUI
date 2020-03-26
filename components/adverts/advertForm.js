@@ -9,7 +9,7 @@ export default class AdvertForm extends React.Component {
         this.handlePriceChange = this.handlePriceChange.bind(this)
         this.handleCategory = this.handleCategory.bind(this)
         this.handleOnSubmit = this.handleOnSubmit.bind(this)
-        this.state = { title: "", description: "", priceincents: "", category: 0 }
+        this.state = { title: "", description: "", priceincents: "", category: 0, images: [] }
     }
 
     componentDidMount() {
@@ -19,7 +19,8 @@ export default class AdvertForm extends React.Component {
                     title: res.title,
                     description: res.description,
                     priceincents: res.priceincents,
-                    category: res.category
+                    category: res.category,
+                    images: res.images
                 })
             })
         }
