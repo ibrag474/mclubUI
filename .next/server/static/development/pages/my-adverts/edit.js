@@ -97,7 +97,7 @@ module.exports =
 /*!***************************!*\
   !*** ./api/advertsAPI.js ***!
   \***************************/
-/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert */
+/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, deleteAdvertImage */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -108,6 +108,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "postAdvert", function() { return postAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "editAdvert", function() { return editAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvertImage", function() { return deleteAdvertImage; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
 function searchAdverts(query, callback) {
@@ -151,6 +152,18 @@ function deleteAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].delete('/adverts/advert', {
     params: {
       advertid: advertid
+    }
+  }).then(res => {
+    callback(res.data.success);
+  });
+}
+function deleteAdvertImage(advertid, imgIndex, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].delete('/adverts/advert/pictures', {
+    data: {
+      advert: {
+        advertid: advertid,
+        imgid: imgIndex
+      }
     }
   }).then(res => {
     callback(res.data.success);
@@ -440,8 +453,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ManageImages", function() { return ManageImages; });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
 var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+
 
 class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
   constructor(props) {
@@ -495,7 +510,7 @@ class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Comp
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 41
+        lineNumber: 42
       },
       __self: this
     }, __jsx("input", {
@@ -504,7 +519,7 @@ class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Comp
       onChange: this.handleFileSelection,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 42
+        lineNumber: 43
       },
       __self: this
     }));
@@ -522,7 +537,19 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
   }
 
   handleImageDelete(imgIndex) {
-    console.log(imgIndex);
+    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["deleteAdvertImage"])(this.state.advertid, imgIndex, res => {
+      let newImagesList = [];
+
+      for (let i = 0; i < this.state.images.length; i++) {
+        if (i != imgIndex) {
+          newImagesList.push(this.state.images[i]);
+        }
+      }
+
+      this.setState({
+        images: newImagesList
+      });
+    });
   }
 
   render() {
@@ -530,7 +557,7 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 62
+          lineNumber: 71
         },
         __self: this
       }, __jsx("img", {
@@ -538,7 +565,7 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
         src: `data:image/jpeg;base64,${image}`,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 63
+          lineNumber: 72
         },
         __self: this
       }), __jsx("button", {
@@ -547,7 +574,7 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
         },
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 64
+          lineNumber: 73
         },
         __self: this
       }, "I\u0161trinti"));

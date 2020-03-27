@@ -57,3 +57,17 @@ export function deleteAdvert(advertid, callback) {
     callback(res.data.success)
   })
 }
+
+export function deleteAdvertImage(advertid, imgIndex, callback) {
+  API.delete('/adverts/advert/pictures', {
+    data: {
+      advert: {
+        advertid: advertid,
+        imgid: imgIndex
+      }
+    }
+  })
+  .then(res => {
+    callback(res.data.success)
+  })
+}

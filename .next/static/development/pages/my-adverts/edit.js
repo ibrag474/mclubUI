@@ -4,7 +4,7 @@
 /*!***************************!*\
   !*** ./api/advertsAPI.js ***!
   \***************************/
-/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert */
+/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, deleteAdvertImage */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -15,6 +15,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "postAdvert", function() { return postAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "editAdvert", function() { return editAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvertImage", function() { return deleteAdvertImage; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
 function searchAdverts(query, callback) {
@@ -58,6 +59,18 @@ function deleteAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"]["delete"]('/adverts/advert', {
     params: {
       advertid: advertid
+    }
+  }).then(function (res) {
+    callback(res.data.success);
+  });
+}
+function deleteAdvertImage(advertid, imgIndex, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"]["delete"]('/adverts/advert/pictures', {
+    data: {
+      advert: {
+        advertid: advertid,
+        imgid: imgIndex
+      }
     }
   }).then(function (res) {
     callback(res.data.success);
@@ -403,6 +416,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
 
 
 
@@ -412,6 +426,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement;
+
 
 var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
   Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__["default"])(AdvertAddImgForm, _React$Component);
@@ -482,7 +497,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 41
+          lineNumber: 42
         },
         __self: this
       }, __jsx("input", {
@@ -491,7 +506,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
         onChange: this.handleFileSelection,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 42
+          lineNumber: 43
         },
         __self: this
       }));
@@ -520,18 +535,32 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
   Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(ManageImages, [{
     key: "handleImageDelete",
     value: function handleImageDelete(imgIndex) {
-      console.log(imgIndex);
+      var _this5 = this;
+
+      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["deleteAdvertImage"])(this.state.advertid, imgIndex, function (res) {
+        var newImagesList = [];
+
+        for (var i = 0; i < _this5.state.images.length; i++) {
+          if (i != imgIndex) {
+            newImagesList.push(_this5.state.images[i]);
+          }
+        }
+
+        _this5.setState({
+          images: newImagesList
+        });
+      });
     }
   }, {
     key: "render",
     value: function render() {
-      var _this5 = this;
+      var _this6 = this;
 
       return this.state.images.map(function (image, index) {
         return __jsx("div", {
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 62
+            lineNumber: 71
           },
           __self: this
         }, __jsx("img", {
@@ -539,16 +568,16 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
           src: "data:image/jpeg;base64,".concat(image),
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 63
+            lineNumber: 72
           },
           __self: this
         }), __jsx("button", {
           onClick: function onClick() {
-            _this5.handleImageDelete(index);
+            _this6.handleImageDelete(index);
           },
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 64
+            lineNumber: 73
           },
           __self: this
         }, "I\u0161trinti"));

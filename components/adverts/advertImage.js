@@ -1,4 +1,5 @@
 import React from 'react'
+import { deleteAdvertImage } from '../../api/advertsAPI'
 
 export class AdvertAddImgForm extends React.Component {
     constructor(props) {
@@ -53,7 +54,15 @@ export class ManageImages extends React.Component {
     }
 
     handleImageDelete(imgIndex) {
-        console.log(imgIndex)
+        deleteAdvertImage(this.state.advertid, imgIndex, (res) => {
+            let newImagesList = []
+            for (let i = 0; i < this.state.images.length; i++) {
+                if (i != imgIndex) {
+                    newImagesList.push(this.state.images[i])
+                }
+            }
+            this.setState({images: newImagesList})
+        })
     }
 
     render() {
