@@ -58,6 +58,20 @@ export function deleteAdvert(advertid, callback) {
   })
 }
 
+export function addAdditionalAdvertImage(advertid, images, callback) {
+  API.post('/adverts/advert/pictures', {
+    data: {
+      advert: {
+        advertid: advertid,
+        images: images
+      }
+    }
+  })
+  .then(res => {
+    callback(res.data.success)
+  })
+}
+
 export function deleteAdvertImage(advertid, imgIndex, callback) {
   API.delete('/adverts/advert/pictures', {
     data: {

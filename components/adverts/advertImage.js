@@ -1,6 +1,7 @@
 import React from 'react'
 import { deleteAdvertImage } from '../../api/advertsAPI'
 
+// add advert
 export class AdvertAddImgForm extends React.Component {
     constructor(props) {
         super(props)
@@ -46,11 +47,22 @@ export class AdvertAddImgForm extends React.Component {
     }
 }
 
+// edit advert
 export class ManageImages extends React.Component {
     constructor(props) {
         super(props)
         this.handleImageDelete = this.handleImageDelete.bind(this)
-        this.state = {images: this.props.images, advertid: this.props.advertid}
+        this.handleImageUploadBtn = this.handleImageUploadBtn.bind(this)
+        this.uploadImages = this.uploadImages.bind(this)
+        this.state = {
+            images: this.props.images, 
+            advertid: this.props.advertid,
+            showAddImgForm: false
+        }
+    }
+
+    handleImageUploadBtn() {
+        this.setState({showAddImgForm: true})
     }
 
     handleImageDelete(imgIndex) {
@@ -65,14 +77,49 @@ export class ManageImages extends React.Component {
         })
     }
 
+    uploadImages(images) {
+        console.log(images)
+    }
+
     render() {
-        return this.state.images.map((image, index) => {
-            return (
-                <div>
-                    <img width="200px" src={`data:image/jpeg;base64,${image}`}/>
-                    <button onClick={ () =>{this.handleImageDelete(index)} }>Ištrinti</button>
-                </div>
-            )
-        })
+        return [
+            this.state.showAddImgForm ? <AdvertAddAdditionalImgForm onImagesUpload={this.uploadImages}/> : <button onClick={this.handleImageUploadBtn}>Pridėti</button>,
+            this.state.images.map((image, index) => {
+                return (
+                    <div>
+                        <img width="200px" src={`data:image/jpeg;base64,${image}`}/>
+                        <button onClick={ () =>{this.handleImageDelete(index)} }>Ištrinti</button>
+                    </div>
+                )
+            })
+        ]
+    }
+}
+
+class AdvertAddAdditionalImgForm extends React.Component {
+    constructor(props) {
+        super(props)
+        this.saveImages = this.saveImages.bind(this)
+        this.handleImages = this.handleImages.bind(this)
+        this.state = {images: []}
+    }
+
+    handleImages(images) {
+        if (this.state.images != images) {
+            this.setState({images: images})
+        }
+    }
+
+    saveImages() {
+        this.props.onImagesUpload(this.state.images)
+    }
+
+    render() {
+        return (
+            <div>
+                <AdvertAddImgForm onImagesUpload={this.handleImages}/>
+                <button onClick={this.saveImages}>Išsaugoti</button>
+            </div>
+        )
     }
 }

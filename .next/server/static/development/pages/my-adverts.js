@@ -97,7 +97,7 @@ module.exports =
 /*!***************************!*\
   !*** ./api/advertsAPI.js ***!
   \***************************/
-/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, deleteAdvertImage */
+/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, addAdditionalAdvertImage, deleteAdvertImage */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -108,6 +108,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "postAdvert", function() { return postAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "editAdvert", function() { return editAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "addAdditionalAdvertImage", function() { return addAdditionalAdvertImage; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvertImage", function() { return deleteAdvertImage; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
@@ -152,6 +153,18 @@ function deleteAdvert(advertid, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].delete('/adverts/advert', {
     params: {
       advertid: advertid
+    }
+  }).then(res => {
+    callback(res.data.success);
+  });
+}
+function addAdditionalAdvertImage(advertid, images, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
+    data: {
+      advert: {
+        advertid: advertid,
+        images: images
+      }
     }
   }).then(res => {
     callback(res.data.success);
