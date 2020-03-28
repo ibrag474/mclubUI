@@ -274,7 +274,15 @@ var AdvertsList = /*#__PURE__*/function (_React$Component) {
             lineNumber: 24
           },
           __self: this
-        }, advert.priceincents / 100));
+        }, advert.priceincents / 100), __jsx("img", {
+          width: "200px",
+          src: "data:image/jpeg;base64,".concat(advert.image),
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 25
+          },
+          __self: this
+        }));
       });
     }
   }]);
@@ -327,7 +335,7 @@ var AdvertSearch = /*#__PURE__*/function (_React$Component2) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 51
+          lineNumber: 52
         },
         __self: this
       }, __jsx("input", {
@@ -338,7 +346,7 @@ var AdvertSearch = /*#__PURE__*/function (_React$Component2) {
         },
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 52
+          lineNumber: 53
         },
         __self: this
       }), __jsx("button", {
@@ -347,14 +355,14 @@ var AdvertSearch = /*#__PURE__*/function (_React$Component2) {
         },
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 53
+          lineNumber: 54
         },
         __self: this
       }, "Ie\u0161koti"), __jsx(AdvertsList, {
         adverts: this.state.searchResults,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 54
+          lineNumber: 55
         },
         __self: this
       }));
@@ -14083,17 +14091,25 @@ var MyAdvertsList = /*#__PURE__*/function (_AdvertsList) {
             lineNumber: 18
           },
           __self: this
-        }, advert.category), __jsx(next_link__WEBPACK_IMPORTED_MODULE_9___default.a, {
-          href: "/my-adverts/edit?id=".concat(advert.advertid),
+        }, advert.category), __jsx("img", {
+          width: "200px",
+          src: "data:image/jpeg;base64,".concat(advert.image),
           __source: {
             fileName: _jsxFileName,
             lineNumber: 19
           },
           __self: this
-        }, __jsx("a", {
+        }), __jsx(next_link__WEBPACK_IMPORTED_MODULE_9___default.a, {
+          href: "/my-adverts/edit?id=".concat(advert.advertid),
           __source: {
             fileName: _jsxFileName,
             lineNumber: 20
+          },
+          __self: this
+        }, __jsx("a", {
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 21
           },
           __self: this
         }, "Redaguoti")), __jsx("a", {
@@ -14106,7 +14122,7 @@ var MyAdvertsList = /*#__PURE__*/function (_AdvertsList) {
           },
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 22
+            lineNumber: 23
           },
           __self: this
         }, "I\u0161trinti"));
@@ -14168,26 +14184,26 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 51
+          lineNumber: 52
         },
         __self: this
       }, __jsx("h1", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 52
+          lineNumber: 53
         },
         __self: this
       }, "Mano skelbimai"), __jsx(next_link__WEBPACK_IMPORTED_MODULE_9___default.a, {
         href: "/my-adverts/add",
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 53
+          lineNumber: 54
         },
         __self: this
       }, __jsx("a", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 54
+          lineNumber: 55
         },
         __self: this
       }, "\u012Ed\u0117ti skelbim\u0105")), __jsx(MyAdvertsList, {
@@ -14197,7 +14213,7 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
         adverts: this.state.adverts,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 56
+          lineNumber: 57
         },
         __self: this
       }));
@@ -14213,14 +14229,14 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
     title: "Mano skelbimai",
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 64
+      lineNumber: 65
     },
     __self: this
   }), __jsx(MyAdverts, {
     key: 1,
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 65
+      lineNumber: 66
     },
     __self: this
   })];

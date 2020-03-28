@@ -330,7 +330,15 @@ class AdvertsList extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component
           lineNumber: 24
         },
         __self: this
-      }, advert.priceincents / 100));
+      }, advert.priceincents / 100), __jsx("img", {
+        width: "200px",
+        src: `data:image/jpeg;base64,${advert.image}`,
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 25
+        },
+        __self: this
+      }));
     });
   }
 
@@ -365,7 +373,7 @@ class AdvertSearch extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 51
+        lineNumber: 52
       },
       __self: this
     }, __jsx("input", {
@@ -376,7 +384,7 @@ class AdvertSearch extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
       },
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 52
+        lineNumber: 53
       },
       __self: this
     }), __jsx("button", {
@@ -385,14 +393,14 @@ class AdvertSearch extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
       },
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 53
+        lineNumber: 54
       },
       __self: this
     }, "Ie\u0161koti"), __jsx(AdvertsList, {
       adverts: this.state.searchResults,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 54
+        lineNumber: 55
       },
       __self: this
     }));
@@ -2430,17 +2438,25 @@ class MyAdvertsList extends _components_adverts_advertSearch__WEBPACK_IMPORTED_M
           lineNumber: 18
         },
         __self: this
-      }, advert.category), __jsx(next_link__WEBPACK_IMPORTED_MODULE_3___default.a, {
-        href: `/my-adverts/edit?id=${advert.advertid}`,
+      }, advert.category), __jsx("img", {
+        width: "200px",
+        src: `data:image/jpeg;base64,${advert.image}`,
         __source: {
           fileName: _jsxFileName,
           lineNumber: 19
         },
         __self: this
-      }, __jsx("a", {
+      }), __jsx(next_link__WEBPACK_IMPORTED_MODULE_3___default.a, {
+        href: `/my-adverts/edit?id=${advert.advertid}`,
         __source: {
           fileName: _jsxFileName,
           lineNumber: 20
+        },
+        __self: this
+      }, __jsx("a", {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 21
         },
         __self: this
       }, "Redaguoti")), __jsx("a", {
@@ -2453,7 +2469,7 @@ class MyAdvertsList extends _components_adverts_advertSearch__WEBPACK_IMPORTED_M
         },
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 22
+          lineNumber: 23
         },
         __self: this
       }, "I\u0161trinti"));
@@ -2493,26 +2509,26 @@ class MyAdverts extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 51
+        lineNumber: 52
       },
       __self: this
     }, __jsx("h1", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 52
+        lineNumber: 53
       },
       __self: this
     }, "Mano skelbimai"), __jsx(next_link__WEBPACK_IMPORTED_MODULE_3___default.a, {
       href: "/my-adverts/add",
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 53
+        lineNumber: 54
       },
       __self: this
     }, __jsx("a", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 54
+        lineNumber: 55
       },
       __self: this
     }, "\u012Ed\u0117ti skelbim\u0105")), __jsx(MyAdvertsList, {
@@ -2522,7 +2538,7 @@ class MyAdverts extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
       adverts: this.state.adverts,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 56
+        lineNumber: 57
       },
       __self: this
     }));
@@ -2536,14 +2552,14 @@ class MyAdverts extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
     title: "Mano skelbimai",
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 64
+      lineNumber: 65
     },
     __self: undefined
   }), __jsx(MyAdverts, {
     key: 1,
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 65
+      lineNumber: 66
     },
     __self: undefined
   })];

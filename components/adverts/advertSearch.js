@@ -22,6 +22,7 @@ export class AdvertsList extends React.Component {
           <h3>{advert.title}</h3>
           <p>{advert.description}</p>
           <p>{advert.priceincents / 100}</p>
+          <img width="200px" src={`data:image/jpeg;base64,${advert.image}`}/>
         </div>
       })
     }

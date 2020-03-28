@@ -16,6 +16,7 @@ class MyAdvertsList extends AdvertsList {
             <p>{advert.description}</p>
             <p>{advert.priceincents / 100}</p>
             <p>{advert.category}</p>
+            <img width="200px" src={`data:image/jpeg;base64,${advert.image}`}/>
             <Link href={`/my-adverts/edit?id=${advert.advertid}`}>
                 <a>Redaguoti</a>
             </Link>
