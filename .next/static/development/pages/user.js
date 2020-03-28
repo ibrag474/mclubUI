@@ -1,105 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static/development/pages/my-adverts.js"],{
-
-/***/ "./api/advertsAPI.js":
-/*!***************************!*\
-  !*** ./api/advertsAPI.js ***!
-  \***************************/
-/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, addAdditionalAdvertImage, deleteAdvertImage, reorderAdvertImages */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "searchAdverts", function() { return searchAdverts; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getMyAdverts", function() { return getMyAdverts; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getAdvert", function() { return getAdvert; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "postAdvert", function() { return postAdvert; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "editAdvert", function() { return editAdvert; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "addAdditionalAdvertImage", function() { return addAdditionalAdvertImage; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvertImage", function() { return deleteAdvertImage; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "reorderAdvertImages", function() { return reorderAdvertImages; });
-/* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
-
-function searchAdverts(query, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/search', {
-    params: {
-      query: query
-    }
-  }).then(function (res) {
-    callback(res.data.adverts);
-  });
-}
-function getMyAdverts(callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/my').then(function (res) {
-    callback(res.data.adverts);
-  });
-}
-function getAdvert(advertid, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/adverts/advert', {
-    params: {
-      advertid: advertid
-    }
-  }).then(function (res) {
-    callback(res.data.advert);
-  });
-}
-function postAdvert(advert, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert', {
-    advert: advert
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-function editAdvert(advert, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/adverts/advert', {
-    advert: advert
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-function deleteAdvert(advertid, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"]["delete"]('/adverts/advert', {
-    params: {
-      advertid: advertid
-    }
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-function addAdditionalAdvertImage(advertid, images, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
-    advert: {
-      advertid: advertid,
-      images: images
-    }
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-function deleteAdvertImage(advertid, imgIndex, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"]["delete"]('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        imgid: imgIndex
-      }
-    }
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-function reorderAdvertImages(advertid, imgOrder, callback) {
-  _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/adverts/advert/pictures', {
-    advert: {
-      advertid: advertid,
-      imgOrder: imgOrder
-    }
-  }).then(function (res) {
-    callback(res.data.success);
-  });
-}
-
-/***/ }),
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static/development/pages/user.js"],{
 
 /***/ "./api/api.js":
 /*!********************!*\
@@ -197,191 +96,24 @@ var Token = /*#__PURE__*/function () {
 
 /***/ }),
 
-/***/ "./components/adverts/advertSearch.js":
-/*!********************************************!*\
-  !*** ./components/adverts/advertSearch.js ***!
-  \********************************************/
-/*! exports provided: AdvertsList, default */
+/***/ "./api/userAPI.js":
+/*!************************!*\
+  !*** ./api/userAPI.js ***!
+  \************************/
+/*! exports provided: getMyProfile */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AdvertsList", function() { return AdvertsList; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return AdvertSearch; });
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getMyProfile", function() { return getMyProfile; });
+/* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
 
-
-
-
-
-var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertSearch.js";
-var __jsx = react__WEBPACK_IMPORTED_MODULE_6___default.a.createElement;
-
-
-var AdvertsList = /*#__PURE__*/function (_React$Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(AdvertsList, _React$Component);
-
-  function AdvertsList(props) {
-    var _this;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertsList);
-
-    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertsList).call(this, props));
-    _this.state = {
-      adverts: []
-    };
-    return _this;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertsList, [{
-    key: "componentDidMount",
-    value: function componentDidMount() {
-      this.setState({
-        adverts: this.props.adverts
-      });
-    }
-  }, {
-    key: "componentDidUpdate",
-    value: function componentDidUpdate() {
-      if (this.state.adverts != this.props.adverts) this.setState({
-        adverts: this.props.adverts
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      return this.state.adverts.map(function (advert) {
-        return __jsx("div", {
-          key: advert.advertid,
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 21
-          },
-          __self: this
-        }, __jsx("h3", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 22
-          },
-          __self: this
-        }, advert.title), __jsx("p", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 23
-          },
-          __self: this
-        }, advert.description), __jsx("p", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 24
-          },
-          __self: this
-        }, advert.priceincents / 100), __jsx("img", {
-          width: "200px",
-          src: "data:image/jpeg;base64,".concat(advert.image),
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 25
-          },
-          __self: this
-        }));
-      });
-    }
-  }]);
-
-  return AdvertsList;
-}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
-
-var AdvertSearch = /*#__PURE__*/function (_React$Component2) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(AdvertSearch, _React$Component2);
-
-  function AdvertSearch() {
-    var _this2;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertSearch);
-
-    _this2 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertSearch).call(this));
-    _this2.state = {
-      searchQuery: "",
-      searchResults: []
-    };
-    _this2.handleSearch = _this2.handleSearch.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__["default"])(_this2));
-    _this2.handleSearchQuery = _this2.handleSearchQuery.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__["default"])(_this2));
-    return _this2;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertSearch, [{
-    key: "handleSearchQuery",
-    value: function handleSearchQuery(e) {
-      this.setState({
-        searchQuery: e.currentTarget.value
-      });
-    }
-  }, {
-    key: "handleSearch",
-    value: function handleSearch(e) {
-      var _this3 = this;
-
-      e.preventDefault();
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_7__["searchAdverts"])(this.state.searchQuery, function (res) {
-        _this3.setState({
-          searchResults: res
-        });
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this4 = this;
-
-      return __jsx("div", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 52
-        },
-        __self: this
-      }, __jsx("input", {
-        type: "text",
-        placeholder: "Paie\u0161ka",
-        onChange: function onChange(e) {
-          _this4.handleSearchQuery(e);
-        },
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 53
-        },
-        __self: this
-      }), __jsx("button", {
-        onClick: function onClick(e) {
-          _this4.handleSearch(e);
-        },
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 54
-        },
-        __self: this
-      }, "Ie\u0161koti"), __jsx(AdvertsList, {
-        adverts: this.state.searchResults,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 55
-        },
-        __self: this
-      }));
-    }
-  }]);
-
-  return AdvertSearch;
-}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
+function getMyProfile(callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/user/profile/me').then(function (res) {
+    callback(res.data.profile);
+  });
+}
 
 
 
@@ -7858,21 +7590,21 @@ var assign=Object.assign.bind(Object);function g(){return assign;}Object.defineP
 
 /***/ }),
 
-/***/ "./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js!./":
-/*!**********************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
-  \**********************************************************************************************************************************************************************************/
+/***/ "./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js!./":
+/*!**********************************************************************************************************************************************************************!*\
+  !*** ./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js ***!
+  \**********************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-    (window.__NEXT_P=window.__NEXT_P||[]).push(["/my-adverts", function() {
-      var mod = __webpack_require__(/*! ./pages/my-adverts/index.js */ "./pages/my-adverts/index.js")
+    (window.__NEXT_P=window.__NEXT_P||[]).push(["/user", function() {
+      var mod = __webpack_require__(/*! ./pages/user/index.js */ "./pages/user/index.js")
       if(true) {
-        module.hot.accept(/*! ./pages/my-adverts/index.js */ "./pages/my-adverts/index.js", function() {
-          if(!next.router.components["/my-adverts"]) return
-          var updatedPage = __webpack_require__(/*! ./pages/my-adverts/index.js */ "./pages/my-adverts/index.js")
-          next.router.update("/my-adverts", updatedPage)
+        module.hot.accept(/*! ./pages/user/index.js */ "./pages/user/index.js", function() {
+          if(!next.router.components["/user"]) return
+          var updatedPage = __webpack_require__(/*! ./pages/user/index.js */ "./pages/user/index.js")
+          next.router.update("/user", updatedPage)
         })
       }
       return mod
@@ -14020,234 +13752,129 @@ module.exports = function(module) {
 
 /***/ }),
 
-/***/ "./pages/my-adverts/index.js":
-/*!***********************************!*\
-  !*** ./pages/my-adverts/index.js ***!
-  \***********************************/
+/***/ "./pages/user/index.js":
+/*!*****************************!*\
+  !*** ./pages/user/index.js ***!
+  \*****************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../components/adverts/advertSearch */ "./components/adverts/advertSearch.js");
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! next/link */ "./node_modules/next/link.js");
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(next_link__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! next/link */ "./node_modules/next/link.js");
+/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(next_link__WEBPACK_IMPORTED_MODULE_6__);
+/* harmony import */ var _api_userAPI__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../api/userAPI */ "./api/userAPI.js");
+/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
 
 
 
 
 
-
-var _jsxFileName = "/home/ibragim/mclubUI/pages/my-adverts/index.js";
-var __jsx = react__WEBPACK_IMPORTED_MODULE_6___default.a.createElement;
-
+var _jsxFileName = "/home/ibragim/mclubUI/pages/user/index.js";
+var __jsx = react__WEBPACK_IMPORTED_MODULE_5___default.a.createElement;
 
 
 
 
 
-var MyAdvertsList = /*#__PURE__*/function (_AdvertsList) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(MyAdvertsList, _AdvertsList);
+var UserProfile = /*#__PURE__*/function (_React$Component) {
+  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_4__["default"])(UserProfile, _React$Component);
 
-  function MyAdvertsList(props) {
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, MyAdvertsList);
+  function UserProfile() {
+    var _this;
 
-    return Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(MyAdvertsList).call(this, props));
-  }
+    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, UserProfile);
 
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(MyAdvertsList, [{
-    key: "render",
-    value: function render() {
-      var _this = this;
-
-      return this.state.adverts.map(function (advert) {
-        return __jsx("div", {
-          key: advert.advertid,
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 14
-          },
-          __self: this
-        }, __jsx("h3", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 15
-          },
-          __self: this
-        }, advert.title), __jsx("p", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 16
-          },
-          __self: this
-        }, advert.description), __jsx("p", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 17
-          },
-          __self: this
-        }, advert.priceincents / 100), __jsx("p", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 18
-          },
-          __self: this
-        }, advert.category), __jsx("img", {
-          width: "200px",
-          src: "data:image/jpeg;base64,".concat(advert.image),
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 19
-          },
-          __self: this
-        }), __jsx(next_link__WEBPACK_IMPORTED_MODULE_9___default.a, {
-          href: "/my-adverts/edit?id=".concat(advert.advertid),
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 20
-          },
-          __self: this
-        }, __jsx("a", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 21
-          },
-          __self: this
-        }, "Redaguoti")), __jsx("a", {
-          href: "#delete",
-          style: {
-            marginLeft: '10px'
-          },
-          onClick: function onClick(e) {
-            _this.props.onAdvertDelete(e, advert.advertid);
-          },
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 23
-          },
-          __self: this
-        }, "I\u0161trinti"));
-      });
-    }
-  }]);
-
-  return MyAdvertsList;
-}(_components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_7__["AdvertsList"]);
-
-var MyAdverts = /*#__PURE__*/function (_React$Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(MyAdverts, _React$Component);
-
-  function MyAdverts() {
-    var _this2;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, MyAdverts);
-
-    _this2 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(MyAdverts).call(this));
-    _this2.handleDelete = _this2.handleDelete.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__["default"])(_this2));
-    _this2.state = {
-      adverts: []
+    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__["default"])(UserProfile).call(this));
+    _this.state = {
+      profile: {
+        name: "",
+        surname: "",
+        email: "",
+        phone: ""
+      }
     };
-    return _this2;
+    return _this;
   }
 
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(MyAdverts, [{
+  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(UserProfile, [{
     key: "componentDidMount",
     value: function componentDidMount() {
-      var _this3 = this;
+      var _this2 = this;
 
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["getMyAdverts"])(function (res) {
-        _this3.setState({
-          adverts: res
-        });
-      });
-    }
-  }, {
-    key: "handleDelete",
-    value: function handleDelete(e, advertid) {
-      var _this4 = this;
-
-      e.preventDefault();
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["deleteAdvert"])(advertid, function (res) {
-        var noDeletedElement = _this4.state.adverts.filter(function (advert) {
-          return advert.advertid !== advertid;
-        });
-
-        _this4.setState({
-          adverts: noDeletedElement
+      Object(_api_userAPI__WEBPACK_IMPORTED_MODULE_7__["getMyProfile"])(function (res) {
+        _this2.setState({
+          profile: res
         });
       });
     }
   }, {
     key: "render",
     value: function render() {
-      var _this5 = this;
-
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 52
+          lineNumber: 20
         },
         __self: this
-      }, __jsx("h1", {
+      }, __jsx("h3", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 53
+          lineNumber: 21
         },
         __self: this
-      }, "Mano skelbimai"), __jsx(next_link__WEBPACK_IMPORTED_MODULE_9___default.a, {
-        href: "/my-adverts/add",
+      }, "".concat(this.state.profile.name, " ").concat(this.state.profile.surname)), __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 54
+          lineNumber: 22
         },
         __self: this
-      }, __jsx("a", {
+      }, __jsx("h4", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 55
+          lineNumber: 23
         },
         __self: this
-      }, "\u012Ed\u0117ti skelbim\u0105")), __jsx(MyAdvertsList, {
-        onAdvertDelete: function onAdvertDelete(e, advertid) {
-          _this5.handleDelete(e, advertid);
-        },
-        adverts: this.state.adverts,
+      }, "Kontaktai"), __jsx("p", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 57
+          lineNumber: 24
         },
         __self: this
-      }));
+      }, this.state.profile.email), __jsx("p", {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 25
+        },
+        __self: this
+      }, this.state.profile.phone)));
     }
   }]);
 
-  return MyAdverts;
-}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
+  return UserProfile;
+}(react__WEBPACK_IMPORTED_MODULE_5___default.a.Component);
 
 /* harmony default export */ __webpack_exports__["default"] = (function () {
-  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_10__["default"], {
+  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_8__["default"], {
     key: 0,
-    title: "Mano skelbimai",
+    title: "Mano paskyra",
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 65
+      lineNumber: 34
     },
     __self: this
-  }), __jsx(MyAdverts, {
+  }), __jsx(UserProfile, {
     key: 1,
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 66
+      lineNumber: 35
     },
     __self: this
   })];
@@ -14255,14 +13882,14 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 3:
-/*!**************************************************************************************************************************************!*\
-  !*** multi next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
-  \**************************************************************************************************************************************/
+/***/ 1:
+/*!**************************************************************************************************************************!*\
+  !*** multi next-client-pages-loader?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js ***!
+  \**************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js! */"./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js!./");
+module.exports = __webpack_require__(/*! next-client-pages-loader?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js! */"./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js!./");
 
 
 /***/ }),
@@ -14278,5 +13905,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[3,"static/runtime/webpack.js"]]]);
-//# sourceMappingURL=my-adverts.js.map
+},[[1,"static/runtime/webpack.js"]]]);
+//# sourceMappingURL=user.js.map

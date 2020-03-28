@@ -1,4 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static/development/pages/my-adverts/edit.js"],{
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static/development/pages/index.js"],{
 
 /***/ "./api/advertsAPI.js":
 /*!***************************!*\
@@ -197,21 +197,22 @@ var Token = /*#__PURE__*/function () {
 
 /***/ }),
 
-/***/ "./components/adverts/advertForm.js":
-/*!******************************************!*\
-  !*** ./components/adverts/advertForm.js ***!
-  \******************************************/
-/*! exports provided: default */
+/***/ "./components/adverts/advertSearch.js":
+/*!********************************************!*\
+  !*** ./components/adverts/advertSearch.js ***!
+  \********************************************/
+/*! exports provided: AdvertsList, default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return AdvertForm; });
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AdvertsList", function() { return AdvertsList; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return AdvertSearch; });
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_6__);
@@ -222,555 +223,167 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertForm.js";
+var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertSearch.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_6___default.a.createElement;
 
 
+var AdvertsList = /*#__PURE__*/function (_React$Component) {
+  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(AdvertsList, _React$Component);
 
-var AdvertForm = /*#__PURE__*/function (_React$Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(AdvertForm, _React$Component);
-
-  function AdvertForm(props) {
+  function AdvertsList(props) {
     var _this;
 
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, AdvertForm);
+    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertsList);
 
-    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__["default"])(AdvertForm).call(this, props));
-    _this.handleTitleChange = _this.handleTitleChange.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
-    _this.handleDescriptionChange = _this.handleDescriptionChange.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
-    _this.handlePriceChange = _this.handlePriceChange.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
-    _this.handleCategory = _this.handleCategory.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
-    _this.handleOnSubmit = _this.handleOnSubmit.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
+    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertsList).call(this, props));
     _this.state = {
-      title: "",
-      description: "",
-      priceincents: "",
-      category: 0,
-      images: []
+      adverts: []
     };
     return _this;
   }
 
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(AdvertForm, [{
+  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertsList, [{
     key: "componentDidMount",
     value: function componentDidMount() {
-      var _this2 = this;
-
-      if (this.props.advertid != null) {
-        Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_7__["getAdvert"])(this.props.advertid, function (res) {
-          _this2.setState({
-            title: res.title,
-            description: res.description,
-            priceincents: res.priceincents,
-            category: res.category,
-            images: res.images
-          });
-        });
-      }
-    }
-  }, {
-    key: "handleTitleChange",
-    value: function handleTitleChange(e) {
       this.setState({
-        title: e.currentTarget.value
+        adverts: this.props.adverts
       });
     }
   }, {
-    key: "handleDescriptionChange",
-    value: function handleDescriptionChange(e) {
-      this.setState({
-        description: e.currentTarget.value
+    key: "componentDidUpdate",
+    value: function componentDidUpdate() {
+      if (this.state.adverts != this.props.adverts) this.setState({
+        adverts: this.props.adverts
       });
-    }
-  }, {
-    key: "handlePriceChange",
-    value: function handlePriceChange(e) {
-      this.setState({
-        priceincents: e.currentTarget.value * 100
-      });
-    }
-  }, {
-    key: "handleCategory",
-    value: function handleCategory(e) {
-      this.setState({
-        category: e.currentTarget.value
-      });
-    }
-  }, {
-    key: "handleOnSubmit",
-    value: function handleOnSubmit(e) {
-      e.preventDefault();
-      this.props.onFormSubmit(this.state);
     }
   }, {
     key: "render",
     value: function render() {
+      return this.state.adverts.map(function (advert) {
+        return __jsx("div", {
+          key: advert.advertid,
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 21
+          },
+          __self: this
+        }, __jsx("h3", {
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 22
+          },
+          __self: this
+        }, advert.title), __jsx("p", {
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 23
+          },
+          __self: this
+        }, advert.description), __jsx("p", {
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 24
+          },
+          __self: this
+        }, advert.priceincents / 100), __jsx("img", {
+          width: "200px",
+          src: "data:image/jpeg;base64,".concat(advert.image),
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 25
+          },
+          __self: this
+        }));
+      });
+    }
+  }]);
+
+  return AdvertsList;
+}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
+
+var AdvertSearch = /*#__PURE__*/function (_React$Component2) {
+  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(AdvertSearch, _React$Component2);
+
+  function AdvertSearch() {
+    var _this2;
+
+    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertSearch);
+
+    _this2 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertSearch).call(this));
+    _this2.state = {
+      searchQuery: "",
+      searchResults: []
+    };
+    _this2.handleSearch = _this2.handleSearch.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__["default"])(_this2));
+    _this2.handleSearchQuery = _this2.handleSearchQuery.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_0__["default"])(_this2));
+    return _this2;
+  }
+
+  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertSearch, [{
+    key: "handleSearchQuery",
+    value: function handleSearchQuery(e) {
+      this.setState({
+        searchQuery: e.currentTarget.value
+      });
+    }
+  }, {
+    key: "handleSearch",
+    value: function handleSearch(e) {
+      var _this3 = this;
+
+      e.preventDefault();
+      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_7__["searchAdverts"])(this.state.searchQuery, function (res) {
+        _this3.setState({
+          searchResults: res
+        });
+      });
+    }
+  }, {
+    key: "render",
+    value: function render() {
+      var _this4 = this;
+
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
           lineNumber: 52
         },
         __self: this
-      }, __jsx("form", {
-        onSubmit: this.handleOnSubmit,
+      }, __jsx("input", {
+        type: "text",
+        placeholder: "Paie\u0161ka",
+        onChange: function onChange(e) {
+          _this4.handleSearchQuery(e);
+        },
         __source: {
           fileName: _jsxFileName,
           lineNumber: 53
         },
         __self: this
-      }, __jsx("input", {
-        name: "title",
-        type: "text",
-        placeholder: "Antra\u0161t\u0117",
-        onChange: this.handleTitleChange,
-        required: true,
+      }), __jsx("button", {
+        onClick: function onClick(e) {
+          _this4.handleSearch(e);
+        },
         __source: {
           fileName: _jsxFileName,
           lineNumber: 54
         },
         __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 54
-        },
-        __self: this
-      }), __jsx("textarea", {
-        rows: "5",
-        cols: "50",
-        name: "description",
-        type: "text",
-        placeholder: "Apra\u0161ymas",
-        onChange: this.handleDescriptionChange,
-        required: true,
+      }, "Ie\u0161koti"), __jsx(AdvertsList, {
+        adverts: this.state.searchResults,
         __source: {
           fileName: _jsxFileName,
           lineNumber: 55
-        },
-        __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 56
-        },
-        __self: this
-      }), __jsx("input", {
-        name: "priceincents",
-        type: "text",
-        placeholder: "Kaina",
-        onChange: this.handlePriceChange,
-        required: true,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 56
-        },
-        __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 57
-        },
-        __self: this
-      }), __jsx("select", {
-        name: "category",
-        onChange: this.handleCategory,
-        required: true,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 57
-        },
-        __self: this
-      }, __jsx("option", {
-        value: 0,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 58
-        },
-        __self: this
-      }, "Kategorija 1"), __jsx("option", {
-        value: 1,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 59
-        },
-        __self: this
-      }, "Kategorija 2")), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 60
-        },
-        __self: this
-      }), __jsx("input", {
-        type: "submit",
-        value: "Paskelbti",
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 61
-        },
-        __self: this
-      })));
-    }
-  }]);
-
-  return AdvertForm;
-}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
-
-
-
-/***/ }),
-
-/***/ "./components/adverts/advertImage.js":
-/*!*******************************************!*\
-  !*** ./components/adverts/advertImage.js ***!
-  \*******************************************/
-/*! exports provided: AdvertAddImgForm, ManageImages */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AdvertAddImgForm", function() { return AdvertAddImgForm; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ManageImages", function() { return ManageImages; });
-/* harmony import */ var _babel_runtime_corejs2_core_js_array_from__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/core-js/array/from */ "./node_modules/@babel/runtime-corejs2/core-js/array/from.js");
-/* harmony import */ var _babel_runtime_corejs2_core_js_array_from__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_corejs2_core_js_array_from__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-
-
-
-
-
-
-
-var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
-var __jsx = react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement;
-
-
-
- // add advert
-
-var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__["default"])(AdvertAddImgForm, _React$Component);
-
-  function AdvertAddImgForm(props) {
-    var _this2;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertAddImgForm);
-
-    _this2 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertAddImgForm).call(this, props));
-    _this2.handleFileSelection = _this2.handleFileSelection.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this2));
-    _this2.state = {
-      files: [],
-      expectedQuantity: 0
-    };
-    return _this2;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertAddImgForm, [{
-    key: "handleFileSelection",
-    value: function handleFileSelection(e) {
-      var _this3 = this;
-
-      var upload = e.currentTarget.files;
-      var invalid = false;
-
-      _babel_runtime_corejs2_core_js_array_from__WEBPACK_IMPORTED_MODULE_0___default()(upload).forEach(function (file) {
-        if (file.type !== "image/jpeg") invalid = true;
-      });
-
-      if (!invalid) {
-        this.setState({
-          expectedQuantity: upload.length
-        });
-
-        var _loop = function _loop(i) {
-          var reader = new FileReader();
-          reader.readAsDataURL(upload[i]);
-          var _this = _this3;
-
-          reader.onload = function () {
-            var files = _this.state.files;
-            files.push(reader.result.split(',')[1]);
-
-            _this.setState({
-              files: files
-            });
-          };
-        };
-
-        for (var i = 0; i < upload.length; i++) {
-          _loop(i);
-        }
-      } else {
-        alert("Neteisingas failo formatas!");
-      }
-    }
-  }, {
-    key: "componentDidUpdate",
-    value: function componentDidUpdate() {
-      if (this.state.expectedQuantity == this.state.files.length && this.state.files.length > 0) {
-        this.props.onImagesUpload(this.state.files);
-        this.setState({
-          files: [],
-          expectedQuantity: 0
-        });
-      }
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      return __jsx("div", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 47
-        },
-        __self: this
-      }, __jsx("input", {
-        type: "file",
-        multiple: true,
-        onChange: this.handleFileSelection,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 48
         },
         __self: this
       }));
     }
   }]);
 
-  return AdvertAddImgForm;
-}(react__WEBPACK_IMPORTED_MODULE_7___default.a.Component); // edit advert
+  return AdvertSearch;
+}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
 
-var ManageImages = /*#__PURE__*/function (_React$Component2) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__["default"])(ManageImages, _React$Component2);
 
-  function ManageImages(props) {
-    var _this4;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, ManageImages);
-
-    _this4 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(ManageImages).call(this, props));
-    _this4.handleImageDelete = _this4.handleImageDelete.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
-    _this4.handleImageUploadBtn = _this4.handleImageUploadBtn.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
-    _this4.uploadImages = _this4.uploadImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
-    _this4.handleImgReorder = _this4.handleImgReorder.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
-    _this4.state = {
-      images: _this4.props.images,
-      advertid: _this4.props.advertid,
-      showAddImgForm: false
-    };
-    return _this4;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(ManageImages, [{
-    key: "handleImageUploadBtn",
-    value: function handleImageUploadBtn() {
-      this.setState({
-        showAddImgForm: true
-      });
-    }
-  }, {
-    key: "handleImageDelete",
-    value: function handleImageDelete(imgIndex) {
-      var _this5 = this;
-
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["deleteAdvertImage"])(this.state.advertid, imgIndex, function (res) {
-        var newImagesList = [];
-
-        for (var i = 0; i < _this5.state.images.length; i++) {
-          if (i != imgIndex) {
-            newImagesList.push(_this5.state.images[i]);
-          }
-        }
-
-        _this5.setState({
-          images: newImagesList
-        });
-      });
-    }
-  }, {
-    key: "uploadImages",
-    value: function uploadImages(images) {
-      var _this6 = this;
-
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["addAdditionalAdvertImage"])(this.state.advertid, images, function (res) {
-        var newImagesList = _this6.state.images;
-        newImagesList = newImagesList.concat(images);
-
-        _this6.setState({
-          images: newImagesList
-        });
-      });
-    }
-  }, {
-    key: "handleImgReorder",
-    value: function handleImgReorder(direction, imgIndex) {
-      function send(context, order) {
-        var imagesCopy = context.state.images;
-        Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["reorderAdvertImages"])(context.state.advertid, order, function (res) {
-          var temp;
-
-          for (var key in order) {
-            temp = imagesCopy[key];
-            imagesCopy[key] = imagesCopy[order[key]];
-            imagesCopy[order[key]] = temp;
-          }
-
-          context.setState({
-            images: imagesCopy
-          });
-        });
-      }
-
-      var order = new Object();
-
-      if (direction == 1) {
-        if (imgIndex > 0) {
-          order[imgIndex] = imgIndex - 1;
-          send(this, order);
-        }
-      } else if (direction == 0) {
-        if (imgIndex < this.state.images.length) {
-          order[imgIndex] = imgIndex + 1;
-          send(this, order);
-        }
-      }
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this7 = this;
-
-      return [this.state.showAddImgForm ? __jsx(AdvertAddAdditionalImgForm, {
-        onImagesUpload: this.uploadImages,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 122
-        },
-        __self: this
-      }) : __jsx("button", {
-        onClick: this.handleImageUploadBtn,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 122
-        },
-        __self: this
-      }, "Prid\u0117ti"), this.state.images.map(function (image, index) {
-        return __jsx("div", {
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 125
-          },
-          __self: this
-        }, __jsx("img", {
-          width: "200px",
-          src: "data:image/jpeg;base64,".concat(image),
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 126
-          },
-          __self: this
-        }), __jsx("button", {
-          onClick: function onClick() {
-            _this7.handleImgReorder(1, index);
-          },
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 127
-          },
-          __self: this
-        }, "Pirmyn"), __jsx("button", {
-          onClick: function onClick() {
-            _this7.handleImgReorder(0, index);
-          },
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 128
-          },
-          __self: this
-        }, "Atgal"), __jsx("button", {
-          onClick: function onClick() {
-            _this7.handleImageDelete(index);
-          },
-          __source: {
-            fileName: _jsxFileName,
-            lineNumber: 129
-          },
-          __self: this
-        }, "I\u0161trinti"));
-      })];
-    }
-  }]);
-
-  return ManageImages;
-}(react__WEBPACK_IMPORTED_MODULE_7___default.a.Component);
-
-var AdvertAddAdditionalImgForm = /*#__PURE__*/function (_React$Component3) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__["default"])(AdvertAddAdditionalImgForm, _React$Component3);
-
-  function AdvertAddAdditionalImgForm(props) {
-    var _this8;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertAddAdditionalImgForm);
-
-    _this8 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertAddAdditionalImgForm).call(this, props));
-    _this8.saveImages = _this8.saveImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this8));
-    _this8.handleImages = _this8.handleImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this8));
-    _this8.state = {
-      images: []
-    };
-    return _this8;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertAddAdditionalImgForm, [{
-    key: "handleImages",
-    value: function handleImages(images) {
-      if (this.state.images != images) {
-        this.setState({
-          images: images
-        });
-      }
-    }
-  }, {
-    key: "saveImages",
-    value: function saveImages() {
-      this.props.onImagesUpload(this.state.images);
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      return __jsx("div", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 157
-        },
-        __self: this
-      }, __jsx(AdvertAddImgForm, {
-        onImagesUpload: this.handleImages,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 158
-        },
-        __self: this
-      }), __jsx("button", {
-        onClick: this.saveImages,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 159
-        },
-        __self: this
-      }, "I\u0161saugoti"));
-    }
-  }]);
-
-  return AdvertAddAdditionalImgForm;
-}(react__WEBPACK_IMPORTED_MODULE_7___default.a.Component);
 
 /***/ }),
 
@@ -8245,21 +7858,21 @@ var assign=Object.assign.bind(Object);function g(){return assign;}Object.defineP
 
 /***/ }),
 
-/***/ "./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js!./":
-/*!****************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js ***!
-  \****************************************************************************************************************************************************************************************/
+/***/ "./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js!./":
+/*!***********************************************************************************************************************************************************!*\
+  !*** ./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js ***!
+  \***********************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-    (window.__NEXT_P=window.__NEXT_P||[]).push(["/my-adverts/edit", function() {
-      var mod = __webpack_require__(/*! ./pages/my-adverts/edit.js */ "./pages/my-adverts/edit.js")
+    (window.__NEXT_P=window.__NEXT_P||[]).push(["/", function() {
+      var mod = __webpack_require__(/*! ./pages/index.js */ "./pages/index.js")
       if(true) {
-        module.hot.accept(/*! ./pages/my-adverts/edit.js */ "./pages/my-adverts/edit.js", function() {
-          if(!next.router.components["/my-adverts/edit"]) return
-          var updatedPage = __webpack_require__(/*! ./pages/my-adverts/edit.js */ "./pages/my-adverts/edit.js")
-          next.router.update("/my-adverts/edit", updatedPage)
+        module.hot.accept(/*! ./pages/index.js */ "./pages/index.js", function() {
+          if(!next.router.components["/"]) return
+          var updatedPage = __webpack_require__(/*! ./pages/index.js */ "./pages/index.js")
+          next.router.update("/", updatedPage)
         })
       }
       return mod
@@ -14407,261 +14020,92 @@ module.exports = function(module) {
 
 /***/ }),
 
-/***/ "./pages/my-adverts/edit.js":
-/*!**********************************!*\
-  !*** ./pages/my-adverts/edit.js ***!
-  \**********************************/
+/***/ "./pages/index.js":
+/*!************************!*\
+  !*** ./pages/index.js ***!
+  \************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Home; });
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/classCallCheck */ "./node_modules/@babel/runtime-corejs2/helpers/esm/classCallCheck.js");
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/createClass */ "./node_modules/@babel/runtime-corejs2/helpers/esm/createClass.js");
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/possibleConstructorReturn */ "./node_modules/@babel/runtime-corejs2/helpers/esm/possibleConstructorReturn.js");
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/getPrototypeOf */ "./node_modules/@babel/runtime-corejs2/helpers/esm/getPrototypeOf.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/assertThisInitialized */ "./node_modules/@babel/runtime-corejs2/helpers/esm/assertThisInitialized.js");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! next/router */ "./node_modules/next/dist/client/router.js");
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-/* harmony import */ var _components_adverts_advertForm__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../components/adverts/advertForm */ "./components/adverts/advertForm.js");
-/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
-/* harmony import */ var _components_adverts_advertImage__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../components/adverts/advertImage */ "./components/adverts/advertImage.js");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @babel/runtime-corejs2/helpers/esm/inherits */ "./node_modules/@babel/runtime-corejs2/helpers/esm/inherits.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_5__);
+/* harmony import */ var _components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../components/adverts/advertSearch */ "./components/adverts/advertSearch.js");
+/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../components/header/header */ "./components/header/header.js");
 
 
 
 
 
-
-var _jsxFileName = "/home/ibragim/mclubUI/pages/my-adverts/edit.js";
-var __jsx = react__WEBPACK_IMPORTED_MODULE_6___default.a.createElement;
-
+var _jsxFileName = "/home/ibragim/mclubUI/pages/index.js";
+var __jsx = react__WEBPACK_IMPORTED_MODULE_5___default.a.createElement;
 
 
 
 
+var Home = /*#__PURE__*/function (_React$Component) {
+  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_4__["default"])(Home, _React$Component);
 
+  function Home() {
+    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, Home);
 
-
-var EditAdvertForm = /*#__PURE__*/function (_AdvertForm) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(EditAdvertForm, _AdvertForm);
-
-  function EditAdvertForm() {
-    var _this;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, EditAdvertForm);
-
-    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__["default"])(EditAdvertForm).call(this));
-    _this.loadManagePhotos = _this.loadManagePhotos.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this));
-    return _this;
+    return Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__["default"])(Home).call(this));
   }
 
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(EditAdvertForm, [{
-    key: "loadManagePhotos",
-    value: function loadManagePhotos() {
-      this.setState({
-        manageImagesClicked: true
-      });
-    }
-  }, {
+  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(Home, [{
     key: "render",
     value: function render() {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 21
-        },
-        __self: this
-      }, __jsx("form", {
-        onSubmit: this.handleOnSubmit,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 22
-        },
-        __self: this
-      }, __jsx("input", {
-        name: "title",
-        type: "text",
-        placeholder: "Antra\u0161t\u0117",
-        defaultValue: this.state.title,
-        onChange: this.handleTitleChange,
-        required: true,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 23
-        },
-        __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 23
-        },
-        __self: this
-      }), __jsx("textarea", {
-        rows: "5",
-        cols: "50",
-        name: "description",
-        type: "text",
-        placeholder: "Apra\u0161ymas",
-        defaultValue: this.state.description,
-        onChange: this.handleDescriptionChange,
-        required: true,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 24
-        },
-        __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 25
-        },
-        __self: this
-      }), __jsx("input", {
-        name: "priceincents",
-        type: "text",
-        placeholder: "Kaina",
-        defaultValue: this.state.priceincents,
-        onChange: this.handlePriceChange,
-        required: true,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 25
-        },
-        __self: this
-      }), __jsx("br", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 26
-        },
-        __self: this
-      }), __jsx("input", {
-        type: "submit",
-        value: "Paskelbti",
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 26
-        },
-        __self: this
-      })), this.state.manageImagesClicked ? __jsx(_components_adverts_advertImage__WEBPACK_IMPORTED_MODULE_11__["ManageImages"], {
-        images: this.state.images,
-        advertid: this.props.advertid,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 30
-        },
-        __self: this
-      }) : __jsx("button", {
-        onClick: this.loadManagePhotos,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 30
-        },
-        __self: this
-      }, "Tvarkyti nuotraukas"));
-    }
-  }]);
-
-  return EditAdvertForm;
-}(_components_adverts_advertForm__WEBPACK_IMPORTED_MODULE_9__["default"]);
-
-var EditAdvert = /*#__PURE__*/function (_React$Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__["default"])(EditAdvert, _React$Component);
-
-  function EditAdvert(props) {
-    var _this2;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, EditAdvert);
-
-    _this2 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_2__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_3__["default"])(EditAdvert).call(this, props));
-    _this2.handleOnSubmit = _this2.handleOnSubmit.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_4__["default"])(_this2));
-    _this2.state = {
-      query: {},
-      manageImagesClicked: false
-    };
-    return _this2;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(EditAdvert, [{
-    key: "componentDidMount",
-    value: function componentDidMount() {
-      this.setState({
-        query: this.props.query
-      });
-    }
-  }, {
-    key: "handleOnSubmit",
-    value: function handleOnSubmit(advert) {
-      var params = advert;
-      params.advertid = this.props.query.id;
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["editAdvert"])(params, function (res) {
-        next_router__WEBPACK_IMPORTED_MODULE_7___default.a.push('/my-adverts');
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      return __jsx("div", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 58
+          lineNumber: 12
         },
         __self: this
       }, __jsx("h1", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 59
+          lineNumber: 13
         },
         __self: this
-      }, "Redaguojamas skelbimas [ID=", this.state.query.id, "]"), __jsx(EditAdvertForm, {
-        onFormSubmit: this.handleOnSubmit,
-        advertid: this.props.query.id,
+      }, "MClub Pagrindinis."), __jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        title: "Mclub pagrindinis",
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 60
+          lineNumber: 14
+        },
+        __self: this
+      }), __jsx(_components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 15
         },
         __self: this
       }));
     }
   }]);
 
-  return EditAdvert;
-}(react__WEBPACK_IMPORTED_MODULE_6___default.a.Component);
+  return Home;
+}(react__WEBPACK_IMPORTED_MODULE_5___default.a.Component);
 
-/* harmony default export */ __webpack_exports__["default"] = (function () {
-  var router = Object(next_router__WEBPACK_IMPORTED_MODULE_7__["useRouter"])();
-  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_10__["default"], {
-    key: 0,
-    title: "Redaguoti skelbim\u0105",
-    __source: {
-      fileName: _jsxFileName,
-      lineNumber: 69
-    },
-    __self: this
-  }), __jsx(EditAdvert, {
-    key: 1,
-    query: router.query,
-    __source: {
-      fileName: _jsxFileName,
-      lineNumber: 70
-    },
-    __self: this
-  })];
-});
+
 
 /***/ }),
 
-/***/ 5:
-/*!********************************************************************************************************************************************!*\
-  !*** multi next-client-pages-loader?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js ***!
-  \********************************************************************************************************************************************/
+/***/ 2:
+/*!***************************************************************************************************************!*\
+  !*** multi next-client-pages-loader?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js ***!
+  \***************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! next-client-pages-loader?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js! */"./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js!./");
+module.exports = __webpack_require__(/*! next-client-pages-loader?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js! */"./node_modules/next/dist/build/webpack/loaders/next-client-pages-loader.js?page=%2F&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Findex.js!./");
 
 
 /***/ }),
@@ -14677,5 +14121,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[5,"static/runtime/webpack.js"]]]);
-//# sourceMappingURL=edit.js.map
+},[[2,"static/runtime/webpack.js"]]]);
+//# sourceMappingURL=index.js.map

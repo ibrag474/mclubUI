@@ -1,7 +1,7 @@
 module.exports =
 /******/ (function(modules) { // webpackBootstrap
 /******/ 	// The module cache
-/******/ 	var installedModules = require('../../../../ssr-module-cache.js');
+/******/ 	var installedModules = require('../../../ssr-module-cache.js');
 /******/
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 7);
+/******/ 	return __webpack_require__(__webpack_require__.s = 4);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -276,81 +276,108 @@ class Token {
 
 /***/ }),
 
-/***/ "./components/adverts/advertForm.js":
-/*!******************************************!*\
-  !*** ./components/adverts/advertForm.js ***!
-  \******************************************/
-/*! exports provided: default */
+/***/ "./components/adverts/advertSearch.js":
+/*!********************************************!*\
+  !*** ./components/adverts/advertSearch.js ***!
+  \********************************************/
+/*! exports provided: AdvertsList, default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return AdvertForm; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AdvertsList", function() { return AdvertsList; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return AdvertSearch; });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertForm.js";
+var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertSearch.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
 
 
-class AdvertForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+class AdvertsList extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
   constructor(props) {
     super(props);
-    this.handleTitleChange = this.handleTitleChange.bind(this);
-    this.handleDescriptionChange = this.handleDescriptionChange.bind(this);
-    this.handlePriceChange = this.handlePriceChange.bind(this);
-    this.handleCategory = this.handleCategory.bind(this);
-    this.handleOnSubmit = this.handleOnSubmit.bind(this);
     this.state = {
-      title: "",
-      description: "",
-      priceincents: "",
-      category: 0,
-      images: []
+      adverts: []
     };
   }
 
   componentDidMount() {
-    if (this.props.advertid != null) {
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["getAdvert"])(this.props.advertid, res => {
-        this.setState({
-          title: res.title,
-          description: res.description,
-          priceincents: res.priceincents,
-          category: res.category,
-          images: res.images
-        });
-      });
-    }
-  }
-
-  handleTitleChange(e) {
     this.setState({
-      title: e.currentTarget.value
+      adverts: this.props.adverts
     });
   }
 
-  handleDescriptionChange(e) {
-    this.setState({
-      description: e.currentTarget.value
+  componentDidUpdate() {
+    if (this.state.adverts != this.props.adverts) this.setState({
+      adverts: this.props.adverts
     });
   }
 
-  handlePriceChange(e) {
-    this.setState({
-      priceincents: e.currentTarget.value * 100
+  render() {
+    return this.state.adverts.map(advert => {
+      return __jsx("div", {
+        key: advert.advertid,
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 21
+        },
+        __self: this
+      }, __jsx("h3", {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 22
+        },
+        __self: this
+      }, advert.title), __jsx("p", {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 23
+        },
+        __self: this
+      }, advert.description), __jsx("p", {
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 24
+        },
+        __self: this
+      }, advert.priceincents / 100), __jsx("img", {
+        width: "200px",
+        src: `data:image/jpeg;base64,${advert.image}`,
+        __source: {
+          fileName: _jsxFileName,
+          lineNumber: 25
+        },
+        __self: this
+      }));
     });
   }
 
-  handleCategory(e) {
+}
+class AdvertSearch extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+  constructor() {
+    super();
+    this.state = {
+      searchQuery: "",
+      searchResults: []
+    };
+    this.handleSearch = this.handleSearch.bind(this);
+    this.handleSearchQuery = this.handleSearchQuery.bind(this);
+  }
+
+  handleSearchQuery(e) {
     this.setState({
-      category: e.currentTarget.value
+      searchQuery: e.currentTarget.value
     });
   }
 
-  handleOnSubmit(e) {
+  handleSearch(e) {
     e.preventDefault();
-    this.props.onFormSubmit(this.state);
+    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["searchAdverts"])(this.state.searchQuery, res => {
+      this.setState({
+        searchResults: res
+      });
+    });
   }
 
   render() {
@@ -360,390 +387,34 @@ class AdvertForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component 
         lineNumber: 52
       },
       __self: this
-    }, __jsx("form", {
-      onSubmit: this.handleOnSubmit,
+    }, __jsx("input", {
+      type: "text",
+      placeholder: "Paie\u0161ka",
+      onChange: e => {
+        this.handleSearchQuery(e);
+      },
       __source: {
         fileName: _jsxFileName,
         lineNumber: 53
       },
       __self: this
-    }, __jsx("input", {
-      name: "title",
-      type: "text",
-      placeholder: "Antra\u0161t\u0117",
-      onChange: this.handleTitleChange,
-      required: true,
+    }), __jsx("button", {
+      onClick: e => {
+        this.handleSearch(e);
+      },
       __source: {
         fileName: _jsxFileName,
         lineNumber: 54
       },
       __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 54
-      },
-      __self: this
-    }), __jsx("textarea", {
-      rows: "5",
-      cols: "50",
-      name: "description",
-      type: "text",
-      placeholder: "Apra\u0161ymas",
-      onChange: this.handleDescriptionChange,
-      required: true,
+    }, "Ie\u0161koti"), __jsx(AdvertsList, {
+      adverts: this.state.searchResults,
       __source: {
         fileName: _jsxFileName,
         lineNumber: 55
       },
       __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 56
-      },
-      __self: this
-    }), __jsx("input", {
-      name: "priceincents",
-      type: "text",
-      placeholder: "Kaina",
-      onChange: this.handlePriceChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 56
-      },
-      __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 57
-      },
-      __self: this
-    }), __jsx("select", {
-      name: "category",
-      onChange: this.handleCategory,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 57
-      },
-      __self: this
-    }, __jsx("option", {
-      value: 0,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 58
-      },
-      __self: this
-    }, "Kategorija 1"), __jsx("option", {
-      value: 1,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 59
-      },
-      __self: this
-    }, "Kategorija 2")), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 60
-      },
-      __self: this
-    }), __jsx("input", {
-      type: "submit",
-      value: "Paskelbti",
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 61
-      },
-      __self: this
-    })));
-  }
-
-}
-
-/***/ }),
-
-/***/ "./components/adverts/advertImage.js":
-/*!*******************************************!*\
-  !*** ./components/adverts/advertImage.js ***!
-  \*******************************************/
-/*! exports provided: AdvertAddImgForm, ManageImages */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AdvertAddImgForm", function() { return AdvertAddImgForm; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "ManageImages", function() { return ManageImages; });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
-var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
-
-
-
- // add advert
-
-class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
-  constructor(props) {
-    super(props);
-    this.handleFileSelection = this.handleFileSelection.bind(this);
-    this.state = {
-      files: [],
-      expectedQuantity: 0
-    };
-  }
-
-  handleFileSelection(e) {
-    const upload = e.currentTarget.files;
-    let invalid = false;
-    Array.from(upload).forEach(file => {
-      if (file.type !== "image/jpeg") invalid = true;
-    });
-
-    if (!invalid) {
-      this.setState({
-        expectedQuantity: upload.length
-      });
-
-      for (let i = 0; i < upload.length; i++) {
-        const reader = new FileReader();
-        reader.readAsDataURL(upload[i]);
-
-        const _this = this;
-
-        reader.onload = function () {
-          let files = _this.state.files;
-          files.push(reader.result.split(',')[1]);
-
-          _this.setState({
-            files: files
-          });
-        };
-      }
-    } else {
-      alert("Neteisingas failo formatas!");
-    }
-  }
-
-  componentDidUpdate() {
-    if (this.state.expectedQuantity == this.state.files.length && this.state.files.length > 0) {
-      this.props.onImagesUpload(this.state.files);
-      this.setState({
-        files: [],
-        expectedQuantity: 0
-      });
-    }
-  }
-
-  render() {
-    return __jsx("div", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 47
-      },
-      __self: this
-    }, __jsx("input", {
-      type: "file",
-      multiple: true,
-      onChange: this.handleFileSelection,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 48
-      },
-      __self: this
     }));
-  }
-
-} // edit advert
-
-class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
-  constructor(props) {
-    super(props);
-    this.handleImageDelete = this.handleImageDelete.bind(this);
-    this.handleImageUploadBtn = this.handleImageUploadBtn.bind(this);
-    this.uploadImages = this.uploadImages.bind(this);
-    this.handleImgReorder = this.handleImgReorder.bind(this);
-    this.state = {
-      images: this.props.images,
-      advertid: this.props.advertid,
-      showAddImgForm: false
-    };
-  }
-
-  handleImageUploadBtn() {
-    this.setState({
-      showAddImgForm: true
-    });
-  }
-
-  handleImageDelete(imgIndex) {
-    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["deleteAdvertImage"])(this.state.advertid, imgIndex, res => {
-      let newImagesList = [];
-
-      for (let i = 0; i < this.state.images.length; i++) {
-        if (i != imgIndex) {
-          newImagesList.push(this.state.images[i]);
-        }
-      }
-
-      this.setState({
-        images: newImagesList
-      });
-    });
-  }
-
-  uploadImages(images) {
-    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["addAdditionalAdvertImage"])(this.state.advertid, images, res => {
-      let newImagesList = this.state.images;
-      newImagesList = newImagesList.concat(images);
-      this.setState({
-        images: newImagesList
-      });
-    });
-  }
-
-  handleImgReorder(direction, imgIndex) {
-    function send(context, order) {
-      let imagesCopy = context.state.images;
-      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["reorderAdvertImages"])(context.state.advertid, order, res => {
-        let temp;
-
-        for (let key in order) {
-          temp = imagesCopy[key];
-          imagesCopy[key] = imagesCopy[order[key]];
-          imagesCopy[order[key]] = temp;
-        }
-
-        context.setState({
-          images: imagesCopy
-        });
-      });
-    }
-
-    let order = new Object();
-
-    if (direction == 1) {
-      if (imgIndex > 0) {
-        order[imgIndex] = imgIndex - 1;
-        send(this, order);
-      }
-    } else if (direction == 0) {
-      if (imgIndex < this.state.images.length) {
-        order[imgIndex] = imgIndex + 1;
-        send(this, order);
-      }
-    }
-  }
-
-  render() {
-    return [this.state.showAddImgForm ? __jsx(AdvertAddAdditionalImgForm, {
-      onImagesUpload: this.uploadImages,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 122
-      },
-      __self: this
-    }) : __jsx("button", {
-      onClick: this.handleImageUploadBtn,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 122
-      },
-      __self: this
-    }, "Prid\u0117ti"), this.state.images.map((image, index) => {
-      return __jsx("div", {
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 125
-        },
-        __self: this
-      }, __jsx("img", {
-        width: "200px",
-        src: `data:image/jpeg;base64,${image}`,
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 126
-        },
-        __self: this
-      }), __jsx("button", {
-        onClick: () => {
-          this.handleImgReorder(1, index);
-        },
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 127
-        },
-        __self: this
-      }, "Pirmyn"), __jsx("button", {
-        onClick: () => {
-          this.handleImgReorder(0, index);
-        },
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 128
-        },
-        __self: this
-      }, "Atgal"), __jsx("button", {
-        onClick: () => {
-          this.handleImageDelete(index);
-        },
-        __source: {
-          fileName: _jsxFileName,
-          lineNumber: 129
-        },
-        __self: this
-      }, "I\u0161trinti"));
-    })];
-  }
-
-}
-
-class AdvertAddAdditionalImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
-  constructor(props) {
-    super(props);
-    this.saveImages = this.saveImages.bind(this);
-    this.handleImages = this.handleImages.bind(this);
-    this.state = {
-      images: []
-    };
-  }
-
-  handleImages(images) {
-    if (this.state.images != images) {
-      this.setState({
-        images: images
-      });
-    }
-  }
-
-  saveImages() {
-    this.props.onImagesUpload(this.state.images);
-  }
-
-  render() {
-    return __jsx("div", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 157
-      },
-      __self: this
-    }, __jsx(AdvertAddImgForm, {
-      onImagesUpload: this.handleImages,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 158
-      },
-      __self: this
-    }), __jsx("button", {
-      onClick: this.saveImages,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 159
-      },
-      __self: this
-    }, "I\u0161saugoti"));
   }
 
 }
@@ -2716,186 +2387,54 @@ module.exports = __webpack_require__(/*! ./dist/client/link */ "./node_modules/n
 
 /***/ }),
 
-/***/ "./pages/my-adverts/edit.js":
-/*!**********************************!*\
-  !*** ./pages/my-adverts/edit.js ***!
-  \**********************************/
+/***/ "./pages/index.js":
+/*!************************!*\
+  !*** ./pages/index.js ***!
+  \************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Home; });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next/router */ "next/router");
-/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _api_advertsAPI__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../api/advertsAPI */ "./api/advertsAPI.js");
-/* harmony import */ var _components_adverts_advertForm__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../components/adverts/advertForm */ "./components/adverts/advertForm.js");
-/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
-/* harmony import */ var _components_adverts_advertImage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../components/adverts/advertImage */ "./components/adverts/advertImage.js");
-var _jsxFileName = "/home/ibragim/mclubUI/pages/my-adverts/edit.js";
+/* harmony import */ var _components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/adverts/advertSearch */ "./components/adverts/advertSearch.js");
+/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../components/header/header */ "./components/header/header.js");
+var _jsxFileName = "/home/ibragim/mclubUI/pages/index.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
 
 
 
-
-
-
-
-
-class EditAdvertForm extends _components_adverts_advertForm__WEBPACK_IMPORTED_MODULE_3__["default"] {
+class Home extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
   constructor() {
     super();
-    this.loadManagePhotos = this.loadManagePhotos.bind(this);
-  }
-
-  loadManagePhotos() {
-    this.setState({
-      manageImagesClicked: true
-    });
   }
 
   render() {
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 21
-      },
-      __self: this
-    }, __jsx("form", {
-      onSubmit: this.handleOnSubmit,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 22
-      },
-      __self: this
-    }, __jsx("input", {
-      name: "title",
-      type: "text",
-      placeholder: "Antra\u0161t\u0117",
-      defaultValue: this.state.title,
-      onChange: this.handleTitleChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 23
-      },
-      __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 23
-      },
-      __self: this
-    }), __jsx("textarea", {
-      rows: "5",
-      cols: "50",
-      name: "description",
-      type: "text",
-      placeholder: "Apra\u0161ymas",
-      defaultValue: this.state.description,
-      onChange: this.handleDescriptionChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 24
-      },
-      __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 25
-      },
-      __self: this
-    }), __jsx("input", {
-      name: "priceincents",
-      type: "text",
-      placeholder: "Kaina",
-      defaultValue: this.state.priceincents,
-      onChange: this.handlePriceChange,
-      required: true,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 25
-      },
-      __self: this
-    }), __jsx("br", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 26
-      },
-      __self: this
-    }), __jsx("input", {
-      type: "submit",
-      value: "Paskelbti",
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 26
-      },
-      __self: this
-    })), this.state.manageImagesClicked ? __jsx(_components_adverts_advertImage__WEBPACK_IMPORTED_MODULE_5__["ManageImages"], {
-      images: this.state.images,
-      advertid: this.props.advertid,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 30
-      },
-      __self: this
-    }) : __jsx("button", {
-      onClick: this.loadManagePhotos,
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 30
-      },
-      __self: this
-    }, "Tvarkyti nuotraukas"));
-  }
-
-}
-
-class EditAdvert extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
-  constructor(props) {
-    super(props);
-    this.handleOnSubmit = this.handleOnSubmit.bind(this);
-    this.state = {
-      query: {},
-      manageImagesClicked: false
-    };
-  }
-
-  componentDidMount() {
-    this.setState({
-      query: this.props.query
-    });
-  }
-
-  handleOnSubmit(advert) {
-    let params = advert;
-    params.advertid = this.props.query.id;
-    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_2__["editAdvert"])(params, res => {
-      next_router__WEBPACK_IMPORTED_MODULE_1___default.a.push('/my-adverts');
-    });
-  }
-
-  render() {
-    return __jsx("div", {
-      __source: {
-        fileName: _jsxFileName,
-        lineNumber: 58
+        lineNumber: 12
       },
       __self: this
     }, __jsx("h1", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 59
+        lineNumber: 13
       },
       __self: this
-    }, "Redaguojamas skelbimas [ID=", this.state.query.id, "]"), __jsx(EditAdvertForm, {
-      onFormSubmit: this.handleOnSubmit,
-      advertid: this.props.query.id,
+    }, "MClub Pagrindinis."), __jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      title: "Mclub pagrindinis",
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 60
+        lineNumber: 14
+      },
+      __self: this
+    }), __jsx(_components_adverts_advertSearch__WEBPACK_IMPORTED_MODULE_1__["default"], {
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 15
       },
       __self: this
     }));
@@ -2903,37 +2442,16 @@ class EditAdvert extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component 
 
 }
 
-/* harmony default export */ __webpack_exports__["default"] = (() => {
-  const router = Object(next_router__WEBPACK_IMPORTED_MODULE_1__["useRouter"])();
-  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    key: 0,
-    title: "Redaguoti skelbim\u0105",
-    __source: {
-      fileName: _jsxFileName,
-      lineNumber: 69
-    },
-    __self: undefined
-  }), __jsx(EditAdvert, {
-    key: 1,
-    query: router.query,
-    __source: {
-      fileName: _jsxFileName,
-      lineNumber: 70
-    },
-    __self: undefined
-  })];
-});
-
 /***/ }),
 
-/***/ 7:
-/*!****************************************!*\
-  !*** multi ./pages/my-adverts/edit.js ***!
-  \****************************************/
+/***/ 4:
+/*!******************************!*\
+  !*** multi ./pages/index.js ***!
+  \******************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /home/ibragim/mclubUI/pages/my-adverts/edit.js */"./pages/my-adverts/edit.js");
+module.exports = __webpack_require__(/*! /home/ibragim/mclubUI/pages/index.js */"./pages/index.js");
 
 
 /***/ }),
@@ -3093,4 +2611,4 @@ module.exports = require("url");
 /***/ })
 
 /******/ });
-//# sourceMappingURL=edit.js.map
+//# sourceMappingURL=index.js.map
