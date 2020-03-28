@@ -4,7 +4,7 @@
 /*!***************************!*\
   !*** ./api/advertsAPI.js ***!
   \***************************/
-/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, addAdditionalAdvertImage, deleteAdvertImage */
+/*! exports provided: searchAdverts, getMyAdverts, getAdvert, postAdvert, editAdvert, deleteAdvert, addAdditionalAdvertImage, deleteAdvertImage, reorderAdvertImages */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -17,6 +17,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvert", function() { return deleteAdvert; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "addAdditionalAdvertImage", function() { return addAdditionalAdvertImage; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteAdvertImage", function() { return deleteAdvertImage; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "reorderAdvertImages", function() { return reorderAdvertImages; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
 
 function searchAdverts(query, callback) {
@@ -82,6 +83,16 @@ function deleteAdvertImage(advertid, imgIndex, callback) {
         advertid: advertid,
         imgid: imgIndex
       }
+    }
+  }).then(function (res) {
+    callback(res.data.success);
+  });
+}
+function reorderAdvertImages(advertid, imgOrder, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/adverts/advert/pictures', {
+    advert: {
+      advertid: advertid,
+      imgOrder: imgOrder
     }
   }).then(function (res) {
     callback(res.data.success);
@@ -441,6 +452,7 @@ var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement;
 
 
+
  // add advert
 
 var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
@@ -516,7 +528,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 46
+          lineNumber: 47
         },
         __self: this
       }, __jsx("input", {
@@ -525,7 +537,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
         onChange: this.handleFileSelection,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 47
+          lineNumber: 48
         },
         __self: this
       }));
@@ -547,6 +559,7 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
     _this4.handleImageDelete = _this4.handleImageDelete.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
     _this4.handleImageUploadBtn = _this4.handleImageUploadBtn.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
     _this4.uploadImages = _this4.uploadImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
+    _this4.handleImgReorder = _this4.handleImgReorder.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this4));
     _this4.state = {
       images: _this4.props.images,
       advertid: _this4.props.advertid,
@@ -588,13 +601,46 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
 
       Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["addAdditionalAdvertImage"])(this.state.advertid, images, function (res) {
         var newImagesList = _this6.state.images;
-        console.log(newImagesList);
         newImagesList = newImagesList.concat(images);
 
         _this6.setState({
           images: newImagesList
         });
       });
+    }
+  }, {
+    key: "handleImgReorder",
+    value: function handleImgReorder(direction, imgIndex) {
+      function send(context, order) {
+        var imagesCopy = context.state.images;
+        Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["reorderAdvertImages"])(context.state.advertid, order, function (res) {
+          var temp;
+
+          for (var key in order) {
+            temp = imagesCopy[key];
+            imagesCopy[key] = imagesCopy[order[key]];
+            imagesCopy[order[key]] = temp;
+          }
+
+          context.setState({
+            images: imagesCopy
+          });
+        });
+      }
+
+      var order = new Object();
+
+      if (direction == 1) {
+        if (imgIndex > 0) {
+          order[imgIndex] = imgIndex - 1;
+          send(this, order);
+        }
+      } else if (direction == 0) {
+        if (imgIndex < this.state.images.length) {
+          order[imgIndex] = imgIndex + 1;
+          send(this, order);
+        }
+      }
     }
   }, {
     key: "render",
@@ -605,21 +651,21 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
         onImagesUpload: this.uploadImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 94
+          lineNumber: 122
         },
         __self: this
       }) : __jsx("button", {
         onClick: this.handleImageUploadBtn,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 94
+          lineNumber: 122
         },
         __self: this
       }, "Prid\u0117ti"), this.state.images.map(function (image, index) {
         return __jsx("div", {
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 97
+            lineNumber: 125
           },
           __self: this
         }, __jsx("img", {
@@ -627,16 +673,34 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
           src: "data:image/jpeg;base64,".concat(image),
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 98
+            lineNumber: 126
           },
           __self: this
         }), __jsx("button", {
+          onClick: function onClick() {
+            _this7.handleImgReorder(1, index);
+          },
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 127
+          },
+          __self: this
+        }, "Pirmyn"), __jsx("button", {
+          onClick: function onClick() {
+            _this7.handleImgReorder(0, index);
+          },
+          __source: {
+            fileName: _jsxFileName,
+            lineNumber: 128
+          },
+          __self: this
+        }, "Atgal"), __jsx("button", {
           onClick: function onClick() {
             _this7.handleImageDelete(index);
           },
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 99
+            lineNumber: 129
           },
           __self: this
         }, "I\u0161trinti"));
@@ -684,21 +748,21 @@ var AdvertAddAdditionalImgForm = /*#__PURE__*/function (_React$Component3) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 127
+          lineNumber: 157
         },
         __self: this
       }, __jsx(AdvertAddImgForm, {
         onImagesUpload: this.handleImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 128
+          lineNumber: 158
         },
         __self: this
       }), __jsx("button", {
         onClick: this.saveImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 129
+          lineNumber: 159
         },
         __self: this
       }, "I\u0161saugoti"));

@@ -83,3 +83,15 @@ export function deleteAdvertImage(advertid, imgIndex, callback) {
     callback(res.data.success)
   })
 }
+
+export function reorderAdvertImages(advertid, imgOrder, callback) {
+  API.put('/adverts/advert/pictures', {
+    advert: {
+      advertid: advertid,
+      imgOrder: imgOrder
+    }
+  })
+  .then(res => {
+    callback(res.data.success)
+  })
+}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { deleteAdvertImage } from '../../api/advertsAPI'
 import { addAdditionalAdvertImage } from '../../api/advertsAPI'
+import { reorderAdvertImages } from '../../api/advertsAPI'
 
 // add advert
 export class AdvertAddImgForm extends React.Component {
@@ -57,6 +58,7 @@ export class ManageImages extends React.Component {
         this.handleImageDelete = this.handleImageDelete.bind(this)
         this.handleImageUploadBtn = this.handleImageUploadBtn.bind(this)
         this.uploadImages = this.uploadImages.bind(this)
+        this.handleImgReorder = this.handleImgReorder.bind(this)
         this.state = {
             images: this.props.images, 
             advertid: this.props.advertid,
@@ -83,10 +85,36 @@ export class ManageImages extends React.Component {
     uploadImages(images) {
         addAdditionalAdvertImage(this.state.advertid, images, (res) => {
             let newImagesList = this.state.images
-            console.log(newImagesList)
             newImagesList = newImagesList.concat(images)
             this.setState({images: newImagesList})
         })
+    }
+
+    handleImgReorder(direction, imgIndex) {
+        function send(context, order) {
+            let imagesCopy = context.state.images
+            reorderAdvertImages(context.state.advertid, order, (res) => {
+                let temp
+                for (let key in order) {
+                    temp = imagesCopy[key]
+                    imagesCopy[key] = imagesCopy[order[key]]
+                    imagesCopy[order[key]] = temp
+                }
+                context.setState({images: imagesCopy})
+            })
+        }
+        let order = new Object
+        if (direction == 1) {
+            if (imgIndex > 0) {
+                order[imgIndex] = imgIndex - 1
+                send(this, order)
+            }
+        } else if (direction == 0) {
+            if (imgIndex < this.state.images.length) {
+                order[imgIndex] = imgIndex + 1
+                send(this, order)
+            }
+        }
     }
 
     render() {
@@ -96,6 +124,8 @@ export class ManageImages extends React.Component {
                 return (
                     <div>
                         <img width="200px" src={`data:image/jpeg;base64,${image}`}/>
+                        <button onClick={ () =>{this.handleImgReorder(1, index)} }>Pirmyn</button>
+                        <button onClick={ () =>{this.handleImgReorder(0, index)} }>Atgal</button>
                         <button onClick={ () =>{this.handleImageDelete(index)} }>Ištrinti</button>
                     </div>
                 )
