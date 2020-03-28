@@ -1,0 +1,1 @@
+{"ast":null,"code":"import API from './api';\n\nfunction getMyProfile(callback) {\n  API.get('/user/profile/me').then(res => {\n    callback(res.data.profile);\n  });\n}\n\nexport { getMyProfile };","map":null,"metadata":{},"sourceType":"module"}
