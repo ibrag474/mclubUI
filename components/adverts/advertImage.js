@@ -1,5 +1,6 @@
 import React from 'react'
 import { deleteAdvertImage } from '../../api/advertsAPI'
+import { addAdditionalAdvertImage } from '../../api/advertsAPI'
 
 // add advert
 export class AdvertAddImgForm extends React.Component {
@@ -33,8 +34,10 @@ export class AdvertAddImgForm extends React.Component {
     }
 
     componentDidUpdate() {
-        if (this.state.expectedQuantity == this.state.files.length) {
+        if (this.state.expectedQuantity == this.state.files.length
+            && this.state.files.length > 0) {
             this.props.onImagesUpload(this.state.files)
+            this.setState({files: [], expectedQuantity: 0})
         }
     }
 
@@ -78,7 +81,12 @@ export class ManageImages extends React.Component {
     }
 
     uploadImages(images) {
-        console.log(images)
+        addAdditionalAdvertImage(this.state.advertid, images, (res) => {
+            let newImagesList = this.state.images
+            console.log(newImagesList)
+            newImagesList = newImagesList.concat(images)
+            this.setState({images: newImagesList})
+        })
     }
 
     render() {

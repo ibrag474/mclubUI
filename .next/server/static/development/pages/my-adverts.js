@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 6);
+/******/ 	return __webpack_require__(__webpack_require__.s = 5);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -160,11 +160,9 @@ function deleteAdvert(advertid, callback) {
 }
 function addAdditionalAdvertImage(advertid, images, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        images: images
-      }
+    advert: {
+      advertid: advertid,
+      images: images
     }
   }).then(res => {
     callback(res.data.success);
@@ -213,6 +211,8 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  console.log(error.response);
+
   if (error.response.status == 401) {
     const {
       pathname
@@ -2551,7 +2551,7 @@ class MyAdverts extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 
 /***/ }),
 
-/***/ 6:
+/***/ 5:
 /*!*****************************************!*\
   !*** multi ./pages/my-adverts/index.js ***!
   \*****************************************/

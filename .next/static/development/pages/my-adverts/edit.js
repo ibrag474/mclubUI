@@ -67,11 +67,9 @@ function deleteAdvert(advertid, callback) {
 }
 function addAdditionalAdvertImage(advertid, images, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        images: images
-      }
+    advert: {
+      advertid: advertid,
+      images: images
     }
   }).then(function (res) {
     callback(res.data.success);
@@ -123,6 +121,8 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  console.log(error.response);
+
   if (error.response.status == 401) {
     var pathname = next_router__WEBPACK_IMPORTED_MODULE_2___default.a.pathname;
 
@@ -440,6 +440,7 @@ __webpack_require__.r(__webpack_exports__);
 var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement;
 
+
  // add advert
 
 var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
@@ -501,8 +502,12 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
   }, {
     key: "componentDidUpdate",
     value: function componentDidUpdate() {
-      if (this.state.expectedQuantity == this.state.files.length) {
+      if (this.state.expectedQuantity == this.state.files.length && this.state.files.length > 0) {
         this.props.onImagesUpload(this.state.files);
+        this.setState({
+          files: [],
+          expectedQuantity: 0
+        });
       }
     }
   }, {
@@ -511,7 +516,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 43
+          lineNumber: 46
         },
         __self: this
       }, __jsx("input", {
@@ -520,7 +525,7 @@ var AdvertAddImgForm = /*#__PURE__*/function (_React$Component) {
         onChange: this.handleFileSelection,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 44
+          lineNumber: 47
         },
         __self: this
       }));
@@ -579,32 +584,42 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
   }, {
     key: "uploadImages",
     value: function uploadImages(images) {
-      console.log(images);
+      var _this6 = this;
+
+      Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_8__["addAdditionalAdvertImage"])(this.state.advertid, images, function (res) {
+        var newImagesList = _this6.state.images;
+        console.log(newImagesList);
+        newImagesList = newImagesList.concat(images);
+
+        _this6.setState({
+          images: newImagesList
+        });
+      });
     }
   }, {
     key: "render",
     value: function render() {
-      var _this6 = this;
+      var _this7 = this;
 
       return [this.state.showAddImgForm ? __jsx(AdvertAddAdditionalImgForm, {
         onImagesUpload: this.uploadImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 86
+          lineNumber: 94
         },
         __self: this
       }) : __jsx("button", {
         onClick: this.handleImageUploadBtn,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 86
+          lineNumber: 94
         },
         __self: this
       }, "Prid\u0117ti"), this.state.images.map(function (image, index) {
         return __jsx("div", {
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 89
+            lineNumber: 97
           },
           __self: this
         }, __jsx("img", {
@@ -612,16 +627,16 @@ var ManageImages = /*#__PURE__*/function (_React$Component2) {
           src: "data:image/jpeg;base64,".concat(image),
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 90
+            lineNumber: 98
           },
           __self: this
         }), __jsx("button", {
           onClick: function onClick() {
-            _this6.handleImageDelete(index);
+            _this7.handleImageDelete(index);
           },
           __source: {
             fileName: _jsxFileName,
-            lineNumber: 91
+            lineNumber: 99
           },
           __self: this
         }, "I\u0161trinti"));
@@ -636,17 +651,17 @@ var AdvertAddAdditionalImgForm = /*#__PURE__*/function (_React$Component3) {
   Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_6__["default"])(AdvertAddAdditionalImgForm, _React$Component3);
 
   function AdvertAddAdditionalImgForm(props) {
-    var _this7;
+    var _this8;
 
     Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__["default"])(this, AdvertAddAdditionalImgForm);
 
-    _this7 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertAddAdditionalImgForm).call(this, props));
-    _this7.saveImages = _this7.saveImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this7));
-    _this7.handleImages = _this7.handleImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this7));
-    _this7.state = {
+    _this8 = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__["default"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__["default"])(AdvertAddAdditionalImgForm).call(this, props));
+    _this8.saveImages = _this8.saveImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this8));
+    _this8.handleImages = _this8.handleImages.bind(Object(_babel_runtime_corejs2_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_5__["default"])(_this8));
+    _this8.state = {
       images: []
     };
-    return _this7;
+    return _this8;
   }
 
   Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__["default"])(AdvertAddAdditionalImgForm, [{
@@ -669,21 +684,21 @@ var AdvertAddAdditionalImgForm = /*#__PURE__*/function (_React$Component3) {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 119
+          lineNumber: 127
         },
         __self: this
       }, __jsx(AdvertAddImgForm, {
         onImagesUpload: this.handleImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 120
+          lineNumber: 128
         },
         __self: this
       }), __jsx("button", {
         onClick: this.saveImages,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 121
+          lineNumber: 129
         },
         __self: this
       }, "I\u0161saugoti"));
@@ -14575,7 +14590,7 @@ var EditAdvert = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 1:
+/***/ 5:
 /*!********************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts%2Fedit&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Fedit.js ***!
   \********************************************************************************************************************************************/
@@ -14598,5 +14613,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[1,"static/runtime/webpack.js"]]]);
+},[[5,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=edit.js.map

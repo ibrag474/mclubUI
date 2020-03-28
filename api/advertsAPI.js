@@ -60,11 +60,9 @@ export function deleteAdvert(advertid, callback) {
 
 export function addAdditionalAdvertImage(advertid, images, callback) {
   API.post('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        images: images
-      }
+    advert: {
+      advertid: advertid,
+      images: images
     }
   })
   .then(res => {

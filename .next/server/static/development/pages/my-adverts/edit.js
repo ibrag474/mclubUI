@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 3);
+/******/ 	return __webpack_require__(__webpack_require__.s = 7);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -160,11 +160,9 @@ function deleteAdvert(advertid, callback) {
 }
 function addAdditionalAdvertImage(advertid, images, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        images: images
-      }
+    advert: {
+      advertid: advertid,
+      images: images
     }
   }).then(res => {
     callback(res.data.success);
@@ -213,6 +211,8 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  console.log(error.response);
+
   if (error.response.status == 401) {
     const {
       pathname
@@ -470,6 +470,7 @@ __webpack_require__.r(__webpack_exports__);
 var _jsxFileName = "/home/ibragim/mclubUI/components/adverts/advertImage.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
 
+
  // add advert
 
 class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
@@ -515,8 +516,12 @@ class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Comp
   }
 
   componentDidUpdate() {
-    if (this.state.expectedQuantity == this.state.files.length) {
+    if (this.state.expectedQuantity == this.state.files.length && this.state.files.length > 0) {
       this.props.onImagesUpload(this.state.files);
+      this.setState({
+        files: [],
+        expectedQuantity: 0
+      });
     }
   }
 
@@ -524,7 +529,7 @@ class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Comp
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 43
+        lineNumber: 46
       },
       __self: this
     }, __jsx("input", {
@@ -533,7 +538,7 @@ class AdvertAddImgForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Comp
       onChange: this.handleFileSelection,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 44
+        lineNumber: 47
       },
       __self: this
     }));
@@ -577,7 +582,14 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
   }
 
   uploadImages(images) {
-    console.log(images);
+    Object(_api_advertsAPI__WEBPACK_IMPORTED_MODULE_1__["addAdditionalAdvertImage"])(this.state.advertid, images, res => {
+      let newImagesList = this.state.images;
+      console.log(newImagesList);
+      newImagesList = newImagesList.concat(images);
+      this.setState({
+        images: newImagesList
+      });
+    });
   }
 
   render() {
@@ -585,21 +597,21 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
       onImagesUpload: this.uploadImages,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 86
+        lineNumber: 94
       },
       __self: this
     }) : __jsx("button", {
       onClick: this.handleImageUploadBtn,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 86
+        lineNumber: 94
       },
       __self: this
     }, "Prid\u0117ti"), this.state.images.map((image, index) => {
       return __jsx("div", {
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 89
+          lineNumber: 97
         },
         __self: this
       }, __jsx("img", {
@@ -607,7 +619,7 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
         src: `data:image/jpeg;base64,${image}`,
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 90
+          lineNumber: 98
         },
         __self: this
       }), __jsx("button", {
@@ -616,7 +628,7 @@ class ManageImages extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Componen
         },
         __source: {
           fileName: _jsxFileName,
-          lineNumber: 91
+          lineNumber: 99
         },
         __self: this
       }, "I\u0161trinti"));
@@ -651,21 +663,21 @@ class AdvertAddAdditionalImgForm extends react__WEBPACK_IMPORTED_MODULE_0___defa
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 119
+        lineNumber: 127
       },
       __self: this
     }, __jsx(AdvertAddImgForm, {
       onImagesUpload: this.handleImages,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 120
+        lineNumber: 128
       },
       __self: this
     }), __jsx("button", {
       onClick: this.saveImages,
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 121
+        lineNumber: 129
       },
       __self: this
     }, "I\u0161saugoti"));
@@ -2851,7 +2863,7 @@ class EditAdvert extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component 
 
 /***/ }),
 
-/***/ 3:
+/***/ 7:
 /*!****************************************!*\
   !*** multi ./pages/my-adverts/edit.js ***!
   \****************************************/

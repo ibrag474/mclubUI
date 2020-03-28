@@ -67,11 +67,9 @@ function deleteAdvert(advertid, callback) {
 }
 function addAdditionalAdvertImage(advertid, images, callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].post('/adverts/advert/pictures', {
-    data: {
-      advert: {
-        advertid: advertid,
-        images: images
-      }
+    advert: {
+      advertid: advertid,
+      images: images
     }
   }).then(function (res) {
     callback(res.data.success);
@@ -123,6 +121,8 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  console.log(error.response);
+
   if (error.response.status == 401) {
     var pathname = next_router__WEBPACK_IMPORTED_MODULE_2___default.a.pathname;
 
@@ -14228,7 +14228,7 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 4:
+/***/ 3:
 /*!**************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
   \**************************************************************************************************************************************/
@@ -14251,5 +14251,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[4,"static/runtime/webpack.js"]]]);
+},[[3,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=my-adverts.js.map
