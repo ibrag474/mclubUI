@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 3);
+/******/ 	return __webpack_require__(__webpack_require__.s = 5);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -121,8 +121,6 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
-  console.log(error.response);
-
   if (error.response.status == 401) {
     const {
       pathname
@@ -157,6 +155,10 @@ class Token {
     this.cookies = new react_cookie__WEBPACK_IMPORTED_MODULE_0__["Cookies"]();
   }
 
+  removeToken() {
+    this.cookies.remove("auth");
+  }
+
   setToken(token) {
     this.cookies.set('auth', token, {
       path: '/',
@@ -179,22 +181,37 @@ class Token {
 /*!************************!*\
   !*** ./api/userAPI.js ***!
   \************************/
-/*! exports provided: getMyProfile */
+/*! exports provided: getMyProfile, editProfile, deleteProfile */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "getMyProfile", function() { return getMyProfile; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "editProfile", function() { return editProfile; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "deleteProfile", function() { return deleteProfile; });
 /* harmony import */ var _api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./api */ "./api/api.js");
-
 
 function getMyProfile(callback) {
   _api__WEBPACK_IMPORTED_MODULE_0__["default"].get('/user/profile/me').then(res => {
     callback(res.data.profile);
   });
 }
-
-
+function editProfile(details, callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].put('/user/profile', {
+    profile: {
+      name: details.name,
+      surname: details.surname,
+      phone: details.phone
+    }
+  }).then(res => {
+    callback(res.data.success);
+  });
+}
+function deleteProfile(callback) {
+  _api__WEBPACK_IMPORTED_MODULE_0__["default"].delete('/user/profile').then(res => {
+    callback(res.data.success);
+  });
+}
 
 /***/ }),
 
@@ -456,6 +473,204 @@ class Menu extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
       },
       __self: this
     }, "Mano paskyra")))));
+  }
+
+}
+
+/***/ }),
+
+/***/ "./components/user/deleteProfileForm.js":
+/*!**********************************************!*\
+  !*** ./components/user/deleteProfileForm.js ***!
+  \**********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return DeleteAccountForm; });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _api_userAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/userAPI */ "./api/userAPI.js");
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! next/router */ "next/router");
+/* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/auth */ "./api/auth.js");
+var _jsxFileName = "/home/ibragim/mclubUI/components/user/deleteProfileForm.js";
+var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+
+
+
+
+class DeleteAccountForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+  constructor(props) {
+    super(props);
+    this.handleDelete = this.handleDelete.bind(this);
+    this.handleCancel = this.handleCancel.bind(this);
+  }
+
+  handleDelete() {
+    Object(_api_userAPI__WEBPACK_IMPORTED_MODULE_1__["deleteProfile"])(res => {
+      const token = new _api_auth__WEBPACK_IMPORTED_MODULE_3__["default"]();
+      token.removeToken();
+      next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push("/");
+    });
+  }
+
+  handleCancel() {
+    this.props.toggleDeleteDialog(false);
+  }
+
+  render() {
+    return __jsx("div", {
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 27
+      },
+      __self: this
+    }, __jsx("h3", {
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 28
+      },
+      __self: this
+    }, "Patvirtinkite"), __jsx("button", {
+      onClick: this.handleDelete,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 29
+      },
+      __self: this
+    }, "I\u0161trinti"), __jsx("button", {
+      onClick: this.handleCancel,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 30
+      },
+      __self: this
+    }, "At\u0161aukti"));
+  }
+
+}
+
+/***/ }),
+
+/***/ "./components/user/editProfileForm.js":
+/*!********************************************!*\
+  !*** ./components/user/editProfileForm.js ***!
+  \********************************************/
+/*! exports provided: EditProfileForm */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "EditProfileForm", function() { return EditProfileForm; });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _api_userAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/userAPI */ "./api/userAPI.js");
+var _jsxFileName = "/home/ibragim/mclubUI/components/user/editProfileForm.js";
+var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+
+
+class EditProfileForm extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+  constructor(props) {
+    super(props);
+    this.handleNameChange = this.handleNameChange.bind(this);
+    this.handleSurnameChange = this.handleSurnameChange.bind(this);
+    this.handlePhoneChange = this.handlePhoneChange.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.state = {
+      profile: this.props.profile
+    };
+  }
+
+  handleNameChange(e) {
+    let profile = this.state.profile;
+    profile.name = e.currentTarget.value;
+    this.setState({
+      profile: profile
+    });
+  }
+
+  handleSurnameChange(e) {
+    let profile = this.state.profile;
+    profile.surname = e.currentTarget.value;
+    this.setState({
+      profile: profile
+    });
+  }
+
+  handlePhoneChange(e) {
+    let profile = this.state.profile;
+    profile.phone = e.currentTarget.value;
+    this.setState({
+      profile: profile
+    });
+  }
+
+  handleSubmit(e) {
+    e.preventDefault();
+    const profile = this.state.profile;
+    profile.name = this.state.profile.name;
+    profile.surname = this.state.profile.surname;
+    profile.phone = this.state.profile.phone;
+    Object(_api_userAPI__WEBPACK_IMPORTED_MODULE_1__["editProfile"])(profile, res => {
+      this.props.onProfileUpdate(profile);
+    });
+  }
+
+  render() {
+    return __jsx("div", {
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 47
+      },
+      __self: this
+    }, __jsx("form", {
+      onSubmit: this.handleSubmit,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 48
+      },
+      __self: this
+    }, __jsx("input", {
+      type: "text",
+      placeholder: "Vardas",
+      onChange: this.handleNameChange,
+      defaultValue: this.state.profile.name,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 49
+      },
+      __self: this
+    }), __jsx("input", {
+      type: "text",
+      placeholder: "Pavard\u0117",
+      onChange: this.handleSurnameChange,
+      defaultValue: this.state.profile.surname,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 50
+      },
+      __self: this
+    }), __jsx("input", {
+      type: "text",
+      placeholder: "Telefono numeris",
+      onChange: this.handlePhoneChange,
+      defaultValue: this.state.profile.phone,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 51
+      },
+      __self: this
+    }), __jsx("input", {
+      type: "submit",
+      value: "I\u0161saugoti",
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 52
+      },
+      __self: this
+    })));
   }
 
 }
@@ -2175,12 +2390,13 @@ module.exports = __webpack_require__(/*! ./dist/client/link */ "./node_modules/n
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next/link */ "./node_modules/next/link.js");
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_link__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _api_userAPI__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../api/userAPI */ "./api/userAPI.js");
-/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
+/* harmony import */ var _api_userAPI__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../api/userAPI */ "./api/userAPI.js");
+/* harmony import */ var _components_header_header__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../components/header/header */ "./components/header/header.js");
+/* harmony import */ var _components_user_editProfileForm__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../components/user/editProfileForm */ "./components/user/editProfileForm.js");
+/* harmony import */ var _components_user_deleteProfileForm__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../components/user/deleteProfileForm */ "./components/user/deleteProfileForm.js");
 var _jsxFileName = "/home/ibragim/mclubUI/pages/user/index.js";
 var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+
 
 
 
@@ -2189,21 +2405,45 @@ var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
 class UserProfile extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
   constructor() {
     super();
+    this.handleEditProfileBtn = this.handleEditProfileBtn.bind(this);
+    this.updateDetails = this.updateDetails.bind(this);
+    this.toggleDeleteForm = this.toggleDeleteForm.bind(this);
     this.state = {
       profile: {
         name: "",
         surname: "",
         email: "",
         phone: ""
-      }
+      },
+      showEditProfileForm: false,
+      showDeleteProfileForm: false
     };
   }
 
   componentDidMount() {
-    Object(_api_userAPI__WEBPACK_IMPORTED_MODULE_2__["getMyProfile"])(res => {
+    Object(_api_userAPI__WEBPACK_IMPORTED_MODULE_1__["getMyProfile"])(res => {
       this.setState({
         profile: res
       });
+    });
+  }
+
+  handleEditProfileBtn(e) {
+    e.currentTarget.style.display = "none";
+    this.setState({
+      showEditProfileForm: true
+    });
+  }
+
+  toggleDeleteForm(show) {
+    this.setState({
+      showDeleteProfileForm: show
+    });
+  }
+
+  updateDetails(profile) {
+    this.setState({
+      profile: profile
     });
   }
 
@@ -2211,58 +2451,89 @@ class UserProfile extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component
     return __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 20
+        lineNumber: 41
       },
       __self: this
     }, __jsx("h3", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 21
+        lineNumber: 42
       },
       __self: this
     }, `${this.state.profile.name} ${this.state.profile.surname}`), __jsx("div", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 22
+        lineNumber: 43
       },
       __self: this
     }, __jsx("h4", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 23
+        lineNumber: 44
       },
       __self: this
     }, "Kontaktai"), __jsx("p", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 24
+        lineNumber: 45
       },
       __self: this
     }, this.state.profile.email), __jsx("p", {
       __source: {
         fileName: _jsxFileName,
-        lineNumber: 25
+        lineNumber: 46
       },
       __self: this
-    }, this.state.profile.phone)));
+    }, this.state.profile.phone)), this.state.showEditProfileForm ? __jsx(_components_user_editProfileForm__WEBPACK_IMPORTED_MODULE_3__["EditProfileForm"], {
+      profile: this.state.profile,
+      onProfileUpdate: this.updateDetails,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 49
+      },
+      __self: this
+    }) : __jsx("button", {
+      onClick: this.handleEditProfileBtn,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 50
+      },
+      __self: this
+    }, "Tvarkyti profil\u012F"), this.state.showDeleteProfileForm ? __jsx(_components_user_deleteProfileForm__WEBPACK_IMPORTED_MODULE_4__["default"], {
+      toggleDeleteDialog: this.toggleDeleteForm,
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 52
+      },
+      __self: this
+    }) : __jsx("button", {
+      onClick: () => {
+        this.toggleDeleteForm(true);
+      },
+      __source: {
+        fileName: _jsxFileName,
+        lineNumber: 53
+      },
+      __self: this
+    }, "I\u0161trinti paskyr\u0105"));
   }
 
 }
 
 /* harmony default export */ __webpack_exports__["default"] = (() => {
-  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_3__["default"], {
+  return [__jsx(_components_header_header__WEBPACK_IMPORTED_MODULE_2__["default"], {
     key: 0,
     title: "Mano paskyra",
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 34
+      lineNumber: 61
     },
     __self: undefined
   }), __jsx(UserProfile, {
     key: 1,
     __source: {
       fileName: _jsxFileName,
-      lineNumber: 35
+      lineNumber: 62
     },
     __self: undefined
   })];
@@ -2270,7 +2541,7 @@ class UserProfile extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component
 
 /***/ }),
 
-/***/ 3:
+/***/ 5:
 /*!***********************************!*\
   !*** multi ./pages/user/index.js ***!
   \***********************************/

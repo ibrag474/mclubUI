@@ -16,8 +16,9 @@ class Register extends React.Component {
         this.handleEmailChange = this.handleEmailChange.bind(this)
         this.handlePswdChange = this.handlePswdChange.bind(this)
         this.handleRePswdChange = this.handleRePswdChange.bind(this)
+        this.handlePhoneChange = this.handlePhoneChange.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
-        this.state = {email: "", password: "", repassword: "", name: "", surname: ""}
+        this.state = {email: "", password: "", repassword: "", name: "", surname: "", phone: ""}
     }
 
     handleNameChange(e) {
@@ -40,6 +41,10 @@ class Register extends React.Component {
         this.setState({repassword: pswd})
     }
 
+    handlePhoneChange(e) {
+        this.setState({phone: e.currentTarget.value})
+    }
+
     handleSubmit(e) {
         e.preventDefault()
         if (this.state.repassword === this.state.password && this.state.password.length >= 8) {
@@ -59,6 +64,7 @@ class Register extends React.Component {
                     <input name="name" type="text" placeholder="Vardas" onChange={this.handleNameChange} required/>
                     <input name="surname" type="text" placeholder="Pavardė" onChange={this.handleSurnameChange} required/><br/>
                     <input name="email" type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/><br/>
+                    <input name="phone" type="text" placeholder="Telefono numeris" onChange={this.handlePhoneChange} required/>
                     <PasswordInput pswd={this.state.password} repswd={this.state.repassword} onPswdChange={this.handlePswdChange} onRePswdChange={this.handleRePswdChange}/>
                     <input type="submit" value="Sukurti paskyrą"/>
                 </form>

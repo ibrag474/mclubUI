@@ -5,6 +5,10 @@ export default class Token {
         this.cookies = new Cookies()
     }
 
+    removeToken() {
+        this.cookies.remove("auth")
+    }
+
     setToken(token) {
         this.cookies.set('auth', token, {path: '/',maxAge: 9895, sameSite: "strict"})
     }

@@ -132,8 +132,6 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
-  console.log(error.response);
-
   if (error.response.status == 401) {
     var pathname = next_router__WEBPACK_IMPORTED_MODULE_2___default.a.pathname;
 
@@ -173,6 +171,11 @@ var Token = /*#__PURE__*/function () {
   }
 
   Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(Token, [{
+    key: "removeToken",
+    value: function removeToken() {
+      this.cookies.remove("auth");
+    }
+  }, {
     key: "setToken",
     value: function setToken(token) {
       this.cookies.set('auth', token, {

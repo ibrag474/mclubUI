@@ -48,6 +48,14 @@
       "static/chunks/fc67df3eacdf9f53d8da7f0487bf5659c609727f.dd235ec5b90ec95a1384.js",
       "static/runtime/main-ae6daf0b94cc0e852e9b.js"
     ],
+    "/auth/login": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/auth/register": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
     "/index": [
       "static/runtime/webpack-91b117697e716c22a78b.js",
       "static/chunks/framework.ad13eced0f07a9df2bbe.js",
@@ -79,6 +87,10 @@
       "static/chunks/9b06e2fe1ca0196e96b0a9d7b3d7c4da2fe8846d.f49c6309a6eff0b7082d.js",
       "static/chunks/fc67df3eacdf9f53d8da7f0487bf5659c609727f.dd235ec5b90ec95a1384.js",
       "static/runtime/main-ae6daf0b94cc0e852e9b.js"
+    ],
+    "/my-adverts": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
     ],
     "/user": [
       "static/runtime/webpack-91b117697e716c22a78b.js",

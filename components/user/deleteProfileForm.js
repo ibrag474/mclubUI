@@ -1,0 +1,34 @@
+import React from 'react'
+import { deleteProfile } from '../../api/userAPI'
+import Router from 'next/router'
+import Token from '../../api/auth'
+
+export default class DeleteAccountForm extends React.Component {
+    constructor(props) {
+        super(props)
+        this.handleDelete = this.handleDelete.bind(this)
+        this.handleCancel = this.handleCancel.bind(this)
+    } 
+
+    handleDelete() {
+        deleteProfile(res => {
+            const token = new Token()
+            token.removeToken()
+            Router.push("/")
+        })
+    }
+
+    handleCancel() {
+        this.props.toggleDeleteDialog(false)
+    }
+
+    render() {
+        return (
+            <div>
+                <h3>Patvirtinkite</h3>
+                <button onClick={this.handleDelete}>Ištrinti</button>
+                <button onClick={this.handleCancel}>Atšaukti</button>
+            </div>
+        )
+    }
+}
