@@ -15,7 +15,8 @@ export function register(credentials, callback) {
         email: credentials.email,
         password: credentials.password,
         name: credentials.name,
-        surname: credentials.surname
+        surname: credentials.surname,
+        phone: credentials.phone
     })
     .then(res => {
         callback(res.data.success)

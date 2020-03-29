@@ -222,8 +222,6 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
-  console.log(error.response);
-
   if (error.response.status == 401) {
     const {
       pathname
@@ -256,6 +254,10 @@ __webpack_require__.r(__webpack_exports__);
 class Token {
   constructor() {
     this.cookies = new react_cookie__WEBPACK_IMPORTED_MODULE_0__["Cookies"]();
+  }
+
+  removeToken() {
+    this.cookies.remove("auth");
   }
 
   setToken(token) {
