@@ -4,10 +4,6 @@
     "static/development/dll/dll_9814ef4e1ae322003944.js.map"
   ],
   "pages": {
-    "/": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/_app": [
       "static/runtime/webpack.js",
       "static/runtime/main.js",
@@ -21,23 +17,11 @@
       "static/runtime/polyfills.js",
       "static/runtime/polyfills.js.map"
     ],
-    "/auth/login": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/auth/register": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/index": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/my-adverts": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/user": [
+    "/my-adverts/edit": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

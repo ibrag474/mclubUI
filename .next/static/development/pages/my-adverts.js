@@ -14258,7 +14258,7 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 5:
+/***/ 4:
 /*!**************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
   \**************************************************************************************************************************************/
@@ -14281,5 +14281,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[5,"static/runtime/webpack.js"]]]);
+},[[4,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=my-adverts.js.map
