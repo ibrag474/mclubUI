@@ -1,7 +1,7 @@
 import React from 'react'
 import Router from 'next/router'
 import {login} from '../../api/authAPI'
-import Token from '../../api/auth'
+import Token from '../../api/token'
 import Header from '../../components/header/header'
 
 class Login extends React.Component {

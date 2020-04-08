@@ -1,6 +1,6 @@
 import axios from 'axios'
 import Router from 'next/router'
-import Token from '../api/auth'
+import Token from './token'
 
 const axiosInstance = axios.create({
   baseURL: `http://localhost:8080/`
@@ -19,6 +19,8 @@ axiosInstance.interceptors.response.use(function (response) {
     const { pathname } = Router
     if (pathname != '/auth/login') {
       Router.push('/auth/login')
+      let token = new Token()
+      token.removeToken()
     }
   }
   return Promise.reject(error);

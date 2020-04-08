@@ -1,7 +1,7 @@
 import React from 'react'
 import { deleteProfile } from '../../api/userAPI'
 import Router from 'next/router'
-import Token from '../../api/auth'
+import Token from '../../api/token'
 
 export default class DeleteAccountForm extends React.Component {
     constructor(props) {

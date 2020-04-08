@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 6);
+/******/ 	return __webpack_require__(__webpack_require__.s = 7);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -207,7 +207,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! next/router */ "next/router");
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/auth */ "./api/auth.js");
+/* harmony import */ var _token__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./token */ "./api/token.js");
 
 
 
@@ -215,7 +215,7 @@ const axiosInstance = axios__WEBPACK_IMPORTED_MODULE_0___default.a.create({
   baseURL: `http://localhost:8080/`
 });
 axiosInstance.interceptors.request.use(function (config) {
-  let token = new _api_auth__WEBPACK_IMPORTED_MODULE_2__["default"]();
+  let token = new _token__WEBPACK_IMPORTED_MODULE_2__["default"]();
   config.headers.token = token.getToken();
   return config;
 });
@@ -229,6 +229,8 @@ axiosInstance.interceptors.response.use(function (response) {
 
     if (pathname != '/auth/login') {
       next_router__WEBPACK_IMPORTED_MODULE_1___default.a.push('/auth/login');
+      let token = new _token__WEBPACK_IMPORTED_MODULE_2__["default"]();
+      token.removeToken();
     }
   }
 
@@ -238,10 +240,10 @@ axiosInstance.interceptors.response.use(function (response) {
 
 /***/ }),
 
-/***/ "./api/auth.js":
-/*!*********************!*\
-  !*** ./api/auth.js ***!
-  \*********************/
+/***/ "./api/token.js":
+/*!**********************!*\
+  !*** ./api/token.js ***!
+  \**********************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -257,13 +259,15 @@ class Token {
   }
 
   removeToken() {
-    this.cookies.remove("auth");
+    this.cookies.remove('auth', {
+      path: '/',
+      domain: 'localhost'
+    });
   }
 
   setToken(token) {
     this.cookies.set('auth', token, {
       path: '/',
-      maxAge: 9895,
       sameSite: "strict"
     });
   }
@@ -2580,7 +2584,7 @@ class MyAdverts extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 
 /***/ }),
 
-/***/ 6:
+/***/ 7:
 /*!*****************************************!*\
   !*** multi ./pages/my-adverts/index.js ***!
   \*****************************************/

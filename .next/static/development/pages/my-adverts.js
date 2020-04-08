@@ -116,7 +116,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! next/router */ "./node_modules/next/dist/client/router.js");
 /* harmony import */ var next_router__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(next_router__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _api_auth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../api/auth */ "./api/auth.js");
+/* harmony import */ var _token__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./token */ "./api/token.js");
 
 
 
@@ -125,7 +125,7 @@ var axiosInstance = axios__WEBPACK_IMPORTED_MODULE_1___default.a.create({
   baseURL: "http://localhost:8080/"
 });
 axiosInstance.interceptors.request.use(function (config) {
-  var token = new _api_auth__WEBPACK_IMPORTED_MODULE_3__["default"]();
+  var token = new _token__WEBPACK_IMPORTED_MODULE_3__["default"]();
   config.headers.token = token.getToken();
   return config;
 });
@@ -137,6 +137,8 @@ axiosInstance.interceptors.response.use(function (response) {
 
     if (pathname != '/auth/login') {
       next_router__WEBPACK_IMPORTED_MODULE_2___default.a.push('/auth/login');
+      var token = new _token__WEBPACK_IMPORTED_MODULE_3__["default"]();
+      token.removeToken();
     }
   }
 
@@ -146,10 +148,10 @@ axiosInstance.interceptors.response.use(function (response) {
 
 /***/ }),
 
-/***/ "./api/auth.js":
-/*!*********************!*\
-  !*** ./api/auth.js ***!
-  \*********************/
+/***/ "./api/token.js":
+/*!**********************!*\
+  !*** ./api/token.js ***!
+  \**********************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -173,14 +175,16 @@ var Token = /*#__PURE__*/function () {
   Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(Token, [{
     key: "removeToken",
     value: function removeToken() {
-      this.cookies.remove("auth");
+      this.cookies.remove('auth', {
+        path: '/',
+        domain: 'localhost'
+      });
     }
   }, {
     key: "setToken",
     value: function setToken(token) {
       this.cookies.set('auth', token, {
         path: '/',
-        maxAge: 9895,
         sameSite: "strict"
       });
     }
@@ -14258,7 +14262,7 @@ var MyAdverts = /*#__PURE__*/function (_React$Component) {
 
 /***/ }),
 
-/***/ 4:
+/***/ 5:
 /*!**************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
   \**************************************************************************************************************************************/
@@ -14281,5 +14285,5 @@ module.exports = dll_0fb095e325d7ebf261c3;
 
 /***/ })
 
-},[[4,"static/runtime/webpack.js"]]]);
+},[[5,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=my-adverts.js.map
