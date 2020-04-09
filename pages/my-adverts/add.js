@@ -17,7 +17,7 @@ class AddAdvert extends React.Component {
         let advert = adv
         advert.images = this.state.images
         postAdvert(advert, res => {
-            Router.push('/my-adverts')
+            Router.pushRoute('my-adverts')
         })
     }
 

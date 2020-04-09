@@ -37,7 +37,7 @@ class Login extends React.Component {
         } else {
             login(this.state, res => {
                 this.token.setToken(res.token)
-                Router.push('/my-adverts')
+                Router.pushRoute('my-adverts')
             })
         }
     }

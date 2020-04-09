@@ -1,7 +1,7 @@
 import React from 'react'
 import { AdvertsList } from '../../components/adverts/advertSearch'
 import {getMyAdverts, deleteAdvert} from '../../api/advertsAPI'
-import Link from 'next/link'
+import {Link} from '../../routes'
 import Header from '../../components/header/header'
 
 class MyAdvertsList extends AdvertsList {
@@ -17,7 +17,7 @@ class MyAdvertsList extends AdvertsList {
             <p>{advert.priceincents / 100}</p>
             <p>{advert.category}</p>
             <img width="200px" src={`data:image/jpeg;base64,${advert.image}`}/>
-            <Link href={`/my-adverts/edit?id=${advert.advertid}`}>
+            <Link href="my-adverts/edit" params={{id: advert.advertid}}>
                 <a>Redaguoti</a>
             </Link>
             <a href="#delete" style={{marginLeft: '10px'}} onClick={e => {this.props.onAdvertDelete(e, advert.advertid)}}>Ištrinti</a>
@@ -51,7 +51,7 @@ class MyAdverts extends React.Component {
         return (
             <div>
                 <h1>Mano skelbimai</h1>
-                <Link href="/my-adverts/add">
+                <Link href="my-adverts/add">
                     <a>Įdėti skelbimą</a>
                 </Link>
                 <MyAdvertsList onAdvertDelete={(e, advertid) => {this.handleDelete(e, advertid)}} adverts={this.state.adverts} />

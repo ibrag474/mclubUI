@@ -49,7 +49,7 @@ class EditAdvert extends React.Component {
         let params = advert
         params.advertid = this.props.query.id
         editAdvert(params, res => {
-            Router.push('/my-adverts')
+            Router.pushRoute('my-adverts')
         })
     }
 
