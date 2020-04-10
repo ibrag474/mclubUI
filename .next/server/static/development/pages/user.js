@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 6);
+/******/ 	return __webpack_require__(__webpack_require__.s = 4);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -644,11 +644,11 @@ const routes = module.exports = __webpack_require__(/*! next-routes-with-locale 
   locale: 'lt'
 });
 
-routes.add('about', 'lt', 'apie').add('login', 'lt', '/prisijungti', 'auth/login').add('register', 'lt', '/registruotis', 'auth/register').add('my-adverts', 'lt', '/mano-skelbimai').add('my-adverts/add', 'lt', '/mano-skelbimai/prideti', '/my-adverts/add').add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit').add('user', 'lt', '/paskyra');
+routes.add('about', 'lt', 'apie').add('login', 'lt', '/prisijungti', 'auth/login').add('register', 'lt', '/registruotis', 'auth/register').add('advert', 'lt', '/skelbimas').add('my-adverts', 'lt', '/mano-skelbimai').add('my-adverts/add', 'lt', '/mano-skelbimai/prideti', '/my-adverts/add').add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit').add('user', 'lt', '/paskyra');
 
 /***/ }),
 
-/***/ 6:
+/***/ 4:
 /*!***********************************!*\
   !*** multi ./pages/user/index.js ***!
   \***********************************/

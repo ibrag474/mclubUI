@@ -1,11 +1,17 @@
 import React from 'react'
 import Router from 'next/router'
 import { useRouter } from 'next/router';
-import {editAdvert} from '../../api/advertsAPI'
+import { editAdvert } from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
 import Header from '../../components/header/header'
 import { ManageImages } from '../../components/adverts/advertImage'
 
+export async function getServerSideProps(context) {
+    return {
+      props: {}
+    }
+}
+  
 class EditAdvertForm extends AdvertForm {
     constructor() {
         super()

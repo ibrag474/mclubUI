@@ -16621,11 +16621,11 @@ var routes = module.exports = __webpack_require__(/*! next-routes-with-locale */
   locale: 'lt'
 });
 
-routes.add('about', 'lt', 'apie').add('login', 'lt', '/prisijungti', 'auth/login').add('register', 'lt', '/registruotis', 'auth/register').add('my-adverts', 'lt', '/mano-skelbimai').add('my-adverts/add', 'lt', '/mano-skelbimai/prideti', '/my-adverts/add').add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit').add('user', 'lt', '/paskyra');
+routes.add('about', 'lt', 'apie').add('login', 'lt', '/prisijungti', 'auth/login').add('register', 'lt', '/registruotis', 'auth/register').add('advert', 'lt', '/skelbimas').add('my-adverts', 'lt', '/mano-skelbimai').add('my-adverts/add', 'lt', '/mano-skelbimai/prideti', '/my-adverts/add').add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit').add('user', 'lt', '/paskyra');
 
 /***/ }),
 
-/***/ 4:
+/***/ 2:
 /*!**************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fuser&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fuser%2Findex.js ***!
   \**************************************************************************************************************************/
@@ -16648,5 +16648,5 @@ module.exports = dll_82519ec661270f7f484f;
 
 /***/ })
 
-},[[4,"static/runtime/webpack.js"]]]);
+},[[2,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=user.js.map
