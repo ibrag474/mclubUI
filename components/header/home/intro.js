@@ -11,7 +11,7 @@ export default class Intro extends React.Component {
                     <Header title="Mclub pagrindinis"/>
                     <div className="intro-content-container">
                         <div className="callToActionDiv">
-                            <h1>Brangiausios dovanos kūriamos savo rankomis<br/>Čia rasi rankų darbo papuošalus, dirbinius...<br/>darbas į kurį įdėta meilė....</h1>
+                            <h1>Brangiausios dovanos kūriamos savo rankomis čia rasi rankų darbo papuošalus, dirbinius darbas į kurį įdėta meilė....</h1>
                             <Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link>
                             <input className="searchJob-action-input" type="text" placeholder="Paieška"/>
                         </div>

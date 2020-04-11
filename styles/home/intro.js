@@ -3,8 +3,9 @@ import css from 'styled-jsx/css'
 const intro = css `
     .intro {
         width: 100%;
-        height: 400px;
+        float: left;
         background-image: linear-gradient(to right, #9bbabf, #fceed5);
+        padding-bottom: 80px; 
     }
     
     .intro-content-container {
@@ -24,11 +25,11 @@ const intro = css `
         color: #272b2e;
         border-radius: 15px;
         margin-top: 30px;
+        margin-right: 80px;
     }
 
     .searchJob-action-input {
         float: left;
-        margin-left: 80px;
         width: 300px;
         padding: 10px;
         border: none;
