@@ -1,6 +1,6 @@
 import React from 'react'
 import Router from 'next/router'
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/router'
 import { editAdvert } from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
 import Header from '../../components/header/header'
