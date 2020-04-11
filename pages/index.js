@@ -1,6 +1,6 @@
 import React from 'react'
 import AdvertSearch from '../components/adverts/advertSearch'
-import Header from '../components/header/header'
+import Intro from '../components/header/home/intro'
 
 export default class Home extends React.Component {
   constructor() {
@@ -10,9 +10,10 @@ export default class Home extends React.Component {
   render() {
     return (
       <div>
-        <h1>MClub Pagrindinis.</h1>
-        <Header title="Mclub pagrindinis"/>
-        <AdvertSearch />
+        <Intro />
+        <div className="container">
+          <AdvertSearch />
+        </div>
       </div>
     )
   }

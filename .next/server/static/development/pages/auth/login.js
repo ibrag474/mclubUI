@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 5);
+/******/ 	return __webpack_require__(__webpack_require__.s = 4);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -362,40 +362,77 @@ class Header extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "default", function() { return Menu; });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../routes */ "./routes.js");
-/* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_routes__WEBPACK_IMPORTED_MODULE_1__);
-var __jsx = react__WEBPACK_IMPORTED_MODULE_0___default.a.createElement;
+/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! styled-jsx/style */ "styled-jsx/style");
+/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(styled_jsx_style__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../routes */ "./routes.js");
+/* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_routes__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _styles_menu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../styles/menu */ "./styles/menu.js");
+
+var __jsx = react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement;
 
 
-class Menu extends react__WEBPACK_IMPORTED_MODULE_0___default.a.Component {
+
+class Menu extends react__WEBPACK_IMPORTED_MODULE_1___default.a.Component {
   constructor() {
     super();
   }
 
   render() {
-    return __jsx("div", null, __jsx("ul", null, __jsx("li", null, __jsx(_routes__WEBPACK_IMPORTED_MODULE_1__["Link"], {
+    return __jsx("div", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "/"
     }, __jsx("a", {
-      title: "Pagrindinis"
-    }, "Pagrindinis"))), __jsx("li", null, __jsx(_routes__WEBPACK_IMPORTED_MODULE_1__["Link"], {
+      title: "Pagrindinis",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}` + " " + "logo"
+    }, __jsx("img", {
+      src: "#",
+      del: "Logo",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }))), __jsx("ul", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx("li", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
+      href: "/"
+    }, __jsx("a", {
+      title: "Pagrindinis",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Pagrindinis"))), __jsx("li", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "login"
     }, __jsx("a", {
-      title: "Prisijungti"
-    }, "Prisijungti"))), __jsx("li", null, __jsx(_routes__WEBPACK_IMPORTED_MODULE_1__["Link"], {
+      title: "Prisijungti",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Prisijungti"))), __jsx("li", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "register"
     }, __jsx("a", {
-      title: "Sukurti paskyr\u0105"
-    }, "Sukurti paskyr\u0105"))), __jsx("li", null, __jsx(_routes__WEBPACK_IMPORTED_MODULE_1__["Link"], {
+      title: "Sukurti paskyr\u0105",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Sukurti paskyr\u0105"))), __jsx("li", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "my-adverts"
     }, __jsx("a", {
-      title: "Sukurti paskyr\u0105"
-    }, "Mano skelbimai"))), __jsx("li", null, __jsx(_routes__WEBPACK_IMPORTED_MODULE_1__["Link"], {
+      title: "Sukurti paskyr\u0105",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Mano skelbimai"))), __jsx("li", {
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "user"
     }, __jsx("a", {
-      title: "Mano paskyra"
-    }, "Mano paskyra")))));
+      title: "Mano paskyra",
+      className: `jsx-${_styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Mano paskyra")))), __jsx(styled_jsx_style__WEBPACK_IMPORTED_MODULE_0___default.a, {
+      id: _styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash
+    }, _styles_menu__WEBPACK_IMPORTED_MODULE_3__["menu"]), __jsx(styled_jsx_style__WEBPACK_IMPORTED_MODULE_0___default.a, {
+      id: _styles_menu__WEBPACK_IMPORTED_MODULE_3__["global"].__hash
+    }, _styles_menu__WEBPACK_IMPORTED_MODULE_3__["global"]));
   }
 
 }
@@ -521,7 +558,26 @@ routes.add('about', 'lt', 'apie').add('login', 'lt', '/prisijungti', 'auth/login
 
 /***/ }),
 
-/***/ 5:
+/***/ "./styles/menu.js":
+/*!************************!*\
+  !*** ./styles/menu.js ***!
+  \************************/
+/*! exports provided: menu, global */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "menu", function() { return menu; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "global", function() { return global; });
+const global = new String("body{margin:0;font-family:Arial,Helvetica,sans-serif;}.container{max-width:1366px;width:90%;margin:auto;}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9ob21lL2licmFnaW0vbWNsdWJVSS9zdHlsZXMvbWVudS5qcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFFMEIsQUFHa0IsQUFLUSxTQUh0QixRQUllLFVBQ0UsWUFDaEIsU0FOQSIsImZpbGUiOiIvaG9tZS9pYnJhZ2ltL21jbHViVUkvc3R5bGVzL21lbnUuanMiLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgY3NzIGZyb20gJ3N0eWxlZC1qc3gvY3NzJ1xuXG5jb25zdCBnbG9iYWwgPSBjc3MuZ2xvYmFsIGBcbiAgICBib2R5IHtcbiAgICAgICAgbWFyZ2luOiAwO1xuICAgICAgICBmb250LWZhbWlseTogQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZlxuICAgIH1cblxuICAgIC5jb250YWluZXIge1xuICAgICAgICBtYXgtd2lkdGg6IDEzNjZweDtcbiAgICAgICAgd2lkdGg6IDkwJTtcbiAgICAgICAgbWFyZ2luOiBhdXRvO1xuICAgIH1cbmBcblxuY29uc3QgbWVudSA9IGNzcyBgXG4gICAgZGl2IHtcbiAgICAgICAgd2lkdGg6IDEwMCU7XG4gICAgICAgIGhlaWdodDogMTAwcHg7XG4gICAgfVxuXG4gICAgdWwge1xuICAgICAgICBsaXN0LXN0eWxlLXR5cGU6IG5vbmU7XG4gICAgICAgIGZsb2F0OiByaWdodDtcbiAgICB9XG5cbiAgICBsaSB7XG4gICAgICAgIGRpc3BsYXk6IGlubGluZTtcbiAgICAgICAgZmxvYXQ6IGxlZnQ7XG4gICAgfVxuICAgIFxuICAgIGEge1xuICAgICAgICBkaXNwbGF5OiBibG9jaztcbiAgICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgICB0ZXh0LWRlY29yYXRpb246IG5vbmU7XG4gICAgICAgIGNvbG9yOiAjMjcyYjJlXG4gICAgfVxuXG4gICAgaW1nIHtcbiAgICAgICAgd2lkdGg6IDUwcHg7XG4gICAgICAgIGhlaWdodDogNTBweDtcbiAgICB9XG5cbiAgICAubG9nbyB7XG4gICAgICAgIHdpZHRoOiA1MHB4O1xuICAgICAgICBiYWNrZ3JvdW5kOiBub25lO1xuICAgICAgICBmbG9hdDogbGVmdDtcbiAgICB9XG5gXG5cbmV4cG9ydCB7bWVudSwgZ2xvYmFsfSJdfQ== */\n/*@ sourceURL=/home/ibragim/mclubUI/styles/menu.js */");
+global.__hash = "1999860897";
+const menu = new String("div.jsx-2827327302{width:100%;height:100px;}ul.jsx-2827327302{list-style-type:none;float:right;}li.jsx-2827327302{display:inline;float:left;}a.jsx-2827327302{display:block;padding:8px;-webkit-text-decoration:none;text-decoration:none;color:#272b2e;}img.jsx-2827327302{width:50px;height:50px;}.logo.jsx-2827327302{width:50px;background:none;float:left;}\n/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9ob21lL2licmFnaW0vbWNsdWJVSS9zdHlsZXMvbWVudS5qcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFlaUIsQUFHb0IsQUFLVSxBQUtOLEFBS0QsQUFPSCxBQUtBLFdBMUJFLEFBc0JELEFBS0ksR0FaSixDQUxELE1BTEMsRUFrQmhCLENBdEJBLEVBVUEsQUFLeUIsQ0FZVixNQXRCZixLQXVCQSxzQ0FYRCxjQUFDIiwiZmlsZSI6Ii9ob21lL2licmFnaW0vbWNsdWJVSS9zdHlsZXMvbWVudS5qcyIsInNvdXJjZXNDb250ZW50IjpbImltcG9ydCBjc3MgZnJvbSAnc3R5bGVkLWpzeC9jc3MnXG5cbmNvbnN0IGdsb2JhbCA9IGNzcy5nbG9iYWwgYFxuICAgIGJvZHkge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGZvbnQtZmFtaWx5OiBBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmXG4gICAgfVxuXG4gICAgLmNvbnRhaW5lciB7XG4gICAgICAgIG1heC13aWR0aDogMTM2NnB4O1xuICAgICAgICB3aWR0aDogOTAlO1xuICAgICAgICBtYXJnaW46IGF1dG87XG4gICAgfVxuYFxuXG5jb25zdCBtZW51ID0gY3NzIGBcbiAgICBkaXYge1xuICAgICAgICB3aWR0aDogMTAwJTtcbiAgICAgICAgaGVpZ2h0OiAxMDBweDtcbiAgICB9XG5cbiAgICB1bCB7XG4gICAgICAgIGxpc3Qtc3R5bGUtdHlwZTogbm9uZTtcbiAgICAgICAgZmxvYXQ6IHJpZ2h0O1xuICAgIH1cblxuICAgIGxpIHtcbiAgICAgICAgZGlzcGxheTogaW5saW5lO1xuICAgICAgICBmbG9hdDogbGVmdDtcbiAgICB9XG4gICAgXG4gICAgYSB7XG4gICAgICAgIGRpc3BsYXk6IGJsb2NrO1xuICAgICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICAgIHRleHQtZGVjb3JhdGlvbjogbm9uZTtcbiAgICAgICAgY29sb3I6ICMyNzJiMmVcbiAgICB9XG5cbiAgICBpbWcge1xuICAgICAgICB3aWR0aDogNTBweDtcbiAgICAgICAgaGVpZ2h0OiA1MHB4O1xuICAgIH1cblxuICAgIC5sb2dvIHtcbiAgICAgICAgd2lkdGg6IDUwcHg7XG4gICAgICAgIGJhY2tncm91bmQ6IG5vbmU7XG4gICAgICAgIGZsb2F0OiBsZWZ0O1xuICAgIH1cbmBcblxuZXhwb3J0IHttZW51LCBnbG9iYWx9Il19 */\n/*@ sourceURL=/home/ibragim/mclubUI/styles/menu.js */");
+menu.__hash = "2827327302";
+
+
+/***/ }),
+
+/***/ 4:
 /*!***********************************!*\
   !*** multi ./pages/auth/login.js ***!
   \***********************************/
@@ -596,6 +652,17 @@ module.exports = require("react");
 /***/ (function(module, exports) {
 
 module.exports = require("react-cookie");
+
+/***/ }),
+
+/***/ "styled-jsx/style":
+/*!***********************************!*\
+  !*** external "styled-jsx/style" ***!
+  \***********************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("styled-jsx/style");
 
 /***/ })
 

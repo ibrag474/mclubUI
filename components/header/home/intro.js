@@ -1,0 +1,31 @@
+import React from 'react'
+import IntroCss from '../../../styles/home/intro'
+import Header from '../../../components/header/header'
+import { Link } from '../../../routes'
+
+export default class Intro extends React.Component {
+    render() {
+        return (
+            <div className="intro">
+                <div className="container">
+                    <Header title="Mclub pagrindinis"/>
+                    <div className="intro-content-container">
+                        <div className="callToActionDiv">
+                            <h1>Brangiausios dovanos kūriamos savo rankomis<br/>Čia rasi rankų darbo papuošalus, dirbinius...<br/>darbas į kurį įdėta meilė....</h1>
+                            <Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link>
+                            <input className="searchJob-action-input" type="text" placeholder="Paieška"/>
+                        </div>
+                        <div className="callToLoginDiv">
+                            <form>
+                                <input type="email" placeholder="El. paštas"/><br/>
+                                <input type="password" placeholder="Slaptažodis"/><br/>
+                                <input type="submit" value="Prisijungti"/>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <style jsx>{IntroCss}</style>
+            </div>
+        )
+    }
+}
