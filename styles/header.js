@@ -3,6 +3,7 @@ import css from 'styled-jsx/css'
 const global = css.global `
     body {
         margin: 0;
+        padding: 0;
         font-family: Arial, Helvetica, sans-serif
     }
 
@@ -17,6 +18,10 @@ const global = css.global `
             width: 100%;
         }
 
+        .callToActionDiv > h1 {
+            display: none;
+        }
+
         .addJob-action-btn {
             margin: 0px;
             min-width: 80px;
@@ -29,10 +34,6 @@ const global = css.global `
 
         li {
             float: none;
-        }
-
-        h1 {
-            display: none;
         }
     }
 

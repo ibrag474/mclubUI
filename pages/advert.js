@@ -1,6 +1,6 @@
 import React from 'react'
 import Router, { useRouter } from 'next/router'
-import Header from '../components/header/header'
+import {HeaderForPages} from '../../components/header/header'
 import { getAdvert } from '../api/advertsAPI'
 
 export async function getServerSideProps(context) {
@@ -44,7 +44,7 @@ class Advert extends React.Component {
 export default () => {
     const router = useRouter();
     return [
-        <Header key={0} title="Skelbimas" />,
+        <HeaderForPages key={0} title="Skelbimas" />,
         <Advert key={1} query={router.query} />
     ]
 }

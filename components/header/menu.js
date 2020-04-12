@@ -44,7 +44,7 @@ export default class Menu extends React.Component {
     render() {
         return (
             <div>
-                {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : null}
+                {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : ""}
                 <Link href="/"><a className="logo" title="Pagrindinis"><img src="#" del="Logo" /></a></Link>
                 {this.state.showMenu ? <ul>
                     <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
@@ -52,7 +52,7 @@ export default class Menu extends React.Component {
                     <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
                     <li><Link href="my-adverts"><a title="Sukurti paskyrą">Mano skelbimai</a></Link></li>
                     <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
-                </ul> : null
+                </ul> : ""
                 }
                 <style jsx>{global}</style>
                 <style jsx>{menu}</style>
