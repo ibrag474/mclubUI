@@ -1,1 +1,0 @@
-{"name":"mclubui","version":"1.0.0","description":"","main":"server.js","scripts":{"dev":"next","build":"next build","start":"next start -p 8080"},"author":"","license":"ISC","dependencies":{"axios":"^0.19.2","next":"^9.2.2","react":"^16.13.0","react-cookie":"^4.0.3","react-dom":"^16.13.0"},"readme":"ERROR: No README data found!","_id":"mclubui@1.0.0"}

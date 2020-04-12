@@ -51,7 +51,7 @@ class Register extends React.Component {
 			this.state.name = this.state.name.capitalize()
             this.state.surname = this.state.surname.capitalize()
             register(this.state, res => {
-                Router.push('/auth/login')
+                Router.pushRoute('login')
             })
 		}
     }

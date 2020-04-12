@@ -18,7 +18,7 @@ export default class AdvertForm extends React.Component {
                 this.setState({
                     title: res.title,
                     description: res.description,
-                    priceincents: res.priceincents,
+                    priceincents: res.priceincents / 100,
                     category: res.category,
                     images: res.images
                 })
@@ -35,7 +35,7 @@ export default class AdvertForm extends React.Component {
     }
 
     handlePriceChange(e) {
-        this.setState({priceincents: e.currentTarget.value * 100})
+        this.setState({priceincents: e.currentTarget.value})
     }
 
     handleCategory(e) {
@@ -44,7 +44,9 @@ export default class AdvertForm extends React.Component {
 
     handleOnSubmit(e) {
         e.preventDefault()
-        this.props.onFormSubmit(this.state);
+        let state = this.state
+        state.priceincents = state.priceincents * 100
+        this.props.onFormSubmit(state);
     }
 
     render() {

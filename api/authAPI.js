@@ -22,3 +22,12 @@ export function register(credentials, callback) {
         callback(res.data.success)
     })
 }
+
+export function confirmEmail(code, callback) {
+    API.post('/auth/confirm_email', {
+        code: code
+    })
+    .then(res => {
+        callback({success: {}})
+    })
+}

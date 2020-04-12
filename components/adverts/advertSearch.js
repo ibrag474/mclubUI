@@ -1,5 +1,6 @@
 import React from 'react'
 import {searchAdverts} from '../../api/advertsAPI'
+import {Link} from '../../routes'
 
 export class AdvertsList extends React.Component {
     constructor(props) {
@@ -19,10 +20,14 @@ export class AdvertsList extends React.Component {
     render() {
       return this.state.adverts.map(advert => {
         return <div key={advert.advertid}>
-          <h3>{advert.title}</h3>
-          <p>{advert.description}</p>
-          <p>{advert.priceincents / 100}</p>
-          <img width="200px" src={`data:image/jpeg;base64,${advert.image}`}/>
+          <Link href="advert" params={{ad: advert.advertid}}>
+            <a>
+              <h3>{advert.title}</h3>
+              <p>{advert.description}</p>
+              <p>{advert.priceincents / 100}</p>
+              <img width="200px" src={`data:image/jpeg;base64,${advert.image}`}/>
+            </a>
+          </Link>
         </div>
       })
     }

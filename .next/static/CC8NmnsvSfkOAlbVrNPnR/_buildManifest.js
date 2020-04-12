@@ -1,1 +1,0 @@
-self.__BUILD_MANIFEST = (function(a){return {"/":[a],"/auth/login":[a],"/auth/register":[a],"/index":[a],"/my-adverts":[a],"/my-adverts/add":[a],"/my-adverts/edit":[a],"/user":[a]}}("static\u002Fchunks\u002Ffc67df3eacdf9f53d8da7f0487bf5659c609727f.dd235ec5b90ec95a1384.js"));self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB()
