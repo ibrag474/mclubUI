@@ -2,7 +2,7 @@ import React from 'react'
 import { AdvertsList } from '../../components/adverts/advertSearch'
 import {getMyAdverts, deleteAdvert} from '../../api/advertsAPI'
 import {Link} from '../../routes'
-import Header from '../../components/header/header'
+import {HeaderForPages} from '../../components/header/header'
 
 class MyAdvertsList extends AdvertsList {
     constructor(props) {
@@ -49,8 +49,7 @@ class MyAdverts extends React.Component {
 
     render() {
         return (
-            <div>
-                <h1>Mano skelbimai</h1>
+            <div className="container">
                 <Link href="my-adverts/add">
                     <a>Įdėti skelbimą</a>
                 </Link>
@@ -61,8 +60,10 @@ class MyAdverts extends React.Component {
 }
 
 export default () => {
-    return [
-        <Header key={0} title="Mano skelbimai"/>,
-        <MyAdverts key= {1}/>
-    ]
+    return (
+        <div>
+            <HeaderForPages title="Mano skelbimai"/>,
+            <MyAdverts />
+        </div>
+    )
 }

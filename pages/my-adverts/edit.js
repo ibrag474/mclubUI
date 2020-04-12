@@ -3,7 +3,7 @@ import Router from 'next/router'
 import { useRouter } from 'next/router'
 import { editAdvert } from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
-import Header from '../../components/header/header'
+import {HeaderForPages} from '../../components/header/header'
 import { ManageImages } from '../../components/adverts/advertImage'
 
 export async function getServerSideProps(context) {
@@ -72,7 +72,7 @@ class EditAdvert extends React.Component {
 export default () => {
     const router = useRouter();
     return [
-        <Header key={0} title="Redaguoti skelbimą"/>,
+        <HeaderForPages key={0} title="Redaguoti skelbimą"/>,
         <EditAdvert key={1} query={router.query} />
     ]
 }

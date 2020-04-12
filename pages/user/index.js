@@ -1,7 +1,7 @@
 import React from 'react'
-import {getMyProfile} from '../../api/userAPI'
-import Header from '../../components/header/header'
-import {EditProfileForm} from '../../components/user/editProfileForm'
+import { getMyProfile } from '../../api/userAPI'
+import { HeaderForPages } from '../../components/header/header'
+import { EditProfileForm } from '../../components/user/editProfileForm'
 import DeleteAccountForm from '../../components/user/deleteProfileForm'
 
 class UserProfile extends React.Component {
@@ -11,7 +11,7 @@ class UserProfile extends React.Component {
         this.updateDetails = this.updateDetails.bind(this)
         this.toggleDeleteForm = this.toggleDeleteForm.bind(this)
         this.state = {
-            profile: {name: "", surname: "", email: "", phone: ""},
+            profile: { name: "", surname: "", email: "", phone: "" },
             showEditProfileForm: false,
             showDeleteProfileForm: false
         }
@@ -19,46 +19,46 @@ class UserProfile extends React.Component {
 
     componentDidMount() {
         getMyProfile(res => {
-            this.setState({profile: res})
+            this.setState({ profile: res })
         })
     }
 
     handleEditProfileBtn(e) {
         e.currentTarget.style.display = "none"
-        this.setState({showEditProfileForm: true})
+        this.setState({ showEditProfileForm: true })
     }
 
     toggleDeleteForm(show) {
-        this.setState({showDeleteProfileForm: show})
+        this.setState({ showDeleteProfileForm: show })
     }
 
     updateDetails(profile) {
-        this.setState({profile: profile})
+        this.setState({ profile: profile })
     }
 
     render() {
         return (
-            <div>
+            <div className="container">
                 <h3>{`${this.state.profile.name} ${this.state.profile.surname}`}</h3>
-                <div>
-                    <h4>Kontaktai</h4>
-                    <p>{this.state.profile.email}</p>
-                    <p>{this.state.profile.phone}</p>
-                </div>
-                {this.state.showEditProfileForm ? 
-                <EditProfileForm profile={this.state.profile} onProfileUpdate={this.updateDetails}/> : 
-                <button onClick={this.handleEditProfileBtn}>Tvarkyti profilį</button>}
+                <h4>Kontaktai</h4>
+                <p>{this.state.profile.email}</p>
+                <p>{this.state.profile.phone}</p>   
+                {this.state.showEditProfileForm ?
+                    <EditProfileForm profile={this.state.profile} onProfileUpdate={this.updateDetails} /> :
+                    <button onClick={this.handleEditProfileBtn}>Tvarkyti profilį</button>}
                 {this.state.showDeleteProfileForm ?
-                <DeleteAccountForm toggleDeleteDialog={this.toggleDeleteForm}/> :
-                <button onClick={() => {this.toggleDeleteForm(true)}}>Ištrinti paskyrą</button>}
+                    <DeleteAccountForm toggleDeleteDialog={this.toggleDeleteForm} /> :
+                    <button onClick={() => { this.toggleDeleteForm(true) }}>Ištrinti paskyrą</button>}
             </div>
         )
     }
 }
 
 export default () => {
-    return [
-        <Header key={0} title="Mano paskyra"/>,
-        <UserProfile key= {1}/>
-    ]
+    return (
+        <div>
+            <HeaderForPages title="Mano paskyra" />,
+            <UserProfile />
+        </div>
+    )
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import Router from 'next/router'
 import {register} from '../../api/authAPI'
 import PasswordInput from '../../components/auth/passwordInput'
-import Header from '../../components/header/header'
+import {HeaderForPages} from '../../components/header/header'
 
 String.prototype.capitalize = function() {
     return this.charAt(0).toUpperCase() + this.slice(1);
@@ -58,8 +58,7 @@ class Register extends React.Component {
 
     render() {
         return (
-            <div>
-                <h1>Sukurti paskyrą</h1>
+            <div className="callToLoginDiv">
                 <form onSubmit={this.handleSubmit}>
                     <input name="name" type="text" placeholder="Vardas" onChange={this.handleNameChange} required/>
                     <input name="surname" type="text" placeholder="Pavardė" onChange={this.handleSurnameChange} required/><br/>
@@ -68,6 +67,36 @@ class Register extends React.Component {
                     <PasswordInput pswd={this.state.password} repswd={this.state.repassword} onPswdChange={this.handlePswdChange} onRePswdChange={this.handleRePswdChange}/>
                     <input type="submit" value="Sukurti paskyrą"/>
                 </form>
+                <style jsx>{`
+                .callToLoginDiv {
+                    margin: auto;
+                    width: 300px;
+                }
+
+                .callToLoginDiv > form {
+                    float: left;
+                }
+            
+                .callToLoginDiv > form > input[type=email], input[type=text], input[type=password] {
+                    float: left;
+                    width: 280px;
+                    padding: 10px;
+                    margin-bottom: 10px;
+                    border: none;
+                    border-radius: 15px;
+                    background: #e0eaeb;
+                }
+            
+                .callToLoginDiv > form > input[type=submit] {
+                    float: left;
+                    background: #9bbabf;
+                    padding: 10px 30px 10px 30px;
+                    color: #272b2e;
+                    border-radius: 15px;
+                    border: none;
+                    font-size: 14px;
+                }
+            `}</style>
             </div>
         )
     }
@@ -75,7 +104,7 @@ class Register extends React.Component {
 
 export default () => {
     return [
-        <Header key={0} title="Sukurti paskyrą"/>,
+        <HeaderForPages key={0} title="Sukurti paskyrą"/>,
         <Register key={1} />
     ]
 }
