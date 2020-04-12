@@ -36,6 +36,7 @@ export class HeaderForPages extends HeaderMin {
                         width: 100%;
                         float: left;
                         background-image: linear-gradient(to right, #9bbabf, #fceed5);
+                        margin-bottom: 20px;
                         padding-bottom: 80px;
                     }
 
