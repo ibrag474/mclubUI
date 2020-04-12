@@ -1,6 +1,6 @@
 import React from 'react'
 import Router, { useRouter } from 'next/router'
-import {HeaderForPages} from '../../components/header/header'
+import {HeaderForPages} from '../components/header/header'
 import { getAdvert } from '../api/advertsAPI'
 
 export async function getServerSideProps(context) {
