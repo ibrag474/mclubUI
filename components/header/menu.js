@@ -1,26 +1,61 @@
 import React from 'react'
-import {Link} from '../../routes'
-import {global, menu} from '../../styles/menu'
+import { Link } from '../../routes'
+import { global, menu } from '../../styles/header'
 
 export default class Menu extends React.Component {
     constructor() {
         super()
-
+        this.state = { width: 0, height: 0, showMenu: false, showMenuBtn: true }
+        this.updateWindowDimensions = this.updateWindowDimensions.bind(this)
+        this.showMenu = this.showMenu.bind(this)
     }
-    
+
+    componentDidMount() {
+        this.updateWindowDimensions();
+        window.addEventListener('resize', this.updateWindowDimensions)
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('resize', this.updateWindowDimensions)
+    }
+
+    updateWindowDimensions() {
+        let showMenu, showMenuBtn
+        if (window.innerWidth < 768 && this.state.width < 768) {
+            showMenuBtn = this.state.showMenuBtn
+            showMenu = this.state.showMenu
+        } else if (window.innerWidth < 768) {
+            showMenuBtn = true
+            showMenu = false
+        } else {
+            showMenuBtn = false
+            showMenu = true
+        }
+        this.setState({ width: window.innerWidth, height: window.innerHeight, showMenuBtn: showMenuBtn, showMenu: showMenu });
+    }
+
+    showMenu() {
+        if (this.state.showMenu)
+            this.setState({ showMenu: false })
+        else
+            this.setState({ showMenu: true })
+    }
+
     render() {
         return (
             <div>
-                <Link href="/"><a className="logo" title="Pagrindinis"><img src="#" del="Logo"/></a></Link>
-                <ul>
+                {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : null}
+                <Link href="/"><a className="logo" title="Pagrindinis"><img src="#" del="Logo" /></a></Link>
+                {this.state.showMenu ? <ul>
                     <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
                     <li><Link href="login"><a title="Prisijungti">Prisijungti</a></Link></li>
                     <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
                     <li><Link href="my-adverts"><a title="Sukurti paskyrą">Mano skelbimai</a></Link></li>
                     <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
-                </ul>
+                </ul> : null
+                }
+                <style jsx>{global}</style>
                 <style jsx>{menu}</style>
-                <style jsx global>{global}</style>
             </div>
         )
     }

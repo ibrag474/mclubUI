@@ -1,5 +1,5 @@
 import React from 'react'
-import IntroCss from '../../../styles/home/intro'
+import { intro, global } from '../../../styles/header'
 import Header from '../../../components/header/header'
 import { Link } from '../../../routes'
 
@@ -24,7 +24,8 @@ export default class Intro extends React.Component {
                         </div>
                     </div>
                 </div>
-                <style jsx>{IntroCss}</style>
+                <style jsx>{intro}</style>
+                <style jsx>{global}</style>
             </div>
         )
     }
