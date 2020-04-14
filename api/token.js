@@ -6,7 +6,7 @@ export default class Token {
     }
 
     removeToken() {
-        this.cookies.remove('auth', { path: '/', domain: 'localhost'})
+        this.cookies.remove('auth', { path: '/', domain: 'http://ihoy.l.dedikuoti.lt'})
     }
 
     setToken(token) {
