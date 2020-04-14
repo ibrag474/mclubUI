@@ -16,11 +16,11 @@ axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
   if (error.response.status == 401) {
+    let token = new Token()
+    token.removeToken()
     const { pathname } = Router
     if (pathname != '/auth/login') {
       Router.pushRoute('login')
-      let token = new Token()
-      token.removeToken()
     }
   }
   return Promise.reject(error);
