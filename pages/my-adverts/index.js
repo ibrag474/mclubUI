@@ -62,7 +62,7 @@ class MyAdverts extends React.Component {
 export default () => {
     return (
         <div>
-            <HeaderForPages title="Mano skelbimai"/>,
+            <HeaderForPages title="Mano skelbimai"/>
             <MyAdverts />
         </div>
     )

@@ -4,13 +4,24 @@ const global = css.global `
     body {
         margin: 0;
         padding: 0;
-        font-family: Arial, Helvetica, sans-serif
+        font-family: Arial, Helvetica, sans-serif;
     }
 
     .container {
         max-width: 1366px;
         width: 90%;
         margin: auto;
+    }
+
+    input[type=submit] {
+        float: left;
+        background: #9bbabf;
+        padding: 10px 30px 10px 30px;
+        color: #272b2e;
+        border-radius: 15px;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
     }
     
     @media only screen and (max-width: 768px) {
@@ -22,14 +33,13 @@ const global = css.global `
             display: none;
         }
 
+        .callToSearchDiv {
+            width: 100%;
+        }
+
         .addJob-action-btn {
             margin: 0px;
             min-width: 80px;
-        }
-        
-        .callToLoginDiv {
-            display: none;
-            width: 0%;
         }
 
         li {
@@ -41,6 +51,10 @@ const global = css.global `
         li {
             display: inline;
             float: left;
+        }
+
+        .callToSearchDiv {
+            width: 40%;
         }
     }
 `
@@ -77,6 +91,15 @@ const menu = css `
         background: none;
         float: left;
     }
+
+    .addJob-action-btn {
+        float: left;
+        background: #9bbabf;
+        padding: 10px 30px 10px 30px;
+        text-decoration: none;
+        color: #272b2e;
+        border-radius: 15px;
+    }
 `
 
 const intro = css `
@@ -89,22 +112,12 @@ const intro = css `
     
     .intro-content-container {
         width: 100%;
+        height: auto;
     }
 
     .callToActionDiv {
         float: left;
         width: 50%;
-    }
-
-    .addJob-action-btn {
-        float: left;
-        background: #fceed5;
-        padding: 10px 30px 10px 30px;
-        text-decoration: none;
-        color: #272b2e;
-        border-radius: 15px;
-        margin-top: 30px;
-        margin-right: 80px;
     }
 
     .searchJob-action-input {
@@ -131,14 +144,22 @@ const intro = css `
         border-radius: 15px;
     }
 
-    .callToLoginDiv > form > input[type=submit] {
-        float: left;
-        background: #9bbabf;
-        padding: 10px 30px 10px 30px;
-        color: #272b2e;
-        border-radius: 15px;
+    .callToSearchDiv {
+        margin-top: 5px; 
+        float: right;
+        padding: 30px 0px 0px 70px;
+    }
+
+    .callToSearchDiv > form > input[type=text] {
+        width: 96%;
+        padding: 10px;
+        margin-bottom: 10px;
         border: none;
-        font-size: 14px;
+        border-radius: 15px;
+    }
+
+    .callToSearchDiv > form > input[type=submit] {
+        float: right;
     }
 
     h1 {

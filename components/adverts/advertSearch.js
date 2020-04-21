@@ -19,7 +19,7 @@ export class AdvertsList extends React.Component {
   
     render() {
       return this.state.adverts.map(advert => {
-        return <div key={advert.advertid}>
+        return <div key={advert.advertid} style={{float:"left"}}>
           <Link href="advert" params={{ad: advert.advertid}}>
             <a>
               <h3>{advert.title}</h3>

@@ -12,7 +12,6 @@ export default class Home extends React.Component {
       <div>
         <Intro />
         <div className="container">
-          <AdvertSearch />
         </div>
       </div>
     )

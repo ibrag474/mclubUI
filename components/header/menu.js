@@ -52,6 +52,7 @@ export default class Menu extends React.Component {
                     <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
                     <li><Link href="my-adverts"><a title="Sukurti paskyrą">Mano skelbimai</a></Link></li>
                     <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
+                    <li><Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
                 </ul> : ""
                 }
                 <style jsx>{global}</style>
