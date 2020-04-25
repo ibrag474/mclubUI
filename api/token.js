@@ -16,6 +16,8 @@ export default class Token {
     getToken() {
         if (this.cookies.get('auth')) {
             return this.cookies.get('auth')
+        } else {
+            return false
         }
     }
 }

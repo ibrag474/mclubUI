@@ -20,19 +20,11 @@
       "static/runtime/polyfills.js",
       "static/runtime/polyfills.js.map"
     ],
-    "/auth/login": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/auth/register": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/my-adverts": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/next/dist/pages/_error": [
+    "/my-adverts/edit": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

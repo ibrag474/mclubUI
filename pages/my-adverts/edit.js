@@ -61,9 +61,11 @@ class EditAdvert extends React.Component {
 
     render() {
         return (
-            <div>
-                <h1>Redaguojamas skelbimas [ID={this.state.query.id}]</h1>
-                <EditAdvertForm onFormSubmit={this.handleOnSubmit} advertid={this.props.query.id} />
+            <div className="container">
+                <div style={{float:"left"}}>
+                    <h1>Redaguojamas skelbimas [ID={this.state.query.id}]</h1>
+                    <EditAdvertForm onFormSubmit={this.handleOnSubmit} advertid={this.props.query.id} />
+                </div>
             </div>
         )
     }
@@ -71,8 +73,10 @@ class EditAdvert extends React.Component {
 
 export default () => {
     const router = useRouter();
-    return [
-        <HeaderForPages key={0} title="Redaguoti skelbimą"/>,
-        <EditAdvert key={1} query={router.query} />
-    ]
+    return (
+        <div>
+            <HeaderForPages key={0} title="Redaguoti skelbimą"/>
+            <EditAdvert key={1} query={router.query} />
+        </div>
+    )
 }

@@ -29,8 +29,7 @@ class AddAdvert extends React.Component {
 
     render() {
         return (
-            <div>
-                <h1>Įkelti skelbimą</h1>
+            <div className="container">
                 <AdvertForm onFormSubmit={this.handleOnSubmit}/>
                 <AdvertAddImgForm onImagesUpload={this.handleImages}/>
             </div>
@@ -39,8 +38,10 @@ class AddAdvert extends React.Component {
 }
 
 export default () => {
-    return [
-        <HeaderForPages key={0} title="Pridėti skelbimą"/>,
-        <AddAdvert key={1}/>
-    ]
+    return (
+        <div>
+            <HeaderForPages title="Pridėti skelbimą"/>
+            <AddAdvert/>
+        </div>
+    )
 }

@@ -1,17 +1,27 @@
 import React from 'react'
 import { Link } from '../../routes'
 import { global, menu } from '../../styles/header'
+import Token from '../../api/token'
 
 export default class Menu extends React.Component {
     constructor() {
         super()
-        this.state = { width: 0, height: 0, showMenu: false, showMenuBtn: true }
+        this.token = new Token()
+        this.state = { 
+            width: 0,
+            height: 0,
+            showMenu: false,
+            showMenuBtn: true,
+            loggedIn: false
+        }
         this.updateWindowDimensions = this.updateWindowDimensions.bind(this)
         this.showMenu = this.showMenu.bind(this)
     }
 
     componentDidMount() {
-        this.updateWindowDimensions();
+        if (this.token.getToken()) this.setState({ loggedIn: true})
+        else this.setState({ loggedIn: false})
+        this.updateWindowDimensions()
         window.addEventListener('resize', this.updateWindowDimensions)
     }
 
@@ -46,15 +56,21 @@ export default class Menu extends React.Component {
             <div>
                 {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : ""}
                 <Link href="/"><a className="logo" title="Pagrindinis"><img src="#" del="Logo" /></a></Link>
-                {this.state.showMenu ? <ul>
-                    <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
-                    <li><Link href="login"><a title="Prisijungti">Prisijungti</a></Link></li>
-                    <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
-                    <li><Link href="my-adverts"><a title="Sukurti paskyrą">Mano skelbimai</a></Link></li>
-                    <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
-                    <li><Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
-                </ul> : ""
-                }
+                {this.state.showMenu ? (
+                    this.state.loggedIn ? 
+                        <ul>
+                            <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
+                            <li><Link href="my-adverts"><a title="Mano skelbimai">Mano skelbimai</a></Link></li>
+                            <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
+                            <li><Link href="my-adverts/add"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                        </ul> : 
+                        <ul>
+                            <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
+                            <li><Link href="login"><a title="Prisijungti">Prisijungti</a></Link></li>
+                            <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
+                            <li><Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                        </ul>
+                    ) : ""} 
                 <style jsx>{global}</style>
                 <style jsx>{menu}</style>
             </div>

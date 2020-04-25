@@ -189,6 +189,8 @@ var Token = /*#__PURE__*/function () {
     value: function getToken() {
       if (this.cookies.get('auth')) {
         return this.cookies.get('auth');
+      } else {
+        return false;
       }
     }
   }]);
@@ -570,6 +572,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../routes */ "./routes.js");
 /* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(_routes__WEBPACK_IMPORTED_MODULE_8__);
 /* harmony import */ var _styles_header__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../styles/header */ "./styles/header.js");
+/* harmony import */ var _api_token__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../api/token */ "./api/token.js");
 
 
 
@@ -587,6 +590,7 @@ function _isNativeReflectConstruct() { if (typeof Reflect === "undefined" || !Re
 
 
 
+
 var Menu = /*#__PURE__*/function (_React$Component) {
   Object(_babel_runtime_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_3__["default"])(Menu, _React$Component);
 
@@ -598,11 +602,13 @@ var Menu = /*#__PURE__*/function (_React$Component) {
     Object(_babel_runtime_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_0__["default"])(this, Menu);
 
     _this = _super.call(this);
+    _this.token = new _api_token__WEBPACK_IMPORTED_MODULE_10__["default"]();
     _this.state = {
       width: 0,
       height: 0,
       showMenu: false,
-      showMenuBtn: true
+      showMenuBtn: true,
+      loggedIn: false
     };
     _this.updateWindowDimensions = _this.updateWindowDimensions.bind(Object(_babel_runtime_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_2__["default"])(_this));
     _this.showMenu = _this.showMenu.bind(Object(_babel_runtime_helpers_esm_assertThisInitialized__WEBPACK_IMPORTED_MODULE_2__["default"])(_this));
@@ -612,6 +618,11 @@ var Menu = /*#__PURE__*/function (_React$Component) {
   Object(_babel_runtime_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_1__["default"])(Menu, [{
     key: "componentDidMount",
     value: function componentDidMount() {
+      if (this.token.getToken()) this.setState({
+        loggedIn: true
+      });else this.setState({
+        loggedIn: false
+      });
       this.updateWindowDimensions();
       window.addEventListener('resize', this.updateWindowDimensions);
     }
@@ -669,7 +680,36 @@ var Menu = /*#__PURE__*/function (_React$Component) {
         src: "#",
         del: "Logo",
         className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
-      }))), this.state.showMenu ? __jsx("ul", {
+      }))), this.state.showMenu ? this.state.loggedIn ? __jsx("ul", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, __jsx("li", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
+        href: "/"
+      }, __jsx("a", {
+        title: "Pagrindinis",
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, "Pagrindinis"))), __jsx("li", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
+        href: "my-adverts"
+      }, __jsx("a", {
+        title: "Mano skelbimai",
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, "Mano skelbimai"))), __jsx("li", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
+        href: "user"
+      }, __jsx("a", {
+        title: "Mano paskyra",
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, "Mano paskyra"))), __jsx("li", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
+      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
+        href: "my-adverts/add"
+      }, __jsx("a", {
+        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash) + " " + "addJob-action-btn"
+      }, "\u012Ekelti darb\u0105")))) : __jsx("ul", {
         className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
       }, __jsx("li", {
         className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
@@ -693,20 +733,6 @@ var Menu = /*#__PURE__*/function (_React$Component) {
         title: "Sukurti paskyr\u0105",
         className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
       }, "Sukurti paskyr\u0105"))), __jsx("li", {
-        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
-      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
-        href: "my-adverts"
-      }, __jsx("a", {
-        title: "Sukurti paskyr\u0105",
-        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
-      }, "Mano skelbimai"))), __jsx("li", {
-        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
-      }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
-        href: "user"
-      }, __jsx("a", {
-        title: "Mano paskyra",
-        className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
-      }, "Mano paskyra"))), __jsx("li", {
         className: "jsx-".concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["global"].__hash, " jsx-").concat(_styles_header__WEBPACK_IMPORTED_MODULE_9__["menu"].__hash)
       }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_8__["Link"], {
         href: "login"
@@ -17471,7 +17497,7 @@ intro.__hash = "2256760996";
 
 /***/ }),
 
-/***/ 1:
+/***/ 3:
 /*!**************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2Fmy-adverts&absolutePagePath=%2Fhome%2Fibragim%2FmclubUI%2Fpages%2Fmy-adverts%2Findex.js ***!
   \**************************************************************************************************************************************/
@@ -17494,5 +17520,5 @@ module.exports = dll_2adc2403d89adc16ead0;
 
 /***/ })
 
-},[[1,"static/runtime/webpack.js"]]]);
+},[[3,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=my-adverts.js.map

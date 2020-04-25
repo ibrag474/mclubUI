@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 3);
+/******/ 	return __webpack_require__(__webpack_require__.s = 5);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -274,6 +274,8 @@ class Token {
   getToken() {
     if (this.cookies.get('auth')) {
       return this.cookies.get('auth');
+    } else {
+      return false;
     }
   }
 
@@ -516,25 +518,34 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../routes */ "./routes.js");
 /* harmony import */ var _routes__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_routes__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _styles_header__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../styles/header */ "./styles/header.js");
+/* harmony import */ var _api_token__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../api/token */ "./api/token.js");
 
 var __jsx = react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement;
+
 
 
 
 class Menu extends react__WEBPACK_IMPORTED_MODULE_1___default.a.Component {
   constructor() {
     super();
+    this.token = new _api_token__WEBPACK_IMPORTED_MODULE_4__["default"]();
     this.state = {
       width: 0,
       height: 0,
       showMenu: false,
-      showMenuBtn: true
+      showMenuBtn: true,
+      loggedIn: false
     };
     this.updateWindowDimensions = this.updateWindowDimensions.bind(this);
     this.showMenu = this.showMenu.bind(this);
   }
 
   componentDidMount() {
+    if (this.token.getToken()) this.setState({
+      loggedIn: true
+    });else this.setState({
+      loggedIn: false
+    });
     this.updateWindowDimensions();
     window.addEventListener('resize', this.updateWindowDimensions);
   }
@@ -588,7 +599,36 @@ class Menu extends react__WEBPACK_IMPORTED_MODULE_1___default.a.Component {
       src: "#",
       del: "Logo",
       className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
-    }))), this.state.showMenu ? __jsx("ul", {
+    }))), this.state.showMenu ? this.state.loggedIn ? __jsx("ul", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx("li", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
+      href: "/"
+    }, __jsx("a", {
+      title: "Pagrindinis",
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Pagrindinis"))), __jsx("li", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
+      href: "my-adverts"
+    }, __jsx("a", {
+      title: "Mano skelbimai",
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Mano skelbimai"))), __jsx("li", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
+      href: "user"
+    }, __jsx("a", {
+      title: "Mano paskyra",
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, "Mano paskyra"))), __jsx("li", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
+    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
+      href: "my-adverts/add"
+    }, __jsx("a", {
+      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}` + " " + "addJob-action-btn"
+    }, "\u012Ekelti darb\u0105")))) : __jsx("ul", {
       className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
     }, __jsx("li", {
       className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
@@ -612,20 +652,6 @@ class Menu extends react__WEBPACK_IMPORTED_MODULE_1___default.a.Component {
       title: "Sukurti paskyr\u0105",
       className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
     }, "Sukurti paskyr\u0105"))), __jsx("li", {
-      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
-    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
-      href: "my-adverts"
-    }, __jsx("a", {
-      title: "Sukurti paskyr\u0105",
-      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
-    }, "Mano skelbimai"))), __jsx("li", {
-      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
-    }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
-      href: "user"
-    }, __jsx("a", {
-      title: "Mano paskyra",
-      className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
-    }, "Mano paskyra"))), __jsx("li", {
       className: `jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["global"].__hash} jsx-${_styles_header__WEBPACK_IMPORTED_MODULE_3__["menu"].__hash}`
     }, __jsx(_routes__WEBPACK_IMPORTED_MODULE_2__["Link"], {
       href: "login"
@@ -783,7 +809,7 @@ intro.__hash = "2256760996";
 
 /***/ }),
 
-/***/ 3:
+/***/ 5:
 /*!*****************************************!*\
   !*** multi ./pages/my-adverts/index.js ***!
   \*****************************************/
