@@ -2,7 +2,6 @@ import React from 'react'
 import Router from 'next/router'
 import {postAdvert} from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
-import { AdvertAddImgForm }from '../../components/adverts/advertImage'
 import {HeaderForPages} from '../../components/header/header'
 
 class AddAdvert extends React.Component {
@@ -30,8 +29,7 @@ class AddAdvert extends React.Component {
     render() {
         return (
             <div className="container">
-                <AdvertForm onFormSubmit={this.handleOnSubmit}/>
-                <AdvertAddImgForm onImagesUpload={this.handleImages}/>
+                <AdvertForm onFormSubmit={this.handleOnSubmit} onImagesUpload={this.handleImages}/>
             </div>
         )
     }

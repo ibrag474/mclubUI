@@ -1,5 +1,6 @@
 import React from 'react'
 import {getAdvert} from '../../api/advertsAPI'
+import { AdvertAddImgForm }from '../../components/adverts/advertImage'
 
 export default class AdvertForm extends React.Component {
     constructor(props) {
@@ -55,13 +56,50 @@ export default class AdvertForm extends React.Component {
                 <form onSubmit={this.handleOnSubmit}>
                     <input name="title" type="text" placeholder="Antraštė" onChange={ this.handleTitleChange} required /><br/>
                     <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" onChange={this.handleDescriptionChange} required />
-                    <br/><input name="priceincents" type="text" placeholder="Kaina" onChange={this.handlePriceChange} required />
-                    <br/><select name="category" onChange={this.handleCategory} required>
+                    <input name="priceincents" type="text" placeholder="Kaina" onChange={this.handlePriceChange} required />
+                    <select name="category" onChange={this.handleCategory} required>
                         <option value={0}>Kategorija 1</option>
                         <option value={1}>Kategorija 2</option>
                     </select><br/>
+                    <AdvertAddImgForm onImagesUpload={this.props.onImagesUpload}/>
                     <input type="submit" value="Paskelbti"/>
                 </form>
+                <style jsx>
+                    {`
+                        form {
+                            padding-right: 20px;
+                        }
+
+                        input[type=text] {
+                            padding: 10px;
+                            border: none;
+                            border-radius: 15px;
+                            background: #e0eaeb;
+                            width: 100%;
+                        }
+                        
+                        select {
+                            margin: 10px 0px 10px 0px;
+                            background: #e0eaeb;
+                            padding: 10px;
+                            border: none;
+                            border-radius: 15px;
+                        }
+
+                        input[type=submit] {
+                            margin-top: 10px;
+                            float: left;
+                        }
+
+                        textarea {
+                            border: none;
+                            border-radius: 15px;
+                            background: #e0eaeb;
+                            padding: 10px;
+                            width: 100%;
+                        }
+                    `}
+                </style>
             </div>
         )
     }
