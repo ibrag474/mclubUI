@@ -8,6 +8,9 @@ export function login(credentials, callback) {
     .then(res => {
         callback(res.data.success)
     })
+    .catch(function (error) {
+        alert(error.response.data.error.message)
+    })
 } 
 
 export function register(credentials, callback) {
@@ -20,6 +23,9 @@ export function register(credentials, callback) {
     })
     .then(res => {
         callback(res.data.success)
+    })
+    .catch(function (error) {
+        alert(error.response.data.error.message)
     })
 }
 
