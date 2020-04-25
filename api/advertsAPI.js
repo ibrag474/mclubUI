@@ -36,6 +36,9 @@ export function postAdvert(advert, callback) {
   .then(res => {
     callback(res.data.success)
   })
+  .catch(error => {
+    alert(`${error.response.data.error.message} ${error.response.data.error.exception}`)
+  })
 }
 
 export function editAdvert(advert, callback) {
