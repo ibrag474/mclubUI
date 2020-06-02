@@ -1,7 +1,7 @@
 import React from 'react'
 import { intro, global } from '../../../styles/header'
 import { HeaderMin } from '../../../components/header/header'
-import { AdvertsList } from '../../../components/adverts/advertSearch'
+import { AdvertsList } from '../../../components/adverts/advertsList'
 import { searchAdverts } from '../../../api/advertsAPI'
 
 export default class Intro extends React.Component {

@@ -37,3 +37,15 @@ export function confirmEmail(code, callback) {
         callback({success: {}})
     })
 }
+
+export function sendPswdResetEmail(email, callback) {
+    API.post('/auth/forgot_password', {
+        email: email
+    })
+    .then(res => {
+        callback(res.data.success.message)
+    })
+    .catch(error => {
+        alert(error.response.data.error.message)
+    })
+}

@@ -3,6 +3,7 @@ import {Router} from '../../routes'
 import {login} from '../../api/authAPI'
 import Token from '../../api/token'
 import {intro} from '../../styles/header'
+import { Link } from '../../routes'
 
 export default class LoginForm extends React.Component {
     constructor() {
@@ -44,23 +45,28 @@ export default class LoginForm extends React.Component {
 
     render() {
         return (
-            <div className="callToLoginDiv">
+            <div className="loginFormWrapper">
                 <form onSubmit={this.handleSubmit}>
                     <input name="email" type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/><br/>
                     <input name="password" type="password" placeholder="Slaptažodis" onChange={this.handlePasswordChange} required/><br/>
                     <input type="submit" value="Prisijungti"/>
+                    <div>
+                        <Link href="forgot_password">
+                            <a>Pamiršau slaptažodį</a>
+                        </Link>
+                    </div>
                 </form>
             <style jsx>{`
-                .callToLoginDiv {
+                .loginFormWrapper {
                     margin: auto;
                     width: 300px;
                 }
 
-                .callToLoginDiv > form {
+                .loginFormWrapper > form {
                     float: left;
                 }
             
-                .callToLoginDiv > form > input[type=email], input[type=password] {
+                .loginFormWrapper > form > input[type=email], input[type=password] {
                     float: left;
                     width: 280px;
                     padding: 10px;
@@ -70,7 +76,7 @@ export default class LoginForm extends React.Component {
                     background: #e0eaeb;
                 }
             
-                .callToLoginDiv > form > input[type=submit] {
+                .loginFormWrapper > form > input[type=submit] {
                     float: left;
                     background: #9bbabf;
                     padding: 10px 30px 10px 30px;
@@ -78,6 +84,16 @@ export default class LoginForm extends React.Component {
                     border-radius: 15px;
                     border: none;
                     font-size: 14px;
+                }
+
+                .loginFormWrapper > form > div {
+                    float: left;
+                    margin: 12px 0px 0px 10px;
+                    font-size: 14px;
+                }
+                
+                a {
+                    color: #272b2e;
                 }
             `}</style>
             </div>
