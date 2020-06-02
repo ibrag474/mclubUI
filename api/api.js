@@ -3,7 +3,7 @@ import Router from 'next/router'
 import Token from './token'
 
 const axiosInstance = axios.create({
-  baseURL: `http://localhost:8080/`
+  baseURL: `http://localhost:3001/`
 });
 
 axiosInstance.interceptors.request.use(function (config) {
