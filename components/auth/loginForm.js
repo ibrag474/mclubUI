@@ -1,6 +1,7 @@
 import React from 'react'
 import {Router} from '../../routes'
 import {login} from '../../api/authAPI'
+import {sendEmailConfirmationUrl} from '../../api/authAPI'
 import Token from '../../api/token'
 import {intro} from '../../styles/header'
 import { Link } from '../../routes'
@@ -11,8 +12,9 @@ export default class LoginForm extends React.Component {
         this.token = new Token()
         this.handleEmailChange = this.handleEmailChange.bind(this)
         this.handlePasswordChange = this.handlePasswordChange.bind(this)
+        this.resendActivationUrl = this.resendActivationUrl.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
-        this.state = {email: "", password: ""}
+        this.state = {email: "", password: "", uiMsg: "", resendActivationUrlBtn: false}
     }
 
 
@@ -22,6 +24,21 @@ export default class LoginForm extends React.Component {
 
     handlePasswordChange(e) {
         this.setState({password: e.currentTarget.value})
+    }
+
+    resendActivationUrl(e) {
+        e.preventDefault()
+        if (this.state.email.length > 0) {
+            sendEmailConfirmationUrl(this.state.email, (err, res) => {
+                if (!err) {
+                    this.setState({uiMsg: "Laiškas išsiųstas.", resendActivationUrlBtn: false})
+                } else {
+                    this.setState({uiMsg: res.message})
+                }
+            })
+        } else {
+            this.setState({uiMsg: "Įveskite savo el. paštą."})
+        }
     }
 
     handleSubmit(e) {
@@ -36,9 +53,18 @@ export default class LoginForm extends React.Component {
                 this.token.setToken(res.token)
             })
         } else {
-            login(this.state, res => {
-                this.token.setToken(res.token)
-                Router.pushRoute('my-adverts')
+            login(this.state, (err, res) => {
+                if (!err) {
+                    this.token.setToken(res.token)
+                    Router.pushRoute('my-adverts')
+                } else {
+                    if (res.details.code == "authl1") {
+                        this.setState({uiMsg: "Jūsų el. paštas nepatvirtintas. Turėjote gauti el. laišką su aktyvavimo nuoroda. \
+                        Jeigu negavote, galime", resendActivationUrlBtn: true})
+                    } else {
+                        this.setState({uiMsg: res.message})
+                    }
+                }
             })
         }
     }
@@ -46,6 +72,7 @@ export default class LoginForm extends React.Component {
     render() {
         return (
             <div className="loginFormWrapper">
+                <p>{this.state.uiMsg} {this.state.resendActivationUrlBtn ? <a className="resendActUrl" href="#" onClick={this.resendActivationUrl}>išsiųsti dar kartą.</a> : null}</p>
                 <form onSubmit={this.handleSubmit}>
                     <input name="email" type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/><br/>
                     <input name="password" type="password" placeholder="Slaptažodis" onChange={this.handlePasswordChange} required/><br/>
@@ -94,6 +121,16 @@ export default class LoginForm extends React.Component {
                 
                 a {
                     color: #272b2e;
+                }
+
+                .resendActUrl {
+                    font-size: 14px;
+                }
+
+                p {
+                    margin: 0px 0px 8px;
+                    float: left;
+                    font-size: 14px;
                 }
             `}</style>
             </div>

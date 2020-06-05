@@ -24,19 +24,11 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
-    "/auth/forgot-pswd": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/auth/login": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/auth/register": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/index": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/my-adverts": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]
