@@ -5,33 +5,32 @@ import Menu from '../header/menu'
 export class HeaderMin extends React.Component {
     constructor(props) {
         super(props)
-        this.state = {title: this.props.title}
+        this.state = { title: this.props.title }
     }
 
     componentDidUpdate() {
-        if(this.state.title !== this.props.title) {
-            this.setState({title: this.props.title})
+        if (this.state.title !== this.props.title) {
+            this.setState({ title: this.props.title })
         }
     }
 
     render() {
-        return [
-            <Head key={0} title={this.state.title}/>,
-            <Menu key={1}/>
-        ]
+        return <div>
+            <Head title={this.state.title} />
+            <Menu />
+        </div>
     }
 }
 
 export class HeaderForPages extends HeaderMin {
     render() {
-        return (
-                <div className="intro">
-                    <div className="container">
-                        <Head title={this.state.title}/>
-                        <Menu/>
-                        <h1>{this.state.title}</h1>
-                    </div>
-                    <style jsx>{`
+        return <div className="intro">
+            <div className="container">
+                <Head title={this.state.title} />
+                <Menu />
+                <h1>{this.state.title}</h1>
+            </div>
+            <style jsx>{`
                     .intro {
                         width: 100%;
                         float: left;
@@ -53,9 +52,9 @@ export class HeaderForPages extends HeaderMin {
                         max-width: 1366px;
                         width: 90%;
                         margin: auto;
-                    }
-                    `}</style>
-                </div>
-        )
+                  }
+            `}</style>
+        </div>
+
     }
 }

@@ -6,10 +6,10 @@ export function login(credentials, callback) {
         password: credentials.password
     })
     .then(res => {
-        callback(res.data.success)
+        callback(false,res.data.success)
     })
     .catch(function (error) {
-        alert(error.response.data.error.message)
+        callback(true, error.response.data.error)
     })
 } 
 
@@ -35,5 +35,42 @@ export function confirmEmail(code, callback) {
     })
     .then(res => {
         callback({success: {}})
+    })
+}
+
+export function sendPswdResetEmail(email, callback) {
+    API.post('/auth/forgot_password', {
+        email: email
+    })
+    .then(res => {
+        callback(res.data.success.message)
+    })
+    .catch(error => {
+        alert(error.response.data.error.message)
+    })
+}
+
+export function sendEmailConfirmationUrl(email, callback) {
+    API.post('/auth/resend_email_confirmation', {
+        email: email
+    })
+    .then(res => {
+        callback(false, res.data.success.message)
+    })
+    .catch(error => {
+        callback(true, error.response.data.error)
+    })
+}
+
+export function resetPassword(code, password, callback) {
+    API.post('/auth/reset_password', {
+        code: code,
+        password: password
+    })
+    .then(res => {
+        callback(res.data.success.message)
+    })
+    .catch(error => {
+        alert(error.response.data.error.message)
     })
 }
