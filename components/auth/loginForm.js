@@ -57,13 +57,15 @@ export default class LoginForm extends React.Component {
                 if (!err) {
                     this.token.setToken(res.token)
                     Router.pushRoute('my-adverts')
-                } else {
+                } else if (res.details != undefined) { 
                     if (res.details.code == "authl1") {
                         this.setState({uiMsg: "Jūsų el. paštas nepatvirtintas. Turėjote gauti el. laišką su aktyvavimo nuoroda. \
                         Jeigu negavote, galime", resendActivationUrlBtn: true})
                     } else {
                         this.setState({uiMsg: res.message})
                     }
+                } else {
+                    this.setState({uiMsg: res.message})
                 }
             })
         }
