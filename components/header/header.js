@@ -39,8 +39,8 @@ export class HeaderForPages extends HeaderMin {
                         padding-bottom: 80px;
                     }
 
-                    .intro > div.container > h1 {
-                        margin: 0;
+                    .intro > .container > h1 {
+                        margin: 0 auto;
                         width: 100%;
                         text-align: center;
                         font-style: italic;
@@ -51,7 +51,7 @@ export class HeaderForPages extends HeaderMin {
                     .container {
                         max-width: 1366px;
                         width: 90%;
-                        margin: auto;
+                        margin: 0 auto;
                   }
             `}</style>
         </div>

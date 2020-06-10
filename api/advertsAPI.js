@@ -2,9 +2,7 @@ import API from './api'
 
 export function searchAdverts(query, callback) {
   API.get('/adverts/search', {
-    params: {
-      query: query,
-    }
+    params: query
   })
     .then(res => {
       callback(res.data.adverts)

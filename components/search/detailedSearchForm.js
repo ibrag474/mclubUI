@@ -1,33 +1,54 @@
 import React from 'react'
 
 export default class DetailedSearchForm extends React.Component {
-    constructor() {
-        super()
+    constructor(props) {
+        super(props)
         this.handleSearchQuery = this.handleSearchQuery.bind(this)
+        this.handleCategory = this.handleCategory.bind(this)
+        this.handleMinPrice = this.handleMinPrice.bind(this)
+        this.handleMaxPrice = this.handleMaxPrice.bind(this)
+        this.handleCity = this.handleCity.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
-        this.state = { searchQuery: "", category: "", city: "", priceMin: 0, priceMax: 0 }
+        this.state = {}
     }
 
     handleSearchQuery(e) {
-        this.setState({ searchQuery: e.currentTarget.value })
+        this.setState({ query: e.currentTarget.value })
+    }
+
+    handleCategory(e) {
+        this.setState({ category: e.currentTarget.value })
+    }
+
+    handleMinPrice(e) {
+        this.setState({ minPrice: (e.currentTarget.value * 100) })
+    }
+
+    handleMaxPrice(e) {
+        this.setState({ maxPrice: (e.currentTarget.value * 100) })
+    }
+
+    handleCity(e) {
+        this.setState({ city: e.currentTarget.value })
     }
 
     handleSubmit(e) {
         e.preventDefault()
+        this.props.onSubmit(this.state)
     }
 
     render() {
         return <div>
             <form onSubmit={this.handleSubmit}>
-                <input className="searchFormInput" type="text" placeholder="Paieška" onChange={(e) => { this.handleSearchQuery(e) }} />
-                <select className="searchFormInput">
+                <input type="text" placeholder="Paieška" onChange={(e) => { this.handleSearchQuery(e) }} />
+                <select onChange={this.handleCategory}>
                     <option value="0">Kategorija1</option>
                     <option value="1">Kategorija2</option>
                 </select>
-                <input className="searchFormInput" type="number" placeholder="Mažiausia kaina" />
-                <input className="searchFormInput" type="number" placeholder="Maksimali kaina" />
-                <input className="searchFormInput" type="text" placeholder="Miestas" />
-                <input className="searchFormInput" type="submit" value="Ieškoti" />
+                <input onChange={this.handleMinPrice} type="number" placeholder="Mažiausia kaina" />
+                <input onChange={this.handleMaxPrice} type="number" placeholder="Maksimali kaina" />
+                <input onChange={this.handleCity} type="text" placeholder="Miestas" />
+                <input type="submit" value="Ieškoti" />
             </form>
             <style jsx>{`
                 form {
@@ -43,11 +64,11 @@ export default class DetailedSearchForm extends React.Component {
                     height: 18px;
                     min-width: 150px;
                     float: left;
-                    margin: 10px 0px 10px 10px;
+                    margin: 10px 10px 10px 0px;
                 }
                 
                 select {
-                    margin: 10px 0px 10px 10px;
+                    margin: 10px 10px 10px 0px;
                     background: #e0eaeb;
                     padding: 10px;
                     border: none;
@@ -59,7 +80,7 @@ export default class DetailedSearchForm extends React.Component {
                 }
 
                 input[type=submit] {
-                    margin: 10px 0px 0px 10px;
+                    margin: 10px 10px 0px 0px;
                     width: 99%;
                     min-width: 316px;
                 }
