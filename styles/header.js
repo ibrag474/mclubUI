@@ -10,7 +10,7 @@ const global = css.global `
     .container {
         max-width: 1366px;
         width: 90%;
-        margin: auto;
+        margin: 0 auto;
     }
 
     input[type=submit] {

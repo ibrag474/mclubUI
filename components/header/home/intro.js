@@ -3,6 +3,7 @@ import { intro, global } from '../../../styles/header'
 import { HeaderMin } from '../../../components/header/header'
 import { AdvertsList } from '../../../components/adverts/advertsList'
 import { searchAdverts } from '../../../api/advertsAPI'
+import { Link } from '../../../routes'
 
 export default class Intro extends React.Component {
     constructor() {
@@ -32,6 +33,11 @@ export default class Intro extends React.Component {
                                 <form onSubmit={this.handleSearchSubmit}>
                                     <input name="query" type="text" placeholder="Paieška" /><br />
                                     <input type="submit" value="Ieškoti" />
+                                    <div>
+                                        <Link href="search">
+                                            <a>Detali paieška</a>
+                                        </Link>
+                                    </div>
                                 </form>
                             </div>
                         </div>
@@ -42,6 +48,13 @@ export default class Intro extends React.Component {
                 </div>
                 <style jsx>{global}</style>
                 <style jsx>{intro}</style>
+                <style jsx>{`
+                    a {
+                        color: #272b2e;
+                        float: right;
+                        margin: 8px 15px;
+                    }
+                `}</style>
             </div>
         )
     }
