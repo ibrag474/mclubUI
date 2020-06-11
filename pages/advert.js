@@ -5,6 +5,7 @@ import { getAdvert } from '../api/advertsAPI'
 import CloseSvgIcon from '../styles/icons/closeIcon'
 import ArrowLeftSvgIcon from '../styles/icons/arrowLeftIcon'
 import ArrowRightSvgIcon from '../styles/icons/arrowRightIcon'
+import { global } from '../styles/header.js'
 
 export async function getServerSideProps(context) {
     return {
@@ -30,24 +31,34 @@ class ImagePreviewList extends React.Component {
     }
 
     render() {
-        return <div>
-            {this.state.images.map((img, index) => {
-                if (index < 5) {
-                    if (index > 0) {
-                        return <img key={index} onClick={this.handleImageClick} src={`data:image/jpeg;base64,${img}`} />
-                    } else {
-                        return <img key={index} onClick={this.handleImageClick} style={{width: "100%", height: "auto", maxHeight: "768px"}} src={`data:image/jpeg;base64,${img}`} />
+        return <div onClick={this.handleImageClick} style={{float: "left", width: "100%", height: "46vw",
+            maxHeight: "768px", backgroundImage: `url(data:image/jpeg;base64,${this.state.images[0]})`,
+            backgroundRepeat: "no-repeat", backgroundSize: "cover", cursor: "pointer"}}>
+            <div className="smallImgDiv" style={{width: `${(this.state.images.length - 1 ) * 13}%`}}>
+                {this.state.images.map((img, index) => {
+                    if (index < 5) {
+                        if (index > 0) {
+                            return <img key={index} onClick={this.handleImageClick} src={`data:image/jpeg;base64,${img}`} />
+                        }
                     }
-                }
-            })}
+                })}
+            </div>
             <style jsx>{`
                     img {
-                        width: 20%;
-                        height: 10vw;
-                        max-height: 145px;
+                        width: 10vw;
+                        max-width: 170px;
+                        height: 5vw;
+                        max-height: 86px;
                         object-fit: cover;
                         border: 1px solid #272b2e;
                         cursor: pointer;
+                    }
+
+                    .smallImgDiv {
+                        position: relative;
+                        overflow: hidden;
+                        margin: 0 auto;
+                        top: 85%;
                     }
                 `}
             </style>
@@ -141,7 +152,10 @@ class Advert extends React.Component {
                     description: res.description,
                     price: res.priceincents / 100,
                     category: res.category,
-                    images: res.images
+                    images: res.images,
+                    publisher: res.name,
+                    phoneNumber: res.phone,
+                    city: res.city
                 })
             })
         }
@@ -157,19 +171,125 @@ class Advert extends React.Component {
                 {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} images={this.state.images} /> : ''}
                 <div className="container">
                     <ImagePreviewList onClick={this.handleOpenCloseImgViewer} images={this.state.images}/>
-                    <h1 className="title">{this.state.title}</h1>
-                    <p>{this.state.description}</p>
-                    <h4 className="price">{this.state.price}&euro;</h4>
-                    <p>{this.state.category}</p>
+                    <div className="grid-container">
+                        <div className="col-1">
+                            <div className="advert-status-bar">
+                                <p>{this.state.category}</p>
+                            </div>
+                            <div className="advert-desc-wrapper">
+                                <div>
+                                    <p className="title">{this.state.title}</p>
+                                    <p className="price">{this.state.price}&euro;</p>
+                                </div>
+                                <p className="description">{this.state.description}</p>
+                            </div>
+                        </div>
+                        <div className="col-2 publisher">
+                            <p className="name">{this.state.publisher}</p>
+                            <p className="city">{this.state.city}</p>
+                            <a className="call-btn" href={`tel:${this.state.phoneNumber}`}>{this.state.phoneNumber}</a>
+                        </div>
+                    </div>
                     <style jsx>{`
+                        .advert-status-bar {
+                            float: left;
+                            background: #e0eaeb;
+                            width: 100%;
+                            height: 50px;
+                        }
+
+                        .advert-status-bar > p {
+                            padding-left: 10px;
+                        }
+
+                        .advert-desc-wrapper {
+                            padding: 60px 5px 0px 5px;
+                        }
+
+                        .grid-container {
+                            width: 100%;
+                            float: left;
+                            margin-top: 20px;
+                            box-sizing: border-box;
+                        }
+
+                        [class*="col-"] {
+                            width: 100%;
+                            border: 1px solid #000;
+                            margin-bottom: 20px;
+                            padding-bottom 30px;
+                        }
+
                         .title {
-                            margin-top: 5px;
-                            font-size: 42px; 
+                            float: left;
+                            margin: 0px;
+                            font-size: 33px;
+                            width: 80%;
+                        }
+
+                        .description {
+                            width: 100%;
+                            margin-top: 70px;
                         }
 
                         .price {
-                            margin-top: 5px;
+                            float: right;
+                            margin-top: 0px;
                             font-size: 32px; 
+                        }
+
+                        .publisher > p.name {
+                            text-align: center;
+                            margin-bottom: 0px;
+                            font-size: 26px;
+                        }
+
+                        .publisher > p.city {
+                            text-align: center;
+                            margin-top: 10px;
+                            font-size: 16px;
+                        }
+
+                        .publisher > a.call-btn {
+                            display: block;
+                            margin: 0 auto;
+                            width: 70%;
+                            text-align: center;
+                            background: #9bbabf;
+                            padding: 10px 30px 10px 30px;
+                            -webkit-text-decoration: none;
+                            text-decoration: none;
+                            color: #272b2e;
+                            border-radius: 15px;
+                            font-weight: bold;
+                            font-size: 20px;
+
+                        }
+
+                        @media only screen and (min-width: 768px) {
+                            [class*="col-"] {
+                                float: left;
+                                border: 1px solid #000;
+                            }
+
+                            .col-1 {
+                                width: 72%;
+                                margin-right: 3%;
+                            }
+    
+                            .col-2 {
+                                width: 24.5%;
+                                padding-bottom 30px; 
+                            }
+
+                            .advert-desc-wrapper {
+                                padding: 30px 40px 40px 40px;
+                                overflow: hidden;
+                            }
+
+                            .title {
+                                font-size: 42px;
+                            }
                         }
 
                     `}</style>

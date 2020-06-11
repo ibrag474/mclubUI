@@ -45,6 +45,10 @@ const global = css.global `
         li {
             float: none;
         }
+
+        [class*="col-"] {
+            width: 100%;
+        }
     }
 
     @media only screen and (min-width: 768px) {
