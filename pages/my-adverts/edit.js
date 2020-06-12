@@ -28,6 +28,7 @@ class EditAdvertForm extends AdvertForm {
                 <form onSubmit={this.handleOnSubmit}>
                     <input name="title" type="text" placeholder="Antraštė" defaultValue={this.state.title} onChange={ this.handleTitleChange} required /><br/>
                     <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" defaultValue={this.state.description} onChange={this.handleDescriptionChange} required />
+                    <br/><input name="city" style={{marginBottom: "1px"}} type="text" placeholder="Miestas" onChange={this.handleCityChange} required />
                     <br/><input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents / 100} onChange={this.handlePriceChange} required />
                     <br/><input type="submit" value="Paskelbti"/>
                 </form>
