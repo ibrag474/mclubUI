@@ -9,13 +9,13 @@ export default class Intro extends React.Component {
     constructor() {
         super()
         this.handleSearchSubmit = this.handleSearchSubmit.bind(this)
-        this.state = { searchResults: [] }
+        this.state = { searchResults: [], searchPerformed: false }
     }
 
     handleSearchSubmit(e) {
         e.preventDefault()
-        searchAdverts(e.currentTarget.elements.query.value, res => {
-            this.setState({searchResults: res})
+        searchAdverts({query: e.currentTarget.elements.query.value}, res => {
+            this.setState({searchResults: res, searchPerformed: true})
         })
     }
 
@@ -44,6 +44,7 @@ export default class Intro extends React.Component {
                     </div>
                 </div>
                 <div className="container">
+                        {this.state.searchPerformed ? <h1 className="searchResultsHeader">Paieškos rezultatai</h1> : ""}
                         <AdvertsList adverts={this.state.searchResults}/>
                 </div>
                 <style jsx>{global}</style>
@@ -53,6 +54,19 @@ export default class Intro extends React.Component {
                         color: #272b2e;
                         float: right;
                         margin: 8px 15px;
+                    }
+
+                    .searchResultsHeader {
+                        position: relative;
+                        float: left;
+                        margin-top: 30px;
+                        margin-bottom: 0px; 
+                        width: 100%;
+                        text-align: center;
+                        font-weight: normal;
+                        font-style: italic;
+                        font-size: 25px; 
+                        color: #c2c2c2;
                     }
                 `}</style>
             </div>

@@ -83,11 +83,13 @@ export class ManageImages extends React.Component {
     }
 
     uploadImages(images) {
-        addAdditionalAdvertImage(this.state.advertid, images, (res) => {
-            let newImagesList = this.state.images
-            newImagesList = newImagesList.concat(images)
-            this.setState({images: newImagesList})
-        })
+        if (images.length > 0) {
+            addAdditionalAdvertImage(this.state.advertid, images, (res) => {
+                let newImagesList = this.state.images
+                newImagesList = newImagesList.concat(images)
+                this.setState({images: newImagesList})
+            })
+        }
     }
 
     handleImgReorder(direction, imgIndex) {
@@ -149,7 +151,10 @@ class AdvertAddAdditionalImgForm extends React.Component {
     }
 
     saveImages() {
-        this.props.onImagesUpload(this.state.images)
+        const images = this.state.images
+        this.setState({ images: [] })
+
+        this.props.onImagesUpload(images)
     }
 
     render() {
