@@ -9,6 +9,13 @@ export function searchAdverts(query, callback) {
     })
 }
 
+export function getLatestAdverts(callback) {
+  API.get('/adverts/latest')
+    .then(res => {
+      callback(res.data.adverts)
+    })
+}
+
 export function getMyAdverts(callback) {
   API.get('/adverts/my')
     .then(res => {
@@ -22,30 +29,30 @@ export function getAdvert(advertid, callback) {
       advertid: advertid
     }
   })
-  .then(res => {
-    callback(res.data.advert)
-  })
+    .then(res => {
+      callback(res.data.advert)
+    })
 }
 
 export function postAdvert(advert, callback) {
   API.post('/adverts/advert', {
     advert: advert
   })
-  .then(res => {
-    callback(res.data.success)
-  })
-  .catch(error => {
-    alert(`${error.response.data.error.message} ${error.response.data.error.exception}`)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
+    .catch(error => {
+      alert(`${error.response.data.error.message} ${error.response.data.error.exception}`)
+    })
 }
 
 export function editAdvert(advert, callback) {
   API.put('/adverts/advert', {
-      advert: advert
+    advert: advert
   })
-  .then(res => {
-    callback(res.data.success)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
 }
 
 export function deleteAdvert(advertid, callback) {
@@ -54,9 +61,9 @@ export function deleteAdvert(advertid, callback) {
       advertid: advertid
     }
   })
-  .then(res => {
-    callback(res.data.success)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
 }
 
 export function addAdditionalAdvertImage(advertid, images, callback) {
@@ -66,9 +73,9 @@ export function addAdditionalAdvertImage(advertid, images, callback) {
       images: images
     }
   })
-  .then(res => {
-    callback(res.data.success)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
 }
 
 export function deleteAdvertImage(advertid, imgIndex, callback) {
@@ -80,9 +87,9 @@ export function deleteAdvertImage(advertid, imgIndex, callback) {
       }
     }
   })
-  .then(res => {
-    callback(res.data.success)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
 }
 
 export function reorderAdvertImages(advertid, imgOrder, callback) {
@@ -92,7 +99,7 @@ export function reorderAdvertImages(advertid, imgOrder, callback) {
       imgOrder: imgOrder
     }
   })
-  .then(res => {
-    callback(res.data.success)
-  })
+    .then(res => {
+      callback(res.data.success)
+    })
 }
