@@ -24,19 +24,11 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
-    "/advert": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/index": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
     "/my-adverts": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/my-adverts/add": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],

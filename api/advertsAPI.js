@@ -34,6 +34,13 @@ export function getAdvert(advertid, callback) {
     })
 }
 
+export function loadCategories(callback) {
+  API.get('/adverts/categories')
+    .then(res => {
+      callback(res.data.categories)
+    })
+}
+
 export function postAdvert(advert, callback) {
   API.post('/adverts/advert', {
     advert: advert
