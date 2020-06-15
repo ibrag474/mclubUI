@@ -36,7 +36,6 @@ export default class AdvertCategorySelect extends React.Component{
     }
 
     render() {
-        console.log(this.state.subCategory)
         return <div>
             <select name="category" defaultValue="default" onChange={this.handleCategory} required>
                 <option disabled value="default">-- Pasirinkite kategoriją --</option>
@@ -60,5 +59,51 @@ export default class AdvertCategorySelect extends React.Component{
                 }
             `}</style>  
         </div>
+    }
+}
+
+export class AdvertCatSelectDetailedSearch extends AdvertCategorySelect {
+    render() {
+        return <div>
+        <select className="leftCatSelectorDiv" name="category" defaultValue="default" onChange={this.handleCategory}>
+            <option disabled value="default">-- Pasirinkite kategoriją --</option>
+            {this.state.categories.map((category, index) => {
+                return <option key={index} value={category.id}>{category.name}</option>
+            })}
+        </select>
+        <select name="subcategory" defaultValue="default" onChange={this.handleSubCategory}>
+            <option disabled value="default">-- Pasirinkite subkategoriją --</option>
+            {this.state.matchedSubCategories.map((category, index) => {
+                return <option key={index} value={category.id}>{category.name}</option>
+            })}
+        </select>
+        <style jsx>{`
+            div {
+                width: 100%;
+                overflow: auto;
+                margin: 0 auto;
+            }
+
+            select {
+                width: 100%;
+                margin-top: 10px;
+                background: #e0eaeb;
+                padding: 10px;
+                border: none;
+                border-radius: 15px;
+            }
+
+            @media only screen and (min-width: 768px) {
+                select {
+                    width: 49%;
+                    margin-top: 0px;
+                }
+                
+                .leftCatSelectorDiv {
+                    margin-right: 10px;
+                }
+            }
+        `}</style>  
+    </div>
     }
 }

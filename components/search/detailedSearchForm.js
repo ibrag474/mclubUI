@@ -1,4 +1,5 @@
 import React from 'react'
+import { AdvertCatSelectDetailedSearch } from'../adverts/advertCategorySelect'
 
 export default class DetailedSearchForm extends React.Component {
     constructor(props) {
@@ -16,8 +17,8 @@ export default class DetailedSearchForm extends React.Component {
         this.setState({ query: e.currentTarget.value })
     }
 
-    handleCategory(e) {
-        this.setState({ category: e.currentTarget.value })
+    handleCategory(category) {
+        this.setState({ category: category })
     }
 
     handleMinPrice(e) {
@@ -40,18 +41,25 @@ export default class DetailedSearchForm extends React.Component {
     render() {
         return <div>
             <form onSubmit={this.handleSubmit}>
-                <input type="text" placeholder="Paieška" onChange={(e) => { this.handleSearchQuery(e) }} />
-                <select onChange={this.handleCategory}>
-                    <option value="0">Kategorija1</option>
-                    <option value="1">Kategorija2</option>
-                </select>
-                <input onChange={this.handleMinPrice} type="number" placeholder="Mažiausia kaina" />
-                <input onChange={this.handleMaxPrice} type="number" placeholder="Maksimali kaina" />
-                <input onChange={this.handleCity} type="text" placeholder="Miestas" />
+                <div className="grid-container">
+                    <div className="col-1" style={{marginRight: "10px"}}>
+                        <input type="text" placeholder="Paieška" onChange={(e) => { this.handleSearchQuery(e) }} />
+                        <input onChange={this.handleMinPrice} type="number" placeholder="Mažiausia kaina" />
+                    </div>
+                    <div className="col-1">
+                        <input onChange={this.handleMaxPrice} type="number" placeholder="Maksimali kaina" />
+                        <input onChange={this.handleCity} type="text" placeholder="Miestas" />
+                    </div>
+                </div>
+                <div className="categorySelectWrapper">
+                    <AdvertCatSelectDetailedSearch className="advertCategorySelect" handleCategory={this.handleCategory}/>
+                </div>
                 <input type="submit" value="Ieškoti" />
             </form>
             <style jsx>{`
                 form {
+                    float: left;
+                    width: 100%;
                     padding-right: 20px;
                 }
 
@@ -60,29 +68,50 @@ export default class DetailedSearchForm extends React.Component {
                     border: none;
                     border-radius: 15px;
                     background: #e0eaeb;
-                    width: 18%;
+                    width: 100%;
                     height: 18px;
-                    min-width: 150px;
                     float: left;
-                    margin: 10px 10px 10px 0px;
-                }
-                
-                select {
-                    margin: 10px 10px 10px 0px;
-                    background: #e0eaeb;
-                    padding: 10px;
-                    border: none;
-                    border-radius: 15px;
-                    width: 18%;
-                    height: 38px;
-                    min-width: 170px;
-                    float: left;
+                    margin: 10px 0px 0px 0px;
                 }
 
                 input[type=submit] {
                     margin: 10px 10px 0px 0px;
-                    width: 99%;
+                    width: 100%;
                     min-width: 316px;
+                }
+
+                .categorySelectWrapper {
+                    width: 100%;
+                }
+
+                .grid-container {
+                    width: 100%;
+                    float: left;
+                    margin-top: 20px;
+                    box-sizing: border-box;
+                }
+
+                [class*="col-"] {
+                    width: 96.6%;
+                    margin-bottom: 10px;
+                }
+
+                @media only screen and (min-width: 768px) {
+                    input[type=text], input[type=number] {
+                        width: 97%;
+                    }
+
+                    input[type=submit] {
+                        width: 99%;
+                    }
+
+                    [class*="col-"] {
+                        float: left;
+                    }
+
+                    .col-1 {
+                        width: 49%;
+                    }
                 }
             `}</style>
         </div>

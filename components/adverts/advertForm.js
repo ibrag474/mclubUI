@@ -23,6 +23,7 @@ export default class AdvertForm extends React.Component {
                     description: res.description,
                     priceincents: res.priceincents,
                     category: res.category,
+                    city: res.city,
                     images: res.images
                 })
             })
