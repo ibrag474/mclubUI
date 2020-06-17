@@ -13,6 +13,13 @@ export default class DetailedSearchForm extends React.Component {
         this.state = {}
     }
 
+    componentDidMount() {
+        if (this.props.category != null) {
+            this.setState({ category: this.props.category })
+            this.props.onSubmit({category: this.props.category})
+        }
+    }
+
     handleSearchQuery(e) {
         this.setState({ query: e.currentTarget.value })
     }
@@ -52,7 +59,7 @@ export default class DetailedSearchForm extends React.Component {
                     </div>
                 </div>
                 <div className="categorySelectWrapper">
-                    <AdvertCatSelectDetailedSearch className="advertCategorySelect" handleCategory={this.handleCategory}/>
+                    <AdvertCatSelectDetailedSearch className="advertCategorySelect" catDefaultValue={this.state.category} handleCategory={this.handleCategory}/>
                 </div>
                 <input type="submit" value="Ieškoti" />
             </form>

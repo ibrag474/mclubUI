@@ -105,8 +105,8 @@ export default () => {
     const router = useRouter();
     return (
         <div>
-            <HeaderForPages key={0} title="Redaguoti skelbimą"/>
-            <EditAdvert key={1} query={router.query} />
+            <HeaderForPages title="Redaguoti skelbimą"/>
+            <EditAdvert query={router.query} />
         </div>
     )
 }

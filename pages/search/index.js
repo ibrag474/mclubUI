@@ -2,10 +2,18 @@ import { HeaderForPages } from '../../components/header/header'
 import DetailedSearchForm from '../../components/search/detailedSearchForm'
 import { searchAdverts } from '../../api/advertsAPI'
 import { AdvertsList } from '../../components/adverts/advertsList.js'
+import Router from 'next/router'
+import { useRouter } from 'next/router'
+
+export async function getServerSideProps(context) {
+    return {
+      props: {}
+    }
+}
 
 class Search extends React.Component {
-    constructor() {
-        super()
+    constructor(props) {
+        super(props)
         this.handleFormSubmit = this.handleFormSubmit.bind(this)
         this.state = { adverts: [] }
     }
@@ -18,7 +26,7 @@ class Search extends React.Component {
 
     render() {
         return <div className="container">
-            <DetailedSearchForm onSubmit={this.handleFormSubmit} />
+            <DetailedSearchForm category={this.props.query.category} onSubmit={this.handleFormSubmit} />
             {this.state.adverts.length > 0 ? <h1>Paieškos rezultatai</h1> : ""}
             <AdvertsList adverts={this.state.adverts}/>
             <style jsx>{`
@@ -40,8 +48,9 @@ class Search extends React.Component {
 }
 
 export default () => {
+    const router = useRouter();
     return <div>
         <HeaderForPages title="Detali paieška" />
-        <Search/>
+        <Search query={router.query} />
     </div>
 }

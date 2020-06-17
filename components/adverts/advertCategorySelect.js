@@ -1,6 +1,11 @@
 import React from 'react'
 import {loadCategories} from '../../api/advertsAPI'
 
+function findSubCategories(subCategories, categoryID) {
+    const matchedSubCats = subCategories.filter(cat => cat.parent_id == categoryID)
+    return matchedSubCats
+}
+
 export default class AdvertCategorySelect extends React.Component{
     constructor(props) {
         super(props)
@@ -21,11 +26,23 @@ export default class AdvertCategorySelect extends React.Component{
                 }
             })
             this.setState({categories: categories, allSubCategories: subCategories})
+            
+            if (this.props.catDefaultValue != null) {
+                if (subCategories.find(cat => cat.id == this.props.catDefaultValue) != undefined) {
+                    const subcat = subCategories.find(cat => cat.id == this.props.catDefaultValue)
+                    const matchedSubCats = findSubCategories(subCategories, subcat.parent_id)
+                    this.setState({category: subcat.parent_id, subCategory: subcat.id, matchedSubCategories: matchedSubCats})
+                } else {
+                    const cat = categories.find(cat => cat.id == this.props.catDefaultValue)
+                    const matchedSubCats = findSubCategories(subCategories, cat.id)
+                    this.setState({category: cat.id, matchedSubCategories: matchedSubCats})
+                }
+            }
         })
     }
 
     handleCategory(e) {
-        const matchedSubCats = this.state.allSubCategories.filter(cat => cat.parent_id == e.currentTarget.value)
+        const matchedSubCats = findSubCategories(this.state.allSubCategories, e.currentTarget.value)
         this.setState({category: e.currentTarget.value, matchedSubCategories: matchedSubCats})
         this.props.handleCategory(e.currentTarget.value)
     }
@@ -37,14 +54,14 @@ export default class AdvertCategorySelect extends React.Component{
 
     render() {
         return <div>
-            <select name="category" defaultValue="default" onChange={this.handleCategory} required>
-                <option disabled value="default">-- Pasirinkite kategoriją --</option>
+            <select name="category" defaultValue="0" onChange={this.handleCategory} required>
+                <option disabled value="0">-- Pasirinkite kategoriją --</option>
                 {this.state.categories.map((category, index) => {
                     return <option key={index} value={category.id}>{category.name}</option>
                 })}
             </select>
-            <select name="subcategory" defaultValue="default" onChange={this.handleSubCategory}>
-                <option disabled value="default">-- Pasirinkite subkategoriją --</option>
+            <select name="subcategory" defaultValue="0" onChange={this.handleSubCategory}>
+                <option disabled value="0">-- Pasirinkite subkategoriją --</option>
                 {this.state.matchedSubCategories.map((category, index) => {
                     return <option key={index} value={category.id}>{category.name}</option>
                 })}
@@ -65,14 +82,14 @@ export default class AdvertCategorySelect extends React.Component{
 export class AdvertCatSelectDetailedSearch extends AdvertCategorySelect {
     render() {
         return <div>
-        <select className="leftCatSelectorDiv" name="category" defaultValue="default" onChange={this.handleCategory}>
-            <option disabled value="default">-- Pasirinkite kategoriją --</option>
+        <select className="leftCatSelectorDiv" name="category" value={this.state.category} onChange={this.handleCategory}>
+            <option disabled value="0">-- Pasirinkite kategoriją --</option>
             {this.state.categories.map((category, index) => {
                 return <option key={index} value={category.id}>{category.name}</option>
             })}
         </select>
-        <select name="subcategory" defaultValue="default" onChange={this.handleSubCategory}>
-            <option disabled value="default">-- Pasirinkite subkategoriją --</option>
+        <select name="subcategory" value={this.state.subCategory} onChange={this.handleSubCategory}>
+            <option disabled value="0">-- Pasirinkite subkategoriją --</option>
             {this.state.matchedSubCategories.map((category, index) => {
                 return <option key={index} value={category.id}>{category.name}</option>
             })}
