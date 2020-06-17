@@ -28,13 +28,45 @@ class EditAdvertForm extends AdvertForm {
                 <form onSubmit={this.handleOnSubmit}>
                     <input name="title" type="text" placeholder="Antraštė" defaultValue={this.state.title} onChange={ this.handleTitleChange} required /><br/>
                     <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" defaultValue={this.state.description} onChange={this.handleDescriptionChange} required />
-                    <br/><input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents} onChange={this.handlePriceChange} required />
+                    <br/><input name="city" style={{marginBottom: "1px"}} type="text" placeholder="Miestas" defaultValue={this.state.city} onChange={this.handleCityChange} required />
+                    <br/><input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents / 100} onChange={this.handlePriceChange} required />
                     <br/><input type="submit" value="Paskelbti"/>
                 </form>
+                <div>
                 {
                     this.state.manageImagesClicked ?
                     <ManageImages images={this.state.images} advertid={this.props.advertid}/> : <button onClick={this.loadManagePhotos}>Tvarkyti nuotraukas</button>
                 }
+                </div>
+                <style jsx>
+                    {`
+                        form {
+                            padding-right: 20px;
+                            overflow: auto;
+                        }
+
+                        input[type=text] {
+                            padding: 10px;
+                            border: none;
+                            border-radius: 15px;
+                            background: #e0eaeb;
+                            width: 100%;
+                        }
+
+                        input[type=submit] {
+                            margin-top: 10px;
+                            float: left;
+                        }
+
+                        textarea {
+                            border: none;
+                            border-radius: 15px;
+                            background: #e0eaeb;
+                            padding: 10px;
+                            width: 100%;
+                        }
+                    `}
+                </style>
             </div>
         )
     }
@@ -62,10 +94,8 @@ class EditAdvert extends React.Component {
     render() {
         return (
             <div className="container">
-                <div style={{float:"left"}}>
-                    <h1>Redaguojamas skelbimas [ID={this.state.query.id}]</h1>
-                    <EditAdvertForm onFormSubmit={this.handleOnSubmit} advertid={this.props.query.id} />
-                </div>
+                <h1 style={{float: "left", width: "100%"}}>Redaguojamas skelbimas [ID={this.state.query.id}]</h1>
+                <EditAdvertForm onFormSubmit={this.handleOnSubmit} advertid={this.props.query.id} />
             </div>
         )
     }
@@ -75,8 +105,8 @@ export default () => {
     const router = useRouter();
     return (
         <div>
-            <HeaderForPages key={0} title="Redaguoti skelbimą"/>
-            <EditAdvert key={1} query={router.query} />
+            <HeaderForPages title="Redaguoti skelbimą"/>
+            <EditAdvert query={router.query} />
         </div>
     )
 }

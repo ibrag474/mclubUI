@@ -3,18 +3,19 @@ import { intro, global } from '../../../styles/header'
 import { HeaderMin } from '../../../components/header/header'
 import { AdvertsList } from '../../../components/adverts/advertsList'
 import { searchAdverts } from '../../../api/advertsAPI'
+import { Link } from '../../../routes'
 
 export default class Intro extends React.Component {
     constructor() {
         super()
         this.handleSearchSubmit = this.handleSearchSubmit.bind(this)
-        this.state = { searchResults: [] }
+        this.state = { searchResults: [], searchPerformed: false }
     }
 
     handleSearchSubmit(e) {
         e.preventDefault()
-        searchAdverts(e.currentTarget.elements.query.value, res => {
-            this.setState({searchResults: res})
+        searchAdverts({query: e.currentTarget.elements.query.value}, res => {
+            this.setState({searchResults: res, searchPerformed: true})
         })
     }
 
@@ -32,16 +33,42 @@ export default class Intro extends React.Component {
                                 <form onSubmit={this.handleSearchSubmit}>
                                     <input name="query" type="text" placeholder="Paieška" /><br />
                                     <input type="submit" value="Ieškoti" />
+                                    <div>
+                                        <Link href="search">
+                                            <a>Detali paieška</a>
+                                        </Link>
+                                    </div>
                                 </form>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="container">
+                        {this.state.searchPerformed ? <h1 className="searchResultsHeader">Paieškos rezultatai</h1> : ""}
                         <AdvertsList adverts={this.state.searchResults}/>
                 </div>
                 <style jsx>{global}</style>
                 <style jsx>{intro}</style>
+                <style jsx>{`
+                    a {
+                        color: #272b2e;
+                        float: right;
+                        margin: 8px 15px;
+                    }
+
+                    .searchResultsHeader {
+                        position: relative;
+                        float: left;
+                        margin-top: 30px;
+                        margin-bottom: 0px; 
+                        width: 100%;
+                        text-align: center;
+                        font-weight: normal;
+                        font-style: italic;
+                        font-size: 25px; 
+                        color: #c2c2c2;
+                    }
+                `}</style>
             </div>
         )
     }

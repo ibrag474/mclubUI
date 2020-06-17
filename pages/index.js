@@ -1,10 +1,19 @@
 import React from 'react'
-import AdvertSearch from '../components/adverts/advertSearch'
+import { getLatestAdverts } from '../api/advertsAPI.js'
 import Intro from '../components/header/home/intro'
+import { AdvertsList } from '../components/adverts/advertsList'
+import AdvertCategoryList from '../components/adverts/advertCategoryList'
 
 export default class Home extends React.Component {
   constructor() {
     super()
+    this.state = { adverts: [] }
+  }
+
+  componentDidMount() {
+    getLatestAdverts(res => {
+      this.setState({ adverts: res })
+    })
   }
 
   render() {
@@ -12,7 +21,30 @@ export default class Home extends React.Component {
       <div>
         <Intro />
         <div className="container">
+          <div>
+            <h1 className="sectionHeader">Naujausi skelbimai</h1>
+            <AdvertsList adverts={this.state.adverts} />
+          </div>
+          <div>
+            <h1 className="sectionHeader">Rinktis pagal kategoriją</h1>
+            <AdvertCategoryList />
+          </div>
         </div>
+        
+        <style jsx>{`
+            .sectionHeader {
+              position: relative;
+              float: left;
+              margin-top: 30px;
+              margin-bottom: 0px; 
+              width: 100%;
+              text-align: center;
+              font-weight: normal;
+              font-style: italic;
+              font-size: 25px; 
+              color: #c2c2c2;
+            }
+        `}</style>
       </div>
     )
   }

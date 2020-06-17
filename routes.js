@@ -12,3 +12,4 @@ routes
 .add('my-adverts/add', 'lt', '/mano-skelbimai/prideti', '/my-adverts/add')
 .add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit')
 .add('user', 'lt', '/paskyra')
+.add('search', 'lt', '/paieska')
