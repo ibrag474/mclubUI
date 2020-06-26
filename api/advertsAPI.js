@@ -68,9 +68,12 @@ export function deleteAdvert(advertid, callback) {
       advertid: advertid
     }
   })
-    .then(res => {
-      callback(res.data.success)
-    })
+  .then(res => {
+    callback(res.data.success.message)
+  })
+  .catch(error => {
+    callback(error.response.data.error.message)
+  })
 }
 
 export function addAdditionalAdvertImage(advertid, images, callback) {

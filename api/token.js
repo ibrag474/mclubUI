@@ -20,4 +20,12 @@ export default class Token {
             return false
         }
     }
+
+    getDecodedToken() {
+        if (this.cookies.get('auth')) {
+            return JSON.parse(atob(this.cookies.get('auth').split('.')[1]))
+        } else {
+            return false
+        }
+    }
 }
