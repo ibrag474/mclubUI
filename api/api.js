@@ -3,7 +3,7 @@ import Router from 'next/router'
 import Token from './token'
 
 const axiosInstance = axios.create({
-  baseURL: `http://ihoy.l.dedikuoti.lt/api`
+  baseURL: `https://cravitus.com/api`
 });
 
 axiosInstance.interceptors.request.use(function (config) {
