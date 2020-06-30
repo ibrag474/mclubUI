@@ -14,9 +14,32 @@ export default class LoginForm extends React.Component {
         this.handlePasswordChange = this.handlePasswordChange.bind(this)
         this.resendActivationUrl = this.resendActivationUrl.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
+        this.loadFbSdk = this.loadFbSdk.bind(this)
         this.state = {email: "", password: "", uiMsg: "", resendActivationUrlBtn: false}
     }
 
+    componentDidMount() {
+        this.loadFbSdk()
+        FB.getLoginStatus(function(response) {
+            console.log(response)
+        })
+    }
+
+    loadFbSdk() {
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId            : '882640422248032',
+                autoLogAppEvents : true,
+                xfbml            : true,
+                version          : 'v7.0'
+            })
+        }
+        const script = window.document.createElement('script')
+        script.async = true
+        script.defer = true
+        script.src = "https://connect.facebook.net/en_US/sdk.js"
+        window.document.body.appendChild(script);
+    }
 
     handleEmailChange(e) {
         this.setState({email: e.currentTarget.value})
