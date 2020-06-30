@@ -27,7 +27,7 @@ export default class Intro extends React.Component {
                         <HeaderMin title="Mclub pagrindinis" />
                         <div className="intro-content-container">
                             <div className="callToActionDiv">
-                                <h1>Brangiausios dovanos kuriamos savo rankomis čia rasi rankų darbo papuošalus, dirbinius darbas į kurį įdėta meilė....</h1>
+                                <h1>Brangiausios dovanos kuriamos savo rankomis, čia rasi rankų darbo papuošalus, dirbinius darbas į kurį įdėta meilė....</h1>
                             </div>
                             <div className="callToSearchDiv">
                                 <form onSubmit={this.handleSearchSubmit}>

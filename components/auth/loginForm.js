@@ -1,10 +1,10 @@
 import React from 'react'
 import {Router} from '../../routes'
-import {login} from '../../api/authAPI'
+import {login, loginWithFacebook} from '../../api/authAPI'
 import {sendEmailConfirmationUrl} from '../../api/authAPI'
 import Token from '../../api/token'
-import {intro} from '../../styles/header'
 import { Link } from '../../routes'
+import FacebookLogin from 'react-facebook-login'
 
 export default class LoginForm extends React.Component {
     constructor() {
@@ -14,31 +14,8 @@ export default class LoginForm extends React.Component {
         this.handlePasswordChange = this.handlePasswordChange.bind(this)
         this.resendActivationUrl = this.resendActivationUrl.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
-        this.loadFbSdk = this.loadFbSdk.bind(this)
+        this.handleFBResponse = this.handleFBResponse.bind(this)
         this.state = {email: "", password: "", uiMsg: "", resendActivationUrlBtn: false}
-    }
-
-    componentDidMount() {
-        this.loadFbSdk()
-        FB.getLoginStatus(function(response) {
-            console.log(response)
-        })
-    }
-
-    loadFbSdk() {
-        window.fbAsyncInit = function() {
-            FB.init({
-                appId            : '882640422248032',
-                autoLogAppEvents : true,
-                xfbml            : true,
-                version          : 'v7.0'
-            })
-        }
-        const script = window.document.createElement('script')
-        script.async = true
-        script.defer = true
-        script.src = "https://connect.facebook.net/en_US/sdk.js"
-        window.document.body.appendChild(script);
     }
 
     handleEmailChange(e) {
@@ -64,6 +41,15 @@ export default class LoginForm extends React.Component {
         }
     }
 
+    handleFBResponse(response) {
+        loginWithFacebook(response.accessToken, (err, res) => {
+            if (!err) {
+                this.token.setToken(res.token)
+                Router.pushRoute('my-adverts')
+            }
+        })
+    }
+
     handleSubmit(e) {
         e.preventDefault()
         if (this.state.email == "" || this.state.password == "") {
@@ -72,11 +58,23 @@ export default class LoginForm extends React.Component {
                 password: e.currentTarget.elements.password.value
             })
             login({email: e.currentTarget.elements.email.value,
-                password: e.currentTarget.elements.password.value}, res => {
-                this.token.setToken(res.token)
+                password: e.currentTarget.elements.password.value}, (err, res) => {
+                if (!err) {
+                    this.token.setToken(res.token)
+                    Router.pushRoute('my-adverts')
+                } else if (res.details != undefined) { 
+                    if (res.details.code == "authl1") {
+                        this.setState({uiMsg: "Jūsų el. paštas nepatvirtintas. Turėjote gauti el. laišką su aktyvavimo nuoroda. \
+                        Jeigu negavote, galime", resendActivationUrlBtn: true})
+                    } else {
+                        this.setState({uiMsg: res.message})
+                    }
+                } else {
+                    this.setState({uiMsg: res.message})
+                }
             })
         } else {
-            login(this.state, (err, res) => {
+            login({email: this.state.email, password: this.state.password}, (err, res) => {
                 if (!err) {
                     this.token.setToken(res.token)
                     Router.pushRoute('my-adverts')
@@ -108,6 +106,11 @@ export default class LoginForm extends React.Component {
                         </Link>
                     </div>
                 </form>
+                <FacebookLogin
+                    appId="882640422248032"
+                    autoLoad={true}
+                    fields="name,email"
+                    callback={this.handleFBResponse} />
             <style jsx>{`
                 .loginFormWrapper {
                     margin: auto;
