@@ -4,8 +4,7 @@ import {login, loginWithFacebook} from '../../api/authAPI'
 import {sendEmailConfirmationUrl} from '../../api/authAPI'
 import Token from '../../api/token'
 import { Link } from '../../routes'
-import FacebookLogin from 'react-facebook-login'
-
+import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props'
 export default class LoginForm extends React.Component {
     constructor() {
         super()
@@ -108,10 +107,25 @@ export default class LoginForm extends React.Component {
                 </form>
                 <FacebookLogin
                     appId={process.env.FBAppKey}
-                    autoLoad={true}
                     fields="name,email"
-                    callback={this.handleFBResponse} />
+                    callback={this.handleFBResponse}
+                    render={renderProps => (
+                        <button className="facebook-login-btn" onClick={renderProps.onClick}>Prisijunkite su Facebook</button>
+                    )}/>
             <style jsx>{`
+                .facebook-login-btn {
+                    background: #3b5998;
+                    color: #fff;
+                    width: 100%;
+                    border: none;
+                    padding: 10px 0px 10px 0px;
+                    margin-top: 30px;
+                    border-radius: 15px;
+                    font-size: 14px;
+                    cursor: pointer;
+                    font-weight: bold;
+                }
+
                 .loginFormWrapper {
                     margin: auto;
                     width: 300px;
