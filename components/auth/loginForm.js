@@ -18,10 +18,6 @@ export default class LoginForm extends React.Component {
         this.state = {email: "", password: "", uiMsg: "", resendActivationUrlBtn: false}
     }
 
-    componentDidMount() {
-        console.log(window)
-    }
-
     handleEmailChange(e) {
         this.setState({email: e.currentTarget.value})
     }

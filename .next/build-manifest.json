@@ -24,15 +24,11 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
-    "/auth/login": [
+    "/advert": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
     "/index": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/my-adverts": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]

@@ -46,10 +46,10 @@ export function postAdvert(advert, callback) {
     advert: advert
   })
     .then(res => {
-      callback(res.data.success)
+      callback(false, res.data.success)
     })
     .catch(error => {
-      alert(`${error.response.data.error.message} ${error.response.data.error.exception}`)
+      callback(true, error.response.data.error)
     })
 }
 
@@ -68,12 +68,12 @@ export function deleteAdvert(advertid, callback) {
       advertid: advertid
     }
   })
-  .then(res => {
-    callback(res.data.success.message)
-  })
-  .catch(error => {
-    callback(error.response.data.error.message)
-  })
+    .then(res => {
+      callback(res.data.success.message)
+    })
+    .catch(error => {
+      callback(error.response.data.error.message)
+    })
 }
 
 export function addAdditionalAdvertImage(advertid, images, callback) {

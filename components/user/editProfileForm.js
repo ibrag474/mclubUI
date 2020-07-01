@@ -9,7 +9,8 @@ export class EditProfileForm extends React.Component {
         this.handlePhoneChange = this.handlePhoneChange.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
         this.state = {
-            profile: this.props.profile
+            profile: this.props.profile,
+            uiMsg: ''
         }
     }
 
@@ -37,18 +38,29 @@ export class EditProfileForm extends React.Component {
         profile.name = this.state.profile.name
         profile.surname = this.state.profile.surname
         profile.phone = this.state.profile.phone
-        editProfile(profile, (res) => {
-            this.props.onProfileUpdate(profile)
+        editProfile(profile, (err, res) => {
+            if (!err) {
+                this.props.onProfileUpdate(profile)
+            } else if (res.details != undefined) { 
+                    if (res.details.code == "empValues") {
+                        this.setState({uiMsg: "Visi laukai turi būti užpildyti!"})
+                    } else {
+                        this.setState({uiMsg: res.message})
+                    }
+            } else {
+                this.setState({uiMsg: res.message})
+            }
         })
     }
     
     render() {
         return (
             <div>
+                <p>{this.state.uiMsg}</p>
                 <form onSubmit={this.handleSubmit}>
-                    <input type="text" placeholder="Vardas" onChange={this.handleNameChange} defaultValue={this.state.profile.name}/>
-                    <input type="text" placeholder="Pavardė" onChange={this.handleSurnameChange} defaultValue={this.state.profile.surname}/>
-                    <input type="text" placeholder="Telefono numeris" onChange={this.handlePhoneChange} defaultValue={this.state.profile.phone}/>
+                    <input type="text" placeholder="Vardas" onChange={this.handleNameChange} defaultValue={this.state.profile.name} required/>
+                    <input type="text" placeholder="Pavardė" onChange={this.handleSurnameChange} defaultValue={this.state.profile.surname} required/>
+                    <input type="text" placeholder="Telefono numeris" onChange={this.handlePhoneChange} defaultValue={this.state.profile.phone} required/>
                     <input type="submit" value="Išsaugoti"/>
                 </form>
             </div>
