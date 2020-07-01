@@ -3,7 +3,7 @@ import Router from 'next/router'
 import Token from './token'
 
 const axiosInstance = axios.create({
-  baseURL: process.env.PORT
+  baseURL: process.env.API_URL
 });
 
 axiosInstance.interceptors.request.use(function (config) {

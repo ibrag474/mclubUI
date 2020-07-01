@@ -111,7 +111,7 @@ export default class LoginForm extends React.Component {
                     </div>
                 </form>
                 <FacebookLogin
-                    appId="882640422248032"
+                    appId={process.env.FBAppKey}
                     autoLoad={true}
                     fields="name,email"
                     callback={this.handleFBResponse} />
