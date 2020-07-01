@@ -64,6 +64,7 @@ export default class Menu extends React.Component {
         })
         let token = new Token()
         token.removeToken()
+        this.setState({loggedIn: false})
         Router.pushRoute('home')
     }
 

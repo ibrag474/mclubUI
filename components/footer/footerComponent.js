@@ -11,7 +11,7 @@ class Footer extends React.Component {
             <div className="container">
                 <div className="grid-container">
                     <div className="col-1">
-                        <p>&copy; {new Date().getFullYear()} mclub.lt Visos teisės saugomos.</p>
+                        <p>&copy; {new Date().getFullYear()} Cravitus.lt. Visos teisės saugomos.</p>
                     </div>
                     <div className="col-2">
                         <ul>

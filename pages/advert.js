@@ -141,7 +141,7 @@ class Advert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOpenCloseImgViewer = this.handleOpenCloseImgViewer.bind(this)
-        this.state = {images: [], imageViewerDisplay: false}
+        this.state = {title: '', images: [], imageViewerDisplay: false}
     }
 
     componentDidMount() {
@@ -168,6 +168,7 @@ class Advert extends React.Component {
     render() {
         return (
             <div>
+                <HeaderForPages key={0} title={this.state.title} />,
                 {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} images={this.state.images} /> : ''}
                 <div className="container">
                     <ImagePreviewList onClick={this.handleOpenCloseImgViewer} images={this.state.images}/>
@@ -301,8 +302,5 @@ class Advert extends React.Component {
 
 export default () => {
     const router = useRouter();
-    return [
-        <HeaderForPages key={0} title="Skelbimas" />,
-        <Advert key={1} query={router.query} />
-    ]
+    return <Advert key={1} query={router.query} />
 }
