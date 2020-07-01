@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from '../../routes'
 import { global, menu } from '../../styles/header'
 import Token from '../../api/token'
+import LogoutSvgIcon from '../../styles/icons/logoutIcon'
 
 export default class Menu extends React.Component {
     constructor() {
@@ -16,6 +17,7 @@ export default class Menu extends React.Component {
         }
         this.updateWindowDimensions = this.updateWindowDimensions.bind(this)
         this.showMenu = this.showMenu.bind(this)
+        this.handleLogout = this.handleLogout.bind(this)
     }
 
     componentDidMount() {
@@ -51,6 +53,10 @@ export default class Menu extends React.Component {
             this.setState({ showMenu: true })
     }
 
+    handleLogout() {
+        console.log('logout clicked')
+    }
+
     render() {
         return (
             <div>
@@ -63,6 +69,7 @@ export default class Menu extends React.Component {
                             <li><Link href="my-adverts"><a title="Mano skelbimai">Mano skelbimai</a></Link></li>
                             <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
                             <li><Link href="my-adverts/add"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                            <li><LogoutSvgIcon onClick={this.handleLogout}/></li>
                         </ul> : 
                         <ul>
                             <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
