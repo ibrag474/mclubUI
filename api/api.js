@@ -3,7 +3,7 @@ import Router from 'next/router'
 import Token from './token'
 
 const axiosInstance = axios.create({
-  baseURL: `http://localhost:8080/`
+  baseURL: process.env.PORT
 });
 
 axiosInstance.interceptors.request.use(function (config) {
@@ -15,6 +15,7 @@ axiosInstance.interceptors.request.use(function (config) {
 axiosInstance.interceptors.response.use(function (response) {
   return response;
 }, function (error) {
+  console.log(process.env.API_URL)
   if (error.response.status == 401) {
     let token = new Token()
     token.removeToken()
