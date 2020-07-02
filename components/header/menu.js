@@ -2,6 +2,8 @@ import React from 'react'
 import { Link } from '../../routes'
 import { global, menu } from '../../styles/header'
 import Token from '../../api/token'
+import LogoutSvgIcon from '../../styles/icons/logoutIcon'
+import {Router} from '../../routes'
 
 export default class Menu extends React.Component {
     constructor() {
@@ -16,6 +18,8 @@ export default class Menu extends React.Component {
         }
         this.updateWindowDimensions = this.updateWindowDimensions.bind(this)
         this.showMenu = this.showMenu.bind(this)
+        this.initFBSdk = this.initFBSdk.bind(this)
+        this.handleLogout = this.handleLogout.bind(this)
     }
 
     componentDidMount() {
@@ -23,6 +27,7 @@ export default class Menu extends React.Component {
         else this.setState({ loggedIn: false})
         this.updateWindowDimensions()
         window.addEventListener('resize', this.updateWindowDimensions)
+        this.initFBSdk()
     }
 
     componentWillUnmount() {
@@ -51,6 +56,34 @@ export default class Menu extends React.Component {
             this.setState({ showMenu: true })
     }
 
+    handleLogout() {
+        window.FB.getLoginStatus(function(response) {
+            if (response.status === 'connected') {
+                window.FB.logout()
+            }
+        })
+        let token = new Token()
+        token.removeToken()
+        this.setState({loggedIn: false})
+        Router.pushRoute('home')
+    }
+
+    initFBSdk() {
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId            : process.env.FBAppKey,
+                autoLogAppEvents : true,
+                xfbml            : true,
+                version          : 'v7.0'
+            })
+        }
+        const script = window.document.createElement('script')
+        script.async = true
+        script.defer = true
+        script.src = "https://connect.facebook.net/en_US/sdk.js"
+        window.document.body.appendChild(script)
+    }
+
     render() {
         return (
             <div>
@@ -63,6 +96,7 @@ export default class Menu extends React.Component {
                             <li><Link href="my-adverts"><a title="Mano skelbimai">Mano skelbimai</a></Link></li>
                             <li><Link href="user"><a title="Mano paskyra">Mano paskyra</a></Link></li>
                             <li><Link href="my-adverts/add"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                            <li><LogoutSvgIcon onClick={this.handleLogout}/></li>
                         </ul> : 
                         <ul>
                             <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>

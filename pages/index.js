@@ -3,6 +3,7 @@ import { getLatestAdverts } from '../api/advertsAPI.js'
 import Intro from '../components/header/home/intro'
 import { AdvertsList } from '../components/adverts/advertsList'
 import AdvertCategoryList from '../components/adverts/advertCategoryList'
+import Footer from '../components/footer/footerComponent'
 
 export default class Home extends React.Component {
   constructor() {
@@ -30,6 +31,7 @@ export default class Home extends React.Component {
             <AdvertCategoryList />
           </div>
         </div>
+        <Footer />
         
         <style jsx>{`
             .sectionHeader {

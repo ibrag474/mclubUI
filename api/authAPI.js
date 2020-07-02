@@ -13,6 +13,20 @@ export function login(credentials, callback) {
     })
 } 
 
+export function loginWithFacebook(accessToken, callback) {
+    API.post('auth/facebook', {}, {
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        }
+    })
+    .then(res => {
+        callback(false, res.data.success)
+    })
+    .catch(error => {
+        callback(true, error.response.data.error)
+    })
+}
+
 export function register(credentials, callback) {
     API.post('/auth/register', {
         email: credentials.email,

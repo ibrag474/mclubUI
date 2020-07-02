@@ -9,14 +9,24 @@ class AddAdvert extends React.Component {
         super()
         this.handleOnSubmit = this.handleOnSubmit.bind(this)
         this.handleImages = this.handleImages.bind(this)
-        this.state = {images: []}
+        this.state = {images: [], uiMsg: ''}
     }
 
     handleOnSubmit(adv) {
         let advert = adv
         advert.images = this.state.images
-        postAdvert(advert, res => {
-            Router.pushRoute('my-adverts')
+        postAdvert(advert, (err, res) => {
+            if (!err) {
+                Router.pushRoute('my-adverts')
+            } else if (res.details != undefined) { 
+                    if (res.details.code == "accadpost1") {
+                        this.setState({uiMsg: "Su Jūsų vartotojo paskyra nesusietas telefono numeris, įkelti skelbimo negalite. Nueikite Mano paskyra -> Tvarkyti profilį ir pridėkite telefono numerį."})
+                    } else {
+                        this.setState({uiMsg: res.message})
+                    }
+            } else {
+                    this.setState({uiMsg: res.message})
+            }
         })
     }
 
@@ -29,6 +39,7 @@ class AddAdvert extends React.Component {
     render() {
         return (
             <div className="container">
+                <p style={{float: "left"}}>{this.state.uiMsg}</p>
                 <AdvertForm onFormSubmit={this.handleOnSubmit} onImagesUpload={this.handleImages}/>
             </div>
         )

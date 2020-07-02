@@ -18,7 +18,7 @@ export default class Head extends React.Component {
     render() {
         return (
             <HeadHtml>
-                <title>{this.state.title}</title>
+                <title>{`${this.state.title} | Cravitus.lt`}</title>
                 <meta name="viewport" content="initial-scale=1, width=device-width" />
             </HeadHtml>
         )

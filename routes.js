@@ -1,6 +1,7 @@
 const routes = module.exports = require('next-routes-with-locale')({ locale: 'lt' })
 
 routes
+.add('home', 'lt', '/', '/')
 .add('about', 'lt', 'apie')
 .add('login', 'lt', '/prisijungti', 'auth/login')
 .add('confirm_email', 'lt', '/patvirtinti_elpasta', 'auth/confirm')
@@ -13,3 +14,4 @@ routes
 .add('my-adverts/edit', 'lt', '/mano-skelbimai/redaguoti', '/my-adverts/edit')
 .add('user', 'lt', '/paskyra')
 .add('search', 'lt', '/paieska')
+.add('admin', 'lt', '/admin', '/admin')

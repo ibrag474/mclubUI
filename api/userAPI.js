@@ -16,7 +16,10 @@ export function editProfile(details, callback) {
     }
   })
   .then(res => {
-    callback(res.data.success)
+    callback(false, res.data.success)
+  })
+  .catch(error => {
+    callback(true, error.response.data.error)
   })
 }
 
