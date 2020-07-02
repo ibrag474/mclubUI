@@ -5,6 +5,7 @@ import {sendEmailConfirmationUrl} from '../../api/authAPI'
 import Token from '../../api/token'
 import { Link } from '../../routes'
 import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props'
+
 export default class LoginForm extends React.Component {
     constructor() {
         super()
@@ -108,6 +109,7 @@ export default class LoginForm extends React.Component {
                 <FacebookLogin
                     appId={process.env.FBAppKey}
                     fields="name,email"
+                    autoload={false}
                     callback={this.handleFBResponse}
                     render={renderProps => (
                         <button className="facebook-login-btn" onClick={renderProps.onClick}>Prisijunkite su Facebook</button>
