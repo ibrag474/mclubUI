@@ -168,7 +168,7 @@ class Advert extends React.Component {
     render() {
         return (
             <div>
-                <HeaderForPages key={0} title={this.state.title} />,
+                <HeaderForPages key={0} title={this.state.title} />
                 {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} images={this.state.images} /> : ''}
                 <div className="container">
                     <ImagePreviewList onClick={this.handleOpenCloseImgViewer} images={this.state.images}/>
