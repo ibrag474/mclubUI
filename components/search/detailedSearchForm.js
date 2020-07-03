@@ -94,7 +94,6 @@ export default class DetailedSearchForm extends React.Component {
                 .grid-container {
                     width: 100%;
                     float: left;
-                    margin-top: 20px;
                     box-sizing: border-box;
                 }
 
