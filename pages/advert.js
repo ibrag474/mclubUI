@@ -26,24 +26,30 @@ class ImagePreviewList extends React.Component {
         }
     }
 
-    handleImageClick() {
-        this.props.onClick()
+    handleImageClick(index) {
+        this.props.onClick(index)
     }
 
     render() {
-        return <div onClick={this.handleImageClick} style={{float: "left", width: "100%", height: "46vw",
+        return <div style={{float: "left", width: "100%", height: "38vw",
             maxHeight: "768px", backgroundImage: `url(data:image/jpeg;base64,${this.state.images[0]})`,
             backgroundRepeat: "no-repeat", backgroundSize: "cover", cursor: "pointer"}}>
+            <div onClick={() => {this.handleImageClick(0)}} className="mainImgPreview"></div>
             <div className="smallImgDiv" style={{width: `${(this.state.images.length - 1 ) * 13}%`}}>
                 {this.state.images.map((img, index) => {
                     if (index < 5) {
                         if (index > 0) {
-                            return <img key={index} onClick={this.handleImageClick} src={`data:image/jpeg;base64,${img}`} />
+                            return <img key={index} onClick={() => {this.handleImageClick(index)}} src={`data:image/jpeg;base64,${img}`} />
                         }
                     }
                 })}
             </div>
             <style jsx>{`
+                    .mainImgPreview {
+                        width: 100%;
+                        height: 100%;
+                    }
+                
                     img {
                         width: 10vw;
                         max-width: 170px;
@@ -58,7 +64,7 @@ class ImagePreviewList extends React.Component {
                         position: relative;
                         overflow: hidden;
                         margin: 0 auto;
-                        top: 85%;
+                        top: -17%;
                     }
                 `}
             </style>
@@ -72,11 +78,11 @@ class ImageViewer extends React.Component {
         this.close = this.close.bind(this)
         this.previousImage = this.previousImage.bind(this)
         this.nextImage = this.nextImage.bind(this)
-        this.state = {images: [], activeImage: 0}
+        this.state = {images: [], activeImage: this.props.imgToShow}
     }
 
     componentDidMount() {
-        this.setState({images: this.props.images})
+        this.setState({images: this.props.images, activeImage: this.props.imgToShow})
     }
 
     close() {
@@ -90,7 +96,7 @@ class ImageViewer extends React.Component {
     }
 
     nextImage() {
-        if ((this.state.images.length - 1)> this.state.activeImage) {
+        if ((this.state.images.length - 1) > this.state.activeImage) {
             this.setState({activeImage: this.state.activeImage + 1})
         }
     }
@@ -141,7 +147,7 @@ class Advert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOpenCloseImgViewer = this.handleOpenCloseImgViewer.bind(this)
-        this.state = {title: '', images: [], imageViewerDisplay: false}
+        this.state = {title: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0}
     }
 
     componentDidMount() {
@@ -161,15 +167,15 @@ class Advert extends React.Component {
         }
     }
 
-    handleOpenCloseImgViewer() {
-        this.state.imageViewerDisplay ? this.setState({imageViewerDisplay: false}) : this.setState({imageViewerDisplay: true})
+    handleOpenCloseImgViewer(index) {
+        this.state.imageViewerDisplay ? this.setState({imageViewerDisplay: false}) : this.setState({imageViewerDisplay: true,  clickedImageIndex: index})
     }
 
     render() {
         return (
             <div>
                 <HeaderForPages key={0} title={this.state.title} />
-                {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} images={this.state.images} /> : ''}
+                {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} imgToShow={this.state.clickedImageIndex} images={this.state.images} /> : ''}
                 <div className="container">
                     <ImagePreviewList onClick={this.handleOpenCloseImgViewer} images={this.state.images}/>
                     <div className="grid-container">

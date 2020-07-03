@@ -1,0 +1,3 @@
+Nuotrauka sumažint
+Paspaudus ant kitos nuotrauko iškarto rodyt tą nuotrauką
+Sumažinti containerį
