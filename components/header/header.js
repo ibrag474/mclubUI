@@ -47,12 +47,6 @@ export class HeaderForPages extends HeaderMin {
                         font-weight: normal;
                         color: #272b2e;
                     }
-
-                    .container {
-                        max-width: 1366px;
-                        width: 90%;
-                        margin: 0 auto;
-                  }
             `}</style>
         </div>
 

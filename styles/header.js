@@ -63,49 +63,6 @@ const global = css.global `
     }
 `
 
-const menu = css `
-    div {
-        width: 100%;
-        height: 100px;
-    }
-
-    .mob-nav-btn {
-        float: right;
-    }
-
-    ul {
-        list-style-type: none;
-        float: right;
-    }
-    
-    a {
-        display: block;
-        padding: 8px;
-        text-decoration: none;
-        color: #272b2e
-    }
-
-    img {
-        width: 50px;
-        height: 50px;
-    }
-
-    .logo {
-        width: 50px;
-        background: none;
-        float: left;
-    }
-
-    .addJob-action-btn {
-        float: left;
-        background: #9bbabf;
-        padding: 10px 30px 10px 30px;
-        text-decoration: none;
-        color: #272b2e;
-        border-radius: 15px;
-    }
-`
-
 const intro = css `
     .intro {
         width: 100%;
@@ -172,4 +129,4 @@ const intro = css `
     }
 `
 
-export {menu, intro, global}
+export {intro, global}

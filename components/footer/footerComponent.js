@@ -36,6 +36,17 @@ class Footer extends React.Component {
                     float: none;
                 }
 
+                a {
+                    display: block;
+                    padding: 0px 8px 8px 0px;
+                    text-decoration: none;
+                    color: #272b2e;
+                }
+
+                a:hover {
+                    text-decoration: underline;
+                }
+
                 .footer {
                     margin-top: 50px;
                     width: 100%;

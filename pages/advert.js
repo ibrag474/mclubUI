@@ -190,7 +190,7 @@ class Advert extends React.Component {
                             <div className="advert-desc-wrapper">
                                 <div>
                                     <p className="title">{this.state.title}</p>
-                                    <p className="price">{this.state.price}&euro;</p>
+                                    <p className="price">{this.state.price} &euro;</p>
                                 </div>
                                 <p className="description">{this.state.description}</p>
                             </div>
@@ -204,7 +204,7 @@ class Advert extends React.Component {
                     <style jsx>{`
                         .advert-status-bar {
                             float: left;
-                            background: #e0eaeb;
+                            background: #9bbabf;
                             width: 100%;
                             height: 50px;
                         }
