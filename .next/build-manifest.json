@@ -24,19 +24,11 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
-    "/advert": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
     "/index": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
     "/next/dist/pages/_error": [
-      "static/runtime/webpack.js",
-      "static/runtime/main.js"
-    ],
-    "/search": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]
