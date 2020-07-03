@@ -3,6 +3,17 @@ import {loadCategories} from '../../api/advertsAPI'
 import { Link } from '../../routes'
 import ToyCategorySvgIcon from '../../styles/icons/toysCategoryIcon'
 
+const icons = {
+    1: '',
+    2: '',
+    3: <ToyCategorySvgIcon/>,
+    4: '',
+    5: '',
+    6: '',
+    7: '',
+    8: '',
+}
+
 export default class AdvertCategoryList extends React.Component {
     constructor() {
         super()
@@ -25,19 +36,23 @@ export default class AdvertCategoryList extends React.Component {
     }
 
     render() {
-        return <div style={{float: "left", width:"31%", minWidth: "360px", background: "#fceed5", borderRadius: "15px"}}>
+        return <div style={{float: "left", width:"100%", marginTop: "25px"}}>
             {this.state.categories.map(cat => {
                 return <div className="categoryBtn">
-                    <ToyCategorySvgIcon />
+                    {icons[cat.id]}
                     <Link href="search" params={{ category: cat.id }}><a>{cat.name}</a></Link>
                 </div>
             })}
 
             <style jsx>{`
                 .categoryBtn {
-                    width: 100%; 
-                    background: #fceed5;
+                    float: left;
+                    margin: 0px 10px 10px 0px;
+                    width: 31%; 
+                    height: 120px;
+                    min-width: 360px;
                     border-radius: 15px;
+                    background: #fceed5;
                 }
 
                 a {
