@@ -92,12 +92,16 @@ class ImageViewer extends React.Component {
     previousImage() {
         if (this.state.activeImage > 0) {
             this.setState({activeImage: this.state.activeImage - 1})
+        } else {
+            this.setState({activeImage: this.state.images.length - 1})
         }
     }
 
     nextImage() {
         if ((this.state.images.length - 1) > this.state.activeImage) {
             this.setState({activeImage: this.state.activeImage + 1})
+        } else {
+            this.setState({activeImage: 0})
         }
     }
 
@@ -107,7 +111,7 @@ class ImageViewer extends React.Component {
             <ArrowLeftSvgIcon onClick={this.previousImage}/>
             <ArrowRightSvgIcon onClick={this.nextImage}/>
             <img src={`data:image/jpeg;base64,${this.state.images[this,this.state.activeImage]}`} />
-            <div className="viewerBackground"></div>
+            <div className="viewerBackground" onClick={this.close}></div>
             <style jsx>{`
                 div {
                     position: fixed;
@@ -193,7 +197,7 @@ class Advert extends React.Component {
                         </div>
                         <div className="col-2 publisher">
                             <p className="name">{this.state.publisher}</p>
-                            <p className="city">{this.state.city}</p>
+                            <p className="city">Miestas: {this.state.city}</p>
                             <a className="call-btn" href={`tel:${this.state.phoneNumber}`}>{this.state.phoneNumber}</a>
                         </div>
                     </div>
