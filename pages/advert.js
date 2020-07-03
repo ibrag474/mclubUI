@@ -204,7 +204,7 @@ class Advert extends React.Component {
                     <style jsx>{`
                         .advert-status-bar {
                             float: left;
-                            background: #e0eaeb;
+                            background: #9bbabf;
                             width: 100%;
                             height: 50px;
                         }

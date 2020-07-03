@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from '../../routes'
-import { global, menu } from '../../styles/header'
+import { global} from '../../styles/header'
 import Token from '../../api/token'
 import LogoutSvgIcon from '../../styles/icons/logoutIcon'
 import {Router} from '../../routes'
@@ -88,7 +88,7 @@ export default class Menu extends React.Component {
         return (
             <div>
                 {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : ""}
-                <Link href="/"><a className="logo" title="Pagrindinis"><img src="#" del="Logo" /></a></Link>
+                <Link href="/"><a className="logo" title="Pagrindinis">Cravitus</a></Link>
                 {this.state.showMenu ? (
                     this.state.loggedIn ? 
                         <ul>
@@ -106,7 +106,57 @@ export default class Menu extends React.Component {
                         </ul>
                     ) : ""} 
                 <style jsx>{global}</style>
-                <style jsx>{menu}</style>
+                <style jsx>{`
+                    .logo {
+                        width: 100px;
+                        float: left;
+                        margin-top: 12px;
+                        font-family: "Montserrat Subrayada", Helvetica, sans-serif;
+                        font-size: 30px;
+                    }
+                    
+                    @font-face {
+                        font-family: 'Montserrat Subrayada';
+                        font-style: normal;
+                        font-weight: 400;
+                        src: url('../../../styles/fonts/MontserratSubrayada-Regular.ttf');
+                    }
+
+                    div {
+                        width: 100%;
+                        height: 100px;
+                    }
+                
+                    .mob-nav-btn {
+                        float: right;
+                    }
+                
+                    ul {
+                        list-style-type: none;
+                        float: right;
+                    }
+                    
+                    a {
+                        display: block;
+                        padding: 8px 8px 0px 0px;
+                        text-decoration: none;
+                        color: #272b2e
+                    }
+                
+                    img {
+                        width: 50px;
+                        height: 50px;
+                    }
+                
+                    .addJob-action-btn {
+                        float: left;
+                        background: #9bbabf;
+                        padding: 10px 30px 10px 30px;
+                        text-decoration: none;
+                        color: #272b2e;
+                        border-radius: 15px;
+                    }
+                `}</style>
             </div>
         )
     }
