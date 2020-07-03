@@ -23,7 +23,7 @@ export class AdvertsList extends React.Component {
                     <a>
                         <img src={`data:image/jpeg;base64,${advert.image}`} />
                         <p className="title">{advert.title}</p>
-                        <p className="price">{advert.priceincents / 100}&euro;</p>
+                        <p className="price">{advert.priceincents / 100} &euro;</p>
                         <p>{/*advert.description*/}</p>
                     </a>
                 </Link>
