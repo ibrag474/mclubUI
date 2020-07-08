@@ -1,17 +1,24 @@
 import React from 'react'
 import {loadCategories} from '../../api/advertsAPI'
 import { Link } from '../../routes'
-import ToyCategorySvgIcon from '../../styles/icons/toysCategoryIcon'
+import ToyCategorySvgIcon from '../../styles/icons/categoryIcons/toysCategoryIcon'
+import ForHomeCategorySvgIcon from '../../styles/icons/categoryIcons/forHomeCategoryIcon'
+import CarsCategorySvgIcon from '../../styles/icons/categoryIcons/carsCategoryIcon'
+import GardenCategorySvgIcon from '../../styles/icons/categoryIcons/gardenCategoryIcon'
+import JewelleryCategorySvgIcon from '../../styles/icons/categoryIcons/jewelleryCategoryIcon'
+import HygieneCategorySvgIcon from '../../styles/icons/categoryIcons/hygieneCategoryIcon'
+import ClothesCategorySvgIcon from '../../styles/icons/categoryIcons/clothesCategoryIcon'
+import SouvenirCategorySvgIcon from '../../styles/icons/categoryIcons/souvenirCategoryIcon'
 
 const icons = {
-    1: '',
-    2: '',
+    1: <JewelleryCategorySvgIcon/>,
     3: <ToyCategorySvgIcon/>,
-    4: '',
-    5: '',
-    6: '',
-    7: '',
-    8: '',
+    4: <ClothesCategorySvgIcon/>,
+    5: <GardenCategorySvgIcon/>,
+    6: <ForHomeCategorySvgIcon/>,
+    7: <HygieneCategorySvgIcon/>,
+    8: <SouvenirCategorySvgIcon/>,
+    9: <CarsCategorySvgIcon/>
 }
 
 export default class AdvertCategoryList extends React.Component {
@@ -38,30 +45,50 @@ export default class AdvertCategoryList extends React.Component {
     render() {
         return <div style={{float: "left", width:"100%", marginTop: "25px"}}>
             {this.state.categories.map(cat => {
-                return <div className="categoryBtn">
-                    {icons[cat.id]}
-                    <Link href="search" params={{ category: cat.id }}><a>{cat.name}</a></Link>
-                </div>
+                return <Link href="search" params={{ category: cat.id }}>
+                    <a>
+                        <div className="categoryBtn">
+                            <div className="iconDiv">
+                            {icons[cat.id]}
+                            </div>
+                            <p className="title">{cat.name}</p>
+                        </div>
+                    </a>
+                </Link>
             })}
+
+            
 
             <style jsx>{`
                 .categoryBtn {
                     float: left;
-                    margin: 0px 10px 10px 0px;
-                    width: 31%; 
+                    margin: 0px 5px 10px 5px;
+                    width: 100%; 
                     height: 120px;
-                    min-width: 360px;
+                    min-width: 340px;
                     border-radius: 15px;
                     background: #dfe1d5;
                 }
 
-                a {
-                    margin-top: 47px;
-                    margin-left: 20px;
+                .iconDiv {
                     float: left;
+                    padding: 15px;
+                    width: 20%;
+                }
+
+                .title {
+                    margin-top: 47px;
+                    float: left;
+                    width: 61%;
                     color: #272b2e;
-                    text-decoration: none;
+                    text-align: center;
                     font-size: 20px;
+                }
+
+                @media only screen and (min-width: 768px) {
+                    .categoryBtn {
+                        width: 32.5%; 
+                    }
                 }
             `}</style>
         </div>

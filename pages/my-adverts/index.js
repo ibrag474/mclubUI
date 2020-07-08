@@ -17,7 +17,6 @@ class MyAdvertsList extends AdvertsList {
                         <img src={`data:image/jpeg;base64,${advert.image}`} />
                         <p className="title">{advert.title}</p>
                         <p className="price">{advert.priceincents / 100}&euro;</p>
-                        <p>{/*advert.description*/}</p>
                     </a>
                 </Link>
                 <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
@@ -26,27 +25,24 @@ class MyAdvertsList extends AdvertsList {
                 <a href="#delete" style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</a>
                 <style jsx>{`
                             div {
-                                width: 303px;
-                                height: 250px;
-                                margin: 10px 10px 0px 0px;
-                                box-shadow: 0px 0px #9bbabf;
+                                width: 100%;
+                                height: 63vw;
+                                margin: 20px 10px 0px 0px;
                                 transition: 0.25s ease-in-out;
-                                padding: 2px;
-                            }
-                            
-                            div:hover {
-                                box-shadow: 0px 0px 1px #9bbabf;
                             }
         
                             img {
-                                width: 299px;
-                                height: 168px;
+                                width: 100%;
+                                height: 50vw;
                                 object-fit: cover;
                                 border: 1px solid #272b2e;
                             }
                             
+                            div:hover {
+                                box-shadow: 0px 0px 10px #9bbabf;
+                            }
+                            
                             .advertLink {
-                                padding: 1px;
                                 width: 100%;
                                 height: 85%;
                                 display: block;
@@ -56,6 +52,7 @@ class MyAdvertsList extends AdvertsList {
                             
                             a {
                                 float: left;
+                                margin-top: 20px;
                             }
         
                             .title {
@@ -68,6 +65,22 @@ class MyAdvertsList extends AdvertsList {
                                 float: right;
                                 margin-top: 5px;
                                 font-size: 22px; 
+                            }
+
+                            @media only screen and (min-width: 768px) {
+                                div {
+                                    width: 24%;
+                                    max-height: 250px;
+                                }
+        
+                                img {
+                                    max-height: 168px;
+                                }
+
+                                a {
+                                    float: left;
+                                    margin-top: 0px;
+                                }
                             }
         
                         `}</style>

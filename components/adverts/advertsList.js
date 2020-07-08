@@ -29,20 +29,19 @@ export class AdvertsList extends React.Component {
                 </Link>
                 <style jsx>{`
                     div {
-                        width: 300px;
-                        height: 214px;
+                        width: 100%;
+                        height: 56vw;
                         margin: 20px 10px 0px 0px;
                     }
 
                     img {
-                        width: 299px;
-                        height: 168px;
+                        width: 100%;
+                        height: 50vw;
                         object-fit: cover;
                         border: 1px solid #272b2e;
                     }
 
                     a {
-                        padding: 1px;
                         width: 100%;
                         height: 100%;
                         display: block;
@@ -66,6 +65,17 @@ export class AdvertsList extends React.Component {
                         float: right;
                         margin-top: 5px;
                         font-size: 22px; 
+                    }
+
+                    @media only screen and (min-width: 768px) {
+                        div {
+                            width: 24%;
+                            max-height: 214px;
+                        }
+
+                        img {
+                            max-height: 168px;
+                        }
                     }
 
                 `}</style>
