@@ -162,7 +162,7 @@ class Advert extends React.Component {
                 const uploadDate = new Date(res.uploaddate)
                 const yyyy = uploadDate.getFullYear()
                 const mm = (uploadDate.getMonth() + 1) < 10 ? '0' + (uploadDate.getMonth() + 1) : uploadDate.getMonth() + 1
-                const dd = uploadDate.getDate() < 10 ? '0' + uploadDate.getDate() : uploadDate.getMonth()
+                const dd = uploadDate.getDate() < 10 ? '0' + uploadDate.getDate() : uploadDate.getDate()
                 const hh = uploadDate.getHours()
                 const min = uploadDate.getMinutes()
                 this.setState({
