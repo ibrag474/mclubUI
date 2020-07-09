@@ -65,7 +65,6 @@ export default class AdvertCategoryList extends React.Component {
                     margin: 0px 5px 10px 5px;
                     width: 100%; 
                     height: 120px;
-                    min-width: 340px;
                     border-radius: 15px;
                     background: #dfe1d5;
                 }
