@@ -6,6 +6,7 @@ import CloseSvgIcon from '../styles/icons/closeIcon'
 import ArrowLeftSvgIcon from '../styles/icons/arrowLeftIcon'
 import ArrowRightSvgIcon from '../styles/icons/arrowRightIcon'
 import { global } from '../styles/header.js'
+import Footer from '../components/footer/footerComponent'
 
 export async function getServerSideProps(context) {
     return {
@@ -191,7 +192,9 @@ class Advert extends React.Component {
                                 <div>
                                     <p className="title">{this.state.title}</p>
                                     <p className="price">{this.state.price} &euro;</p>
+                                    <p className="city">Miestas: {this.state.city}</p>
                                 </div>
+                                <p style={{float: "left", width: "100%", fontSize: "33px", margin: "10px 0px 0px 0px"}}>Aprašymas</p>
                                 <p className="description">{this.state.description}</p>
                             </div>
                         </div>
@@ -217,6 +220,13 @@ class Advert extends React.Component {
                             padding: 60px 5px 0px 5px;
                         }
 
+                        .advert-desc-wrapper > div {
+                            float: left;
+                            position: relative;
+                            width: 100%;
+                            height: 100px;
+                        }
+
                         .grid-container {
                             width: 100%;
                             float: left;
@@ -238,9 +248,15 @@ class Advert extends React.Component {
                             width: 80%;
                         }
 
+                        .advert-desc-wrapper > div > p.city {
+                            float: left;
+                            margin-top: 10px;
+                        }
+
                         .description {
+                            float: left;
                             width: 100%;
-                            margin-top: 70px;
+                            margin-top: 10px;
                         }
 
                         .price {
@@ -274,7 +290,6 @@ class Advert extends React.Component {
                             border-radius: 15px;
                             font-weight: bold;
                             font-size: 20px;
-
                         }
 
                         @media only screen and (min-width: 768px) {
@@ -305,6 +320,7 @@ class Advert extends React.Component {
 
                     `}</style>
                 </div>
+                <Footer/>
             </div>
         )
     }

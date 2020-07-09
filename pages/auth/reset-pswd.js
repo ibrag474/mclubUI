@@ -5,6 +5,7 @@ import { HeaderForPages } from '../../components/header/header'
 import { resetPassword } from '../../api/authAPI'
 import PasswordInput from '../../components/auth/passwordInput'
 import { global } from '../../styles/header'
+import Footer from '../../components/footer/footerComponent'
 
 export async function getServerSideProps(context) {
     return {
@@ -104,6 +105,7 @@ class ResetPassword extends React.Component {
                     `}</style>
                     <style jsx>{global}</style>
                 </div>
+                <Footer/>
             </div>
         )
     }

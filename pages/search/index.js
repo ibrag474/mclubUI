@@ -4,6 +4,7 @@ import { searchAdverts } from '../../api/advertsAPI'
 import { AdvertsList } from '../../components/adverts/advertsList.js'
 import Router from 'next/router'
 import { useRouter } from 'next/router'
+import Footer from '../../components/footer/footerComponent'
 
 export async function getServerSideProps(context) {
     return {
@@ -52,5 +53,6 @@ export default () => {
     return <div>
         <HeaderForPages title="Detali paieška" />
         <Search query={router.query} />
+        <Footer/>
     </div>
 }

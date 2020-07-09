@@ -2,6 +2,7 @@ import React from 'react'
 import { HeaderForPages } from '../../components/header/header'
 import { sendPswdResetEmail } from '../../api/authAPI'
 import { global } from '../../styles/header'
+import Footer from '../../components/footer/footerComponent'
 
 export default class ForgotPassword extends React.Component {
     constructor() {
@@ -68,6 +69,7 @@ export default class ForgotPassword extends React.Component {
                     `}</style>
                     <style jsx>{global}</style>
                 </div>
+                <Footer/>
             </div>
         )
     }

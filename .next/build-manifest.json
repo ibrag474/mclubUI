@@ -24,7 +24,7 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
-    "/auth/register": [
+    "/auth/confirm": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],

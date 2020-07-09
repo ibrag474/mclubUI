@@ -3,6 +3,7 @@ import { getMyProfile } from '../../api/userAPI'
 import { HeaderForPages } from '../../components/header/header'
 import { EditProfileForm } from '../../components/user/editProfileForm'
 import DeleteAccountForm from '../../components/user/deleteProfileForm'
+import Footer from '../../components/footer/footerComponent'
 
 class UserProfile extends React.Component {
     constructor() {
@@ -37,7 +38,7 @@ class UserProfile extends React.Component {
     }
 
     render() {
-        return (
+        return <div>
             <div className="container">
                 <h3>{`${this.state.profile.name} ${this.state.profile.surname}`}</h3>
                 <h4>Kontaktai</h4>
@@ -50,7 +51,8 @@ class UserProfile extends React.Component {
                     <DeleteAccountForm toggleDeleteDialog={this.toggleDeleteForm} /> :
                     <button onClick={() => { this.toggleDeleteForm(true) }}>Ištrinti paskyrą</button>}
             </div>
-        )
+            <Footer/>
+        </div>
     }
 }
 

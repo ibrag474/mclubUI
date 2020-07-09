@@ -3,6 +3,7 @@ import { Router } from '../../routes'
 import { useRouter } from 'next/router'
 import { confirmEmail } from '../../api/authAPI'
 import EmailConfirmForm from '../../components/auth/emailConfirmForm'
+import Footer from '../../components/footer/footerComponent'
 
 export async function getServerSideProps(context) {
     return {
@@ -37,7 +38,9 @@ class EmailConfirm extends React.Component {
 
 export default () => {
     const router = useRouter();
-    return [
-        <EmailConfirm key={0} query={router.query} />
-    ]
+    return <div>
+        <EmailConfirm query={router.query} />
+        <Footer/>
+    </div>
+        
 }
