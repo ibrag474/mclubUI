@@ -46,7 +46,6 @@ class Breadcrumbs extends React.Component {
     }
 
     render() {
-        console.log(this.state.subcat_name)
         return <div>
             <ul className="breadcrumb">
                 <li><Link href="search" params={{ category: this.state.advertCat }}><a href="#">{this.state.cat_name}</a></Link></li>
