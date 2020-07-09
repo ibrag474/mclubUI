@@ -6,6 +6,8 @@ import CloseSvgIcon from '../styles/icons/closeIcon'
 import ArrowLeftSvgIcon from '../styles/icons/arrowLeftIcon'
 import ArrowRightSvgIcon from '../styles/icons/arrowRightIcon'
 import { global } from '../styles/header.js'
+import Footer from '../components/footer/footerComponent'
+import BreadcrumbNav from '../components/adverts/breadcrumbNav'
 
 export async function getServerSideProps(context) {
     return {
@@ -151,17 +153,25 @@ class Advert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOpenCloseImgViewer = this.handleOpenCloseImgViewer.bind(this)
-        this.state = {title: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0}
+        this.state = {title: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0, category_id: 0, uploadDate: ''}
     }
 
     componentDidMount() {
         if (this.props.query.ad != null) {
             getAdvert(this.props.query.ad.toString(), res => {
+                const uploadDate = new Date(res.uploaddate)
+                const yyyy = uploadDate.getFullYear()
+                const mm = (uploadDate.getMonth() + 1) < 10 ? '0' + (uploadDate.getMonth() + 1) : uploadDate.getMonth() + 1
+                const dd = uploadDate.getDate() < 10 ? '0' + uploadDate.getDate() : uploadDate.getMonth()
+                const hh = uploadDate.getHours()
+                const min = uploadDate.getMinutes()
                 this.setState({
                     title: res.title,
                     description: res.description,
                     price: res.priceincents / 100,
-                    category: res.category,
+                    uploadDate: `${yyyy}-${mm}-${dd} ${hh}:${min}`,
+                    category_id: res.category_id,
+                    category_name: res.category_name,
                     images: res.images,
                     publisher: res.name,
                     phoneNumber: res.phone,
@@ -181,17 +191,20 @@ class Advert extends React.Component {
                 <HeaderForPages key={0} title={this.state.title} />
                 {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} imgToShow={this.state.clickedImageIndex} images={this.state.images} /> : ''}
                 <div className="container">
+                    <BreadcrumbNav advertCat={this.state.category_id} advertTitle={this.state.title}/>
                     <ImagePreviewList onClick={this.handleOpenCloseImgViewer} images={this.state.images}/>
                     <div className="grid-container">
                         <div className="col-1">
                             <div className="advert-status-bar">
-                                <p>{this.state.category}</p>
+                                <p>Įkelta: {this.state.uploadDate}</p>
                             </div>
                             <div className="advert-desc-wrapper">
                                 <div>
                                     <p className="title">{this.state.title}</p>
                                     <p className="price">{this.state.price} &euro;</p>
+                                    <p className="city">Miestas: {this.state.city}</p>
                                 </div>
+                                <p style={{float: "left", width: "100%", fontSize: "33px", margin: "10px 0px 0px 0px"}}>Aprašymas</p>
                                 <p className="description">{this.state.description}</p>
                             </div>
                         </div>
@@ -217,6 +230,13 @@ class Advert extends React.Component {
                             padding: 60px 5px 0px 5px;
                         }
 
+                        .advert-desc-wrapper > div {
+                            float: left;
+                            position: relative;
+                            width: 100%;
+                            height: 100px;
+                        }
+
                         .grid-container {
                             width: 100%;
                             float: left;
@@ -228,7 +248,6 @@ class Advert extends React.Component {
                             width: 100%;
                             border: 1px solid #000;
                             margin-bottom: 20px;
-                            padding-bottom 30px;
                         }
 
                         .title {
@@ -238,15 +257,23 @@ class Advert extends React.Component {
                             width: 80%;
                         }
 
-                        .description {
+                        .advert-desc-wrapper > div > p.city {
+                            float: left;
+                            margin-top: 10px;
                             width: 100%;
-                            margin-top: 70px;
+                        }
+
+                        .description {
+                            float: left;
+                            width: 100%;
+                            margin-top: 10px;
                         }
 
                         .price {
                             float: right;
                             margin-top: 0px;
                             font-size: 32px; 
+                            margin-bottom: 0px;
                         }
 
                         .publisher > p.name {
@@ -274,7 +301,6 @@ class Advert extends React.Component {
                             border-radius: 15px;
                             font-weight: bold;
                             font-size: 20px;
-
                         }
 
                         @media only screen and (min-width: 768px) {
@@ -305,6 +331,7 @@ class Advert extends React.Component {
 
                     `}</style>
                 </div>
+                <Footer/>
             </div>
         )
     }

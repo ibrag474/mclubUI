@@ -5,6 +5,7 @@ import { editAdvert } from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
 import {HeaderForPages} from '../../components/header/header'
 import { ManageImages } from '../../components/adverts/advertImage'
+import Footer from '../../components/footer/footerComponent'
 
 export async function getServerSideProps(context) {
     return {
@@ -107,6 +108,7 @@ export default () => {
         <div>
             <HeaderForPages title="Redaguoti skelbimą"/>
             <EditAdvert query={router.query} />
+            <Footer/>
         </div>
     )
 }

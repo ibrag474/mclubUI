@@ -3,6 +3,7 @@ import Router from 'next/router'
 import {postAdvert} from '../../api/advertsAPI'
 import AdvertForm from '../../components/adverts/advertForm'
 import {HeaderForPages} from '../../components/header/header'
+import Footer from '../../components/footer/footerComponent'
 
 class AddAdvert extends React.Component {
     constructor() {
@@ -51,6 +52,7 @@ export default () => {
         <div>
             <HeaderForPages title="Pridėti skelbimą"/>
             <AddAdvert/>
+            <Footer/>
         </div>
     )
 }

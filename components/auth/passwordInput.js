@@ -42,7 +42,7 @@ export default class PasswordInput extends React.Component {
 		const inputStyle = {margin: '0px 0px'};
 		return (
             <div>
-			    <input style= {inputStyle} id="pswd" name="password" type="password" placeholder="Slaptažodisnp" onChange={this.handlePswdChange} defaultValue={pswd} required />
+			    <input style= {inputStyle} id="pswd" name="password" type="password" placeholder="Slaptažodis" onChange={this.handlePswdChange} defaultValue={pswd} required />
 			    <p className="pswdInfo" style={{color: pswdData.color}}>{pswdData.text}</p>
                 <input type="password" placeholder="Įveskite slaptažodį dar kartą" onChange={this.handleRePswdChange} defaultValue={repswd} required />
 				<style jsx>{`

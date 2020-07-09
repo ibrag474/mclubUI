@@ -3,6 +3,7 @@ import { AdvertsList } from '../../components/adverts/advertsList'
 import { getMyAdverts, deleteAdvert } from '../../api/advertsAPI'
 import { Link } from '../../routes'
 import { HeaderForPages } from '../../components/header/header'
+import Footer from '../../components/footer/footerComponent'
 
 class MyAdvertsList extends AdvertsList {
     constructor(props) {
@@ -32,7 +33,7 @@ class MyAdvertsList extends AdvertsList {
                             }
         
                             img {
-                                width: 100%;
+                                width: 99.2%;
                                 height: 50vw;
                                 object-fit: cover;
                                 border: 1px solid #272b2e;
@@ -127,6 +128,7 @@ export default () => {
         <div>
             <HeaderForPages title="Mano skelbimai" />
             <MyAdverts />
+            <Footer/>
         </div>
     )
 }

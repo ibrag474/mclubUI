@@ -35,7 +35,7 @@ export class AdvertsList extends React.Component {
                     }
 
                     img {
-                        width: 100%;
+                        width: 99.2%;
                         height: 50vw;
                         object-fit: cover;
                         border: 1px solid #272b2e;
