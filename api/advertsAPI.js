@@ -16,8 +16,10 @@ export function getLatestAdverts(callback) {
     })
 }
 
-export function getMyAdverts(callback) {
-  API.get('/adverts/my')
+export function getMyAdverts(cursor, callback) {
+  API.get('/adverts/my', {
+    params: cursor
+  })
     .then(res => {
       callback(res.data.adverts)
     })
