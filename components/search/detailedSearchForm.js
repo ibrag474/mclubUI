@@ -10,39 +10,77 @@ export default class DetailedSearchForm extends React.Component {
         this.handleMaxPrice = this.handleMaxPrice.bind(this)
         this.handleCity = this.handleCity.bind(this)
         this.handleSubmit = this.handleSubmit.bind(this)
-        this.state = {}
+        this.state = {filters: {}, submitDenied: true}
     }
 
     componentDidMount() {
         if (this.props.category != null) {
-            this.setState({ category: this.props.category })
+            this.setState({ filters: {category: this.props.category } })
             this.props.onSubmit({category: this.props.category})
         }
     }
 
     handleSearchQuery(e) {
-        this.setState({ query: e.currentTarget.value })
+        this.setState({submitDenied: false})
+        let filters = this.state.filters
+        if (e.currentTarget.value !== "") {
+            filters.query = e.currentTarget.value 
+        } else {
+            delete filters.query
+        }
+        this.setState({ filters: filters })
     }
 
     handleCategory(category) {
-        this.setState({ category: category })
+        this.setState({submitDenied: false})
+        let filters = this.state.filters
+        if (category !== "") {
+            filters.category = category
+        } else {
+            delete filters.category
+        }
+        this.setState({ filters: filters })
     }
 
     handleMinPrice(e) {
-        this.setState({ minPrice: (e.currentTarget.value * 100) })
+        this.setState({submitDenied: false})
+        let filters = this.state.filters
+        if (e.currentTarget.value !== "") {
+            filters.minPrice = e.currentTarget.value * 100
+        } else {
+            delete filters.minPrice
+        }
+        this.setState({ filters: filters })
     }
 
     handleMaxPrice(e) {
-        this.setState({ maxPrice: (e.currentTarget.value * 100) })
+        this.setState({submitDenied: false})
+        let filters = this.state.filters
+        if (e.currentTarget.value !== "") {
+            filters.maxPrice = e.currentTarget.value * 100
+        } else {
+            delete filters.maxPrice
+        }
+        this.setState({ filters: filters })
     }
 
     handleCity(e) {
-        this.setState({ city: e.currentTarget.value })
+        this.setState({submitDenied: false})
+        let filters = this.state.filters
+        if (e.currentTarget.value !== "") {
+            filters.city = e.currentTarget.value
+        } else {
+            delete filters.city
+        }
+        this.setState({ filters: filters })
     }
 
     handleSubmit(e) {
         e.preventDefault()
-        this.props.onSubmit(this.state)
+        if (!this.state.submitDenied) {
+            this.setState({submitDenied: true})
+            this.props.onSubmit(this.state.filters)
+        }
     }
 
     render() {
@@ -61,7 +99,7 @@ export default class DetailedSearchForm extends React.Component {
                 <div className="categorySelectWrapper">
                     <AdvertCatSelectDetailedSearch className="advertCategorySelect" catDefaultValue={this.state.category} handleCategory={this.handleCategory}/>
                 </div>
-                <input type="submit" value="Ieškoti" />
+                <input type="submit" value="Ieškoti" disabled={this.state.submitDenied} />
             </form>
             <style jsx>{`
                 form {
@@ -87,6 +125,12 @@ export default class DetailedSearchForm extends React.Component {
                     min-width: 316px;
                 }
 
+                input[type=submit]:disabled {
+                    width: 100%;
+                    min-width: 316px;
+                    opacity: 0.5;
+                }
+
                 .categorySelectWrapper {
                     width: 100%;
                 }
@@ -108,6 +152,10 @@ export default class DetailedSearchForm extends React.Component {
                     }
 
                     input[type=submit] {
+                        width: 99%;
+                    }
+
+                    input[type=submit]:disabled {
                         width: 99%;
                     }
 

@@ -94,12 +94,27 @@ class MyAdverts extends React.Component {
     constructor() {
         super()
         this.handleDelete = this.handleDelete.bind(this)
-        this.state = { adverts: [] }
+        this.loadMore = this.loadMore.bind(this)
+        this.state = { adverts: [], showLoadMoreBtn: false }
     }
 
     componentDidMount() {
-        getMyAdverts(res => {
-            this.setState({ adverts: res })
+        getMyAdverts({cursor: 0}, res => {
+            this.setState({ adverts: res, showLoadMoreBtn: true })
+        })
+    }
+
+    loadMore() {
+        getMyAdverts({cursor: this.state.adverts.length}, res => {
+            if (res.length == 0) {
+                this.setState({ showLoadMoreBtn: false })
+            } else {
+                let adverts = this.state.adverts
+                res.forEach((ad) => {
+                    adverts.push(ad)
+                })
+                this.setState({ adverts: adverts })
+            }
         })
     }
 
@@ -118,6 +133,27 @@ class MyAdverts extends React.Component {
                     <a style={{float: "left", width: "100%"}}>Įdėti skelbimą</a>
                 </Link>
                 <MyAdvertsList onAdvertDelete={(e, advertid) => { this.handleDelete(e, advertid) }} adverts={this.state.adverts} />
+                <div className="loadMoreBtn" style={{ display: this.state.showLoadMoreBtn ? '' : 'none'}}>
+                    <button onClick={this.loadMore}>Rodyti daugiau</button>
+                </div>
+                <style jsx>{`
+                    .loadMoreBtn {
+                        width: 100%;
+                        float: left; 
+                        display: flex;
+                        justify-content: center;
+                    }
+
+                    .loadMoreBtn > button {
+                        margin-top: 20px;
+                        background: #9bbabf;
+                        padding: 10px 30px 10px 30px;
+                        color: #272b2e;
+                        border-radius: 15px;
+                        border: none;
+                        font-size: 14px;
+                        cursor: pointer;
+                `}</style>
             </div>
         )
     }
