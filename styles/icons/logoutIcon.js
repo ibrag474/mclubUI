@@ -9,7 +9,7 @@ export default class LogoutSvgIcon extends React.Component {
     }
 
     render() {
-        return <svg style={{width: "25px", margin: "6px 0px 0px 10px", cursor: "pointer", enableBackground: "new 0 0 512 512"}}  onClick={this.click} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
+        return <svg style={{width: "20px", margin: "9px 0px 0px 20px", cursor: "pointer", enableBackground: "new 0 0 512 512"}}  onClick={this.click} version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
         viewBox="0 0 512 512">
    
            <path d="M255.15,468.625H63.787c-11.737,0-21.262-9.526-21.262-21.262V64.638c0-11.737,9.526-21.262,21.262-21.262H255.15

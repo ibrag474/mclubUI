@@ -26,8 +26,30 @@ export default class DeleteAccountForm extends React.Component {
         return (
             <div>
                 <h3>Patvirtinkite</h3>
-                <button onClick={this.handleDelete}>Ištrinti</button>
+                <button className="delete-btn" onClick={this.handleDelete}>Ištrinti</button>
                 <button onClick={this.handleCancel}>Atšaukti</button>
+
+                <style jsx>{`
+                    button {
+                        background: #9bbabf;
+                        padding: 10px 30px 10px 30px;
+                        margin: 0px 10px 0px 0px;
+                        color: #272b2e;
+                        border-radius: 15px;
+                        border: none;
+                        font-size: 14px;
+                        cursor: pointer;
+                    }
+
+                    .delete-btn {
+                        background: #c2c2c2;
+                    }
+
+                    .delete-btn:hover {
+                        color: #fff;
+                        background: #000;
+                    }
+                `}</style>
             </div>
         )
     }

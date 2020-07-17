@@ -138,7 +138,7 @@ export default class Menu extends React.Component {
                     
                     a {
                         display: block;
-                        padding: 8px 8px 0px 0px;
+                        padding: 8px 20px 0px 0px;
                         text-decoration: none;
                         color: #272b2e
                     }

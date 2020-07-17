@@ -12,7 +12,7 @@ class MyAdvertsList extends AdvertsList {
 
     render() {
         return this.state.adverts.map(advert => {
-            return <div key={advert.advertid} style={{ float: "left" }}>
+            return <div key={advert.advertid} className="advert" style={{ float: "left" }}>
                 <Link href="advert" params={{ ad: advert.advertid }}>
                     <a className="advertLink">
                         <img src={`data:image/jpeg;base64,${advert.image}`} />
@@ -20,12 +20,14 @@ class MyAdvertsList extends AdvertsList {
                         <p className="price">{advert.priceincents / 100}&euro;</p>
                     </a>
                 </Link>
-                <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
-                    <a>Redaguoti</a>
+                <div className="ad-action-btn-div">
+                    <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
+                    <button>Redaguoti</button>
                 </Link>
-                <a href="#delete" style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</a>
+                <button style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</button>
+                </div>
                 <style jsx>{`
-                            div {
+                            .advert {
                                 width: 100%;
                                 height: 63vw;
                                 margin: 20px 10px 0px 0px;
@@ -39,7 +41,7 @@ class MyAdvertsList extends AdvertsList {
                                 border: 1px solid #272b2e;
                             }
                             
-                            div:hover {
+                            .advert:hover {
                                 box-shadow: 0px 0px 10px #9bbabf;
                             }
                             
@@ -68,8 +70,26 @@ class MyAdvertsList extends AdvertsList {
                                 font-size: 22px; 
                             }
 
+                            .ad-action-btn-div {
+                                float: left;
+                                width: 100%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+
+                            button {
+                                background: #9bbabf;
+                                padding: 5px 15px 5px 15px;
+                                color: #272b2e;
+                                border-radius: 15px;
+                                border: none;
+                                font-size: 14px;
+                                cursor: pointer;
+                            }
+
                             @media only screen and (min-width: 768px) {
-                                div {
+                                .advert {
                                     width: 24%;
                                     max-height: 250px;
                                 }
@@ -129,12 +149,14 @@ class MyAdverts extends React.Component {
     render() {
         return (
             <div className="container">
-                <Link href="my-adverts/add">
-                    <a style={{float: "left", width: "100%"}}>Įdėti skelbimą</a>
-                </Link>
+                <div>
+                    <Link href="my-adverts/add">
+                        <button className="styled-btn">Įdėti skelbimą</button>
+                    </Link>
+                </div>
                 <MyAdvertsList onAdvertDelete={(e, advertid) => { this.handleDelete(e, advertid) }} adverts={this.state.adverts} />
                 <div className="loadMoreBtn" style={{ display: this.state.showLoadMoreBtn ? '' : 'none'}}>
-                    <button onClick={this.loadMore}>Rodyti daugiau</button>
+                    <button className="styled-btn" style={{marginTop: "20px"}} onClick={this.loadMore}>Rodyti daugiau</button>
                 </div>
                 <style jsx>{`
                     .loadMoreBtn {
@@ -144,8 +166,7 @@ class MyAdverts extends React.Component {
                         justify-content: center;
                     }
 
-                    .loadMoreBtn > button {
-                        margin-top: 20px;
+                    .styled-btn {
                         background: #9bbabf;
                         padding: 10px 30px 10px 30px;
                         color: #272b2e;
@@ -153,6 +174,7 @@ class MyAdverts extends React.Component {
                         border: none;
                         font-size: 14px;
                         cursor: pointer;
+                    }
                 `}</style>
             </div>
         )
