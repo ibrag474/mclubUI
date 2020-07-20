@@ -1,12 +1,13 @@
 import React from 'react'
 import { Link } from '../../routes'
 import BookmarkIcon from '../../styles/icons/bookmarkIcon'
+import {bookmarkAdvert} from '../../api/userAPI'
 
 class ActionButtons extends React.Component {
     constructor(props) {
         super(props)
         this.handleBookmarkClick = this.handleBookmarkClick.bind(this)
-        this.state = {advertid: this.props.advertid}
+        this.state = {advertid: this.props.advertid, displayBookmarkIcon: true}
     }
 
     componentDidUpdate() {
@@ -16,13 +17,15 @@ class ActionButtons extends React.Component {
     }
 
     handleBookmarkClick() {
-        console.log('bookmark')
+        bookmarkAdvert(this.state.advertid, (err, res) => {
+            this.setState({displayBookmarkIcon: false})
+        })
     }
 
     render() {
         return <div style={{display: "none"}}>
-            <div onClick={this.handleBookmarkClick}>
-                <BookmarkIcon />
+            <div>
+                {this.state.displayBookmarkIcon ? <BookmarkIcon onClick={this.handleBookmarkClick}/> : ''}
             </div>
         </div>
     }
@@ -31,7 +34,6 @@ class ActionButtons extends React.Component {
 export class AdvertsList extends React.Component {
     constructor(props) {
         super(props)
-        this.bookmarkAd = this.bookmarkAd.bind(this)
         this.handleAdvertHover = this.handleAdvertHover.bind(this)
         this.handleMouseOutOfAdvert = this.handleMouseOutOfAdvert.bind(this)
         this.state = { adverts: [], showBookmarkBtn: false }
@@ -52,10 +54,6 @@ export class AdvertsList extends React.Component {
 
     handleMouseOutOfAdvert(e) {
         e.currentTarget.children[0].style.display = 'none'
-    }
-
-    bookmarkAd() {
-
     }
 
     render() {
