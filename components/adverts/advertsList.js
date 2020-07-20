@@ -62,7 +62,9 @@ export class AdvertsList extends React.Component {
                 <div className="advert-img-div" style={{backgroundImage: `url(data:image/jpeg;base64,${advert.image})`,
                     backgroundRepeat: "no-repeat", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
                     <ActionButtons advertid={advert.advertid}/>
-                    <div className="overlay"></div>
+                    <Link href="advert" params={{ ad: advert.advertid }}>
+                        <div className="overlay"></div>
+                    </Link>
                 </div>
                 <Link href="advert" params={{ ad: advert.advertid }}>
                     <a>
