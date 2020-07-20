@@ -29,9 +29,9 @@ class MyAdvertsList extends AdvertsList {
                 <style jsx>{`
                             .advert {
                                 width: 100%;
-                                height: 63vw;
-                                margin: 20px 10px 0px 0px;
-                                transition: 0.25s ease-in-out;
+                                height: 67vw;
+                                max-height: 465px;
+                                margin: 20px 10px 10px 0px;
                             }
         
                             img {
@@ -47,7 +47,6 @@ class MyAdvertsList extends AdvertsList {
                             
                             .advertLink {
                                 width: 100%;
-                                height: 85%;
                                 display: block;
                                 text-decoration: none;
                                 color: #272b2e;
@@ -55,24 +54,26 @@ class MyAdvertsList extends AdvertsList {
                             
                             a {
                                 float: left;
-                                margin-top: 20px;
+                                margin: 0px;
+                                padding: 0px;
                             }
         
                             .title {
                                 float: left;
-                                margin-top: 5px;
+                                margin: 5px 0px 0px 0px;
                                 font-size: 22px; 
                             }
         
                             .price {
                                 float: right;
-                                margin-top: 5px;
+                                margin: 5px 0px 0px 0px;
                                 font-size: 22px; 
                             }
 
                             .ad-action-btn-div {
                                 float: left;
                                 width: 100%;
+                                margin-top: 10px;
                                 display: flex;
                                 align-items: center;
                                 justify-content: center;
@@ -92,10 +93,20 @@ class MyAdvertsList extends AdvertsList {
                                 .advert {
                                     width: 24%;
                                     max-height: 250px;
+                                    min-width: 240px;
+                                }
+
+                                .ad-action-btn-div {
+                                    margin-top: 0px;
                                 }
         
                                 img {
                                     max-height: 168px;
+                                }
+
+                                .title {
+                                    width: 60%;
+                                    overflow: hidden;
                                 }
 
                                 a {

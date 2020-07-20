@@ -68,7 +68,7 @@ export class AdvertsList extends React.Component {
                 </div>
                 <Link href="advert" params={{ ad: advert.advertid }}>
                     <a>
-                        <p className="title">{advert.title}</p>
+                        <p className="title">{advert.title.substring(0, 23)}{advert.title.length > 22 ? '...' : ''}</p>
                         <p className="price">{advert.priceincents / 100} &euro;</p>
                         <p>{/*advert.description*/}</p>
                     </a>
@@ -77,14 +77,7 @@ export class AdvertsList extends React.Component {
                     .advert {
                         width: 100%;
                         height: 56vw;
-                        margin: 20px 10px 0px 0px;
-                    }
-
-                    img {
-                        width: 100%;
-                        height: 50vw;
-                        object-fit: cover;
-                        border-radius: 15px;
+                        margin: 20px 10px 10px 0px;
                     }
 
                     .advert-img-div {
@@ -92,6 +85,7 @@ export class AdvertsList extends React.Component {
                         width: 100%;
                         height: 50vw;
                         border-radius: 17px;
+                        margin-bottom: 5px;
                     }
 
                     .advert-img-div:hover > .overlay {
@@ -104,13 +98,10 @@ export class AdvertsList extends React.Component {
                     }
 
                     a {
+                        position: relative;
                         width: 100%;
-                        height: 100%;
-                        display: block;
                         text-decoration: none;
                         color: #272b2e;
-                        box-shadow: 0px 0px #9bbabf;
-                        transition: 0.25s ease-in-out;
                     }
 
                     .title {
@@ -125,14 +116,24 @@ export class AdvertsList extends React.Component {
                         font-size: 22px; 
                     }
 
+                    p {
+                        margin: 0px;
+                    }
+
                     @media only screen and (min-width: 768px) {
                         .advert {
                             width: 24%;
-                            max-height: 214px;
+                            max-height: 224px;
+                            min-width: 240px;
                         }
 
                         img, .advert-img-div {
                             max-height: 168px;
+                        }
+
+                        .title {
+                            width: 60%;
+                            overflow: hidden;
                         }
                     }
 
