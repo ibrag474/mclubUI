@@ -204,7 +204,7 @@ class Advert extends React.Component {
                                     <p className="price">{this.state.price} &euro;</p>
                                     <p className="city">Miestas: {this.state.city}</p>
                                 </div>
-                                <p style={{float: "left", width: "100%", fontSize: "33px", margin: "10px 0px 0px 0px"}}>Aprašymas</p>
+                                <p style={{float: "left", width: "100%", fontSize: "23px", margin: "10px 0px 0px 0px"}}>Aprašymas</p>
                                 <p className="description">{this.state.description}</p>
                             </div>
                         </div>
@@ -227,14 +227,14 @@ class Advert extends React.Component {
                         }
 
                         .advert-desc-wrapper {
-                            padding: 60px 5px 0px 5px;
+                            float: left;
+                            padding: 20px 5px 0px 5px;
                         }
 
                         .advert-desc-wrapper > div {
                             float: left;
                             position: relative;
                             width: 100%;
-                            height: 100px;
                         }
 
                         .grid-container {
@@ -245,21 +245,23 @@ class Advert extends React.Component {
                         }
 
                         [class*="col-"] {
+                            float: left;
                             width: 100%;
                             border: 1px solid #000;
                             margin-bottom: 20px;
+                            padding-bottom: 10px;
                         }
 
                         .title {
                             float: left;
                             margin: 0px;
-                            font-size: 33px;
+                            font-size: 23px;
                             width: 80%;
+                            word-break: break-all;
                         }
 
                         .advert-desc-wrapper > div > p.city {
                             float: left;
-                            margin-top: 10px;
                             width: 100%;
                         }
 
@@ -270,7 +272,7 @@ class Advert extends React.Component {
                         }
 
                         .price {
-                            float: right;
+                            float: left;
                             margin-top: 0px;
                             font-size: 32px; 
                             margin-bottom: 0px;
@@ -325,7 +327,14 @@ class Advert extends React.Component {
                             }
 
                             .title {
-                                font-size: 42px;
+                                font-size: 32px;
+                            }
+
+                            .price {
+                                float: right;
+                                margin-top: 0px;
+                                font-size: 32px; 
+                                margin-bottom: 0px;
                             }
                         }
 
