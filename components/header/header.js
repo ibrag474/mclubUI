@@ -43,8 +43,7 @@ export class HeaderForPages extends HeaderMin {
                         margin: 0 auto;
                         width: 100%;
                         text-align: center;
-                        font-style: italic;
-                        font-weight: normal;
+                        font-weight: bold;
                         color: #272b2e;
                     }
             `}</style>

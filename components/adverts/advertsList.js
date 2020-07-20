@@ -1,10 +1,42 @@
 import React from 'react'
 import { Link } from '../../routes'
+import BookmarkIcon from '../../styles/icons/bookmarkIcon'
+import {bookmarkAdvert} from '../../api/userAPI'
+
+class ActionButtons extends React.Component {
+    constructor(props) {
+        super(props)
+        this.handleBookmarkClick = this.handleBookmarkClick.bind(this)
+        this.state = {advertid: this.props.advertid, displayBookmarkIcon: true}
+    }
+
+    componentDidUpdate() {
+        if (this.props.advertid != this.state.advertid) {
+            this.setState({advertid: this.props.advertid})
+        }
+    }
+
+    handleBookmarkClick() {
+        bookmarkAdvert(this.state.advertid, (err, res) => {
+            this.setState({displayBookmarkIcon: false})
+        })
+    }
+
+    render() {
+        return <div style={{display: "none"}}>
+            <div>
+                {this.state.displayBookmarkIcon ? <BookmarkIcon onClick={this.handleBookmarkClick}/> : ''}
+            </div>
+        </div>
+    }
+}
 
 export class AdvertsList extends React.Component {
     constructor(props) {
         super(props)
-        this.state = { adverts: [] }
+        this.handleAdvertHover = this.handleAdvertHover.bind(this)
+        this.handleMouseOutOfAdvert = this.handleMouseOutOfAdvert.bind(this)
+        this.state = { adverts: [], showBookmarkBtn: false }
     }
 
     componentDidMount() {
@@ -16,29 +48,59 @@ export class AdvertsList extends React.Component {
             this.setState({ adverts: this.props.adverts })
     }
 
+    handleAdvertHover(e) {
+        e.currentTarget.children[0].style.display = 'inline'
+    }
+
+    handleMouseOutOfAdvert(e) {
+        e.currentTarget.children[0].style.display = 'none'
+    }
+
     render() {
         return this.state.adverts.map(advert => {
-            return <div key={advert.advertid} style={{ float: "left" }}>
+            return <div className="advert" key={advert.advertid} style={{ float: "left" }}>
+                <div className="advert-img-div" style={{backgroundImage: `url(data:image/jpeg;base64,${advert.image})`,
+                    backgroundRepeat: "no-repeat", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
+                    <ActionButtons advertid={advert.advertid}/>
+                    <Link href="advert" params={{ ad: advert.advertid }}>
+                        <div className="overlay"></div>
+                    </Link>
+                </div>
                 <Link href="advert" params={{ ad: advert.advertid }}>
                     <a>
-                        <img src={`data:image/jpeg;base64,${advert.image}`} />
                         <p className="title">{advert.title}</p>
                         <p className="price">{advert.priceincents / 100} &euro;</p>
                         <p>{/*advert.description*/}</p>
                     </a>
                 </Link>
                 <style jsx>{`
-                    div {
+                    .advert {
                         width: 100%;
                         height: 56vw;
                         margin: 20px 10px 0px 0px;
                     }
 
                     img {
-                        width: 99.2%;
+                        width: 100%;
                         height: 50vw;
                         object-fit: cover;
-                        border: 1px solid #272b2e;
+                        border-radius: 15px;
+                    }
+
+                    .advert-img-div {
+                        position: relative;
+                        width: 100%;
+                        height: 50vw;
+                        border-radius: 17px;
+                    }
+
+                    .advert-img-div:hover > .overlay {
+                        width: 100%;
+                        height: 100%;
+                        position: absolute;
+                        background-color: #000;
+                        opacity: 0.5;
+                        border-radius: 15px;
                     }
 
                     a {
@@ -49,10 +111,6 @@ export class AdvertsList extends React.Component {
                         color: #272b2e;
                         box-shadow: 0px 0px #9bbabf;
                         transition: 0.25s ease-in-out;
-                    }
-
-                    a:hover {
-                        box-shadow: 0px 0px 10px #9bbabf;
                     }
 
                     .title {
@@ -68,12 +126,12 @@ export class AdvertsList extends React.Component {
                     }
 
                     @media only screen and (min-width: 768px) {
-                        div {
+                        .advert {
                             width: 24%;
                             max-height: 214px;
                         }
 
-                        img {
+                        img, .advert-img-div {
                             max-height: 168px;
                         }
                     }

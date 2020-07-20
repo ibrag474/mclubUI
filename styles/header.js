@@ -4,13 +4,24 @@ const global = css.global `
     body {
         margin: 0;
         padding: 0;
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: "Roboto", Helvetica, sans-serif;
+    }
+
+    @font-face {
+        font-family: 'Roboto';
+        font-style: normal;
+        font-weight: 400;
+        src: url('../../../styles/fonts/Roboto-Regular.ttf');
     }
 
     .container {
         max-width: 1200px;
         width: 90%;
         margin: 0 auto;
+    }
+
+    button {
+        font-family: Roboto, sans-serif;
     }
 
     input[type=submit] {

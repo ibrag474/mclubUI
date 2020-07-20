@@ -68,7 +68,7 @@ export default class AdvertCategorySelect extends React.Component{
             </select>
             <style jsx>{`
                 select {
-                    margin: 1px 0px 10px 0px;
+                    margin: 1px 10px 0px 0px;
                     background: #e0eaeb;
                     padding: 10px;
                     border: none;

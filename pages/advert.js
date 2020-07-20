@@ -164,7 +164,7 @@ class Advert extends React.Component {
                 const mm = (uploadDate.getMonth() + 1) < 10 ? '0' + (uploadDate.getMonth() + 1) : uploadDate.getMonth() + 1
                 const dd = uploadDate.getDate() < 10 ? '0' + uploadDate.getDate() : uploadDate.getDate()
                 const hh = uploadDate.getHours()
-                const min = uploadDate.getMinutes()
+                const min = uploadDate.getMinutes() < 10 ? '0' + uploadDate.getMinutes() : uploadDate.getMinutes()
                 this.setState({
                     title: res.title,
                     description: res.description,

@@ -3,7 +3,7 @@ import React from 'react'
 function checkPswd(pswd, repswd) {
 	let data = {};
 	if (pswd.length < 8) {
-		data.text = 'Slaptažodis per trumpas, ' + (8 - pswd.length) + ' liko simbolių.';
+		data.text = 'Slaptažodis per trumpas, liko simbolių: ' + (8 - pswd.length);
 		data.color = 'red';
 	} else if (repswd.length == 0){
 		data.text = 'Tinkamas slaptažodis.';
