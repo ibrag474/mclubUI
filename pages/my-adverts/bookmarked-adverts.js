@@ -28,7 +28,7 @@ class BookmarkedAdActionBtns extends React.Component {
 
     render() {
         return <div style={{display: "none"}}>
-            <div>
+            <div style={{position: "absolute"}}>
                 <DeleteIcon onClick={this.handleDeleteClick}/>
             </div>
         </div>

@@ -9,7 +9,7 @@ export default class CloseSvgIcon extends React.Component {
     }
 
     render() {
-        return <svg style={{width: "50px", position: "absolute", zIndex: "1", margin: "10px 15px"}} onClick={this.click} version="1.1" viewBox="0 0 135.47 135.47" xmlns="http://www.w3.org/2000/svg">
+        return <svg style={{width: "50px", position: "relative", zIndex: "1", margin: "10px 15px"}} onClick={this.click} version="1.1" viewBox="0 0 135.47 135.47" xmlns="http://www.w3.org/2000/svg">
         <g transform="translate(0 -161.53)">
         <circle cx="67.728" cy="229.36" r="67.601" fill="#415f63" strokeWidth=".17034"/>
         </g>

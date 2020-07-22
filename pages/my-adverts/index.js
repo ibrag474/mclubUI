@@ -3,7 +3,46 @@ import { AdvertsList } from '../../components/adverts/advertsList'
 import { getMyAdverts, deleteAdvert } from '../../api/advertsAPI'
 import { Link } from '../../routes'
 import { HeaderForPages } from '../../components/header/header'
+import EditIcon from '../../styles/icons/editIcon'
+import DeleteIcon from '../../styles/icons/closeIconInCircle'
 import Footer from '../../components/footer/footerComponent'
+/*
+ <button style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</button>
+<div className="ad-action-btn-div">
+                    <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
+                    <button>Redaguoti</button>
+                </Link>
+                </div>
+*/
+
+class StandartActionButtons extends React.Component {
+    constructor(props) {
+        super(props)
+        this.handleDeleteClick = this.handleDeleteClick.bind(this)
+        this.state = {advertid: this.props.advertid}
+    }
+
+    componentDidUpdate() {
+        if (this.props.advertid != this.state.advertid) {
+            this.setState({advertid: this.props.advertid})
+        }
+    }
+
+    handleDeleteClick() {
+        this.props.onAdvertDelete(this.state.advertid)
+    }
+
+    render() {
+        return <div style={{display: "none"}}>
+            <div style={{position: "absolute"}}>
+                <Link href="my-adverts/edit" params={{ id: this.state.advertid }}>
+                    <a><EditIcon onClick={() => {}}/></a>
+                </Link>
+                <DeleteIcon onClick={this.handleDeleteClick}/>
+            </div>
+        </div>
+    }
+}
 
 class MyAdvertsList extends AdvertsList {
     constructor(props) {
@@ -12,110 +51,86 @@ class MyAdvertsList extends AdvertsList {
 
     render() {
         return this.state.adverts.map(advert => {
-            return <div key={advert.advertid} className="advert" style={{ float: "left" }}>
+            return <div className="advert" key={advert.advertid} style={{ float: "left" }}>
+                <div className="advert-img-div" style={{backgroundImage: `url(data:image/jpeg;base64,${advert.image})`,
+                    backgroundRepeat: "no-repeat", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
+                    <StandartActionButtons advertid={advert.advertid} onAdvertDelete={this.props.onAdvertDelete}/>
+                    <Link href="advert" params={{ ad: advert.advertid }}>
+                        <div className="overlay"></div>
+                    </Link>
+                </div>
                 <Link href="advert" params={{ ad: advert.advertid }}>
-                    <a className="advertLink">
-                        <img src={`data:image/jpeg;base64,${advert.image}`} />
-                        <p className="title">{advert.title}</p>
-                        <p className="price">{advert.priceincents / 100}&euro;</p>
+                    <a>
+                        <p className="title">{advert.title.substring(0, 23)}{advert.title.length > 22 ? '...' : ''}</p>
+                        <p className="price">{advert.priceincents / 100} &euro;</p>
+                        <p>{/*advert.description*/}</p>
                     </a>
                 </Link>
-                <div className="ad-action-btn-div">
-                    <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
-                    <button>Redaguoti</button>
-                </Link>
-                <button style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</button>
-                </div>
                 <style jsx>{`
-                            .advert {
-                                width: 100%;
-                                height: 67vw;
-                                max-height: 465px;
-                                margin: 20px 10px 10px 0px;
-                            }
-        
-                            img {
-                                width: 99.2%;
-                                height: 50vw;
-                                object-fit: cover;
-                                border: 1px solid #272b2e;
-                            }
-                            
-                            .advert:hover {
-                                box-shadow: 0px 0px 10px #9bbabf;
-                            }
-                            
-                            .advertLink {
-                                width: 100%;
-                                display: block;
-                                text-decoration: none;
-                                color: #272b2e;
-                            }
-                            
-                            a {
-                                float: left;
-                                margin: 0px;
-                                padding: 0px;
-                            }
-        
-                            .title {
-                                float: left;
-                                margin: 5px 0px 0px 0px;
-                                font-size: 22px; 
-                            }
-        
-                            .price {
-                                float: right;
-                                margin: 5px 0px 0px 0px;
-                                font-size: 22px; 
-                            }
+                    .advert {
+                        width: 100%;
+                        height: 56vw;
+                        margin: 20px 10px 10px 0px;
+                    }
 
-                            .ad-action-btn-div {
-                                float: left;
-                                width: 100%;
-                                margin-top: 10px;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                            }
+                    .advert-img-div {
+                        position: relative;
+                        width: 100%;
+                        height: 50vw;
+                        border-radius: 17px;
+                        margin-bottom: 5px;
+                    }
 
-                            button {
-                                background: #9bbabf;
-                                padding: 5px 15px 5px 15px;
-                                color: #272b2e;
-                                border-radius: 15px;
-                                border: none;
-                                font-size: 14px;
-                                cursor: pointer;
-                            }
+                    .advert-img-div:hover > .overlay {
+                        width: 100%;
+                        height: 100%;
+                        position: absolute;
+                        background-color: #000;
+                        opacity: 0.5;
+                        border-radius: 15px;
+                    }
 
-                            @media only screen and (min-width: 768px) {
-                                .advert {
-                                    width: 24%;
-                                    max-height: 250px;
-                                    min-width: 240px;
-                                }
+                    a {
+                        position: relative;
+                        width: 100%;
+                        text-decoration: none;
+                        color: #272b2e;
+                    }
 
-                                .ad-action-btn-div {
-                                    margin-top: 0px;
-                                }
-        
-                                img {
-                                    max-height: 168px;
-                                }
+                    .title {
+                        float: left;
+                        margin-top: 5px;
+                        font-size: 22px; 
+                    }
 
-                                .title {
-                                    width: 60%;
-                                    overflow: hidden;
-                                }
+                    .price {
+                        float: right;
+                        margin-top: 5px;
+                        font-size: 22px; 
+                    }
 
-                                a {
-                                    float: left;
-                                    margin-top: 0px;
-                                }
-                            }
-        
-                        `}</style>
+                    p {
+                        margin: 0px;
+                    }
+
+                    @media only screen and (min-width: 768px) {
+                        .advert {
+                            width: 24%;
+                            max-height: 224px;
+                            min-width: 240px;
+                        }
+
+                        img, .advert-img-div {
+                            max-height: 168px;
+                        }
+
+                        .title {
+                            width: 60%;
+                            overflow: hidden;
+                        }
+                    }
+
+                `}</style>
             </div>
         })
     }
@@ -149,8 +164,7 @@ class MyAdverts extends React.Component {
         })
     }
 
-    handleDelete(e, advertid) {
-        e.preventDefault()
+    handleDelete(advertid) {
         deleteAdvert(advertid, res => {
             const noDeletedElement = this.state.adverts.filter(advert => advert.advertid !== advertid);
             this.setState({ adverts: noDeletedElement })
