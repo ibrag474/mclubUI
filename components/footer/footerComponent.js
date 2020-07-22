@@ -16,7 +16,7 @@ class Footer extends React.Component {
                     <div className="col-2">
                         <ul>
                             <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
-                            <li><Link href="search"><a title="Mano skelbimai">Detali paieška</a></Link></li>
+                            <li><Link href="search"><a title="Detali paieška">Detali paieška</a></Link></li>
                             <li><Link href="#"><a>Privatumo politika</a></Link></li>
                             <li><Link href="#"><a>Naudojimosi taisyklės</a></Link></li>
                         </ul>

@@ -21,6 +21,7 @@ export default class Menu extends React.Component {
         this.showMenu = this.showMenu.bind(this)
         this.initFBSdk = this.initFBSdk.bind(this)
         this.handleLogout = this.handleLogout.bind(this)
+        this.handleLinkClick = this.handleLinkClick.bind(this)
     }
 
     componentDidMount() {
@@ -29,6 +30,27 @@ export default class Menu extends React.Component {
         this.updateWindowDimensions()
         window.addEventListener('resize', this.updateWindowDimensions)
         this.initFBSdk()
+    }
+
+    componentDidUpdate() {
+        if (this.state.showMenu == true) {
+            //active links
+            let activePage
+            try {
+                activePage = window.sessionStorage.getItem("activePage")
+            } catch (e) {
+                activePage = null
+            }
+
+            let links = document.getElementsByTagName("a")
+            for (let i = 0; i < links.length; i++) {
+                if (links[i].title === activePage) {
+                    links[i].style.borderBottom = "5px solid #FF4352"
+                    window.sessionStorage.removeItem("activePage")
+                    break
+                }
+            }
+        }
     }
 
     componentWillUnmount() {
@@ -69,6 +91,10 @@ export default class Menu extends React.Component {
         Router.pushRoute('home')
     }
 
+    handleLinkClick(e) {
+        window.sessionStorage.setItem('activePage', e.currentTarget.innerText)
+    }
+
     initFBSdk() {
         window.fbAsyncInit = function () {
             FB.init({
@@ -89,13 +115,13 @@ export default class Menu extends React.Component {
         return (
             <div>
                 {this.state.showMenuBtn ? <button className="mob-nav-btn" onClick={this.showMenu}>Meniu</button> : ""}
-                <Link href="/"><a className="logo" title="Pagrindinis">Cravitus</a></Link>
+                <Link href="/"><a className="logo" title="Cravitus">Cravitus</a></Link>
                 {this.state.showMenu ? (
                     this.state.loggedIn ?
                         <ul>
-                            <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
-                            <li><Link href="my-adverts"><a title="Mano skelbimai">Mano skelbimai</a></Link></li>
-                            <li><Link href="my-adverts/add"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                            <li><Link href="/"><a onClick={this.handleLinkClick} title="Pagrindinis">Pagrindinis</a></Link></li>
+                            <li><Link href="my-adverts"><a onClick={this.handleLinkClick} title="Mano skelbimai">Mano skelbimai</a></Link></li>
+                            <li><Link href="my-adverts/add"><a onClick={this.handleLinkClick} className="addJob-action-btn">Įkelti darbą</a></Link></li>
                             <li>
                             <div className="dropdown">
                                     <ProfileSvgIcon />
@@ -110,10 +136,10 @@ export default class Menu extends React.Component {
                             <li><LogoutSvgIcon onClick={this.handleLogout} /></li>
                         </ul> :
                         <ul>
-                            <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
-                            <li><Link href="login"><a title="Prisijungti">Prisijungti</a></Link></li>
-                            <li><Link href="register"><a title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
-                            <li><Link href="login"><a className="addJob-action-btn">Įkelti darbą</a></Link></li>
+                            <li><Link href="/"><a onClick={this.handleLinkClick} title="Pagrindinis">Pagrindinis</a></Link></li>
+                            <li><Link href="login"><a onClick={this.handleLinkClick} title="Prisijungti">Prisijungti</a></Link></li>
+                            <li><Link href="register"><a onClick={this.handleLinkClick} title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
+                            <li><Link href="login"><a onClick={this.handleLinkClick} className="addJob-action-btn">Įkelti darbą</a></Link></li>
                         </ul>
                 ) : ""}
                 <style jsx>{global}</style>
@@ -185,7 +211,7 @@ export default class Menu extends React.Component {
                     
                     a {
                         display: block;
-                        padding: 8px 20px 0px 0px;
+                        padding: 10px 10px 5px 10px; 
                         text-decoration: none;
                         color: #272b2e
                     }
@@ -199,6 +225,7 @@ export default class Menu extends React.Component {
                         float: left;
                         background: #9bbabf;
                         padding: 10px 30px 10px 30px;
+                        margin-left: 10px;
                         text-decoration: none;
                         color: #272b2e;
                         border-radius: 15px;
