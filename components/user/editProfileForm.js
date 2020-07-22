@@ -14,6 +14,12 @@ export class EditProfileForm extends React.Component {
         }
     }
 
+    componentDidUpdate() {
+        if (this.props.profile != this.state.profile) {
+            this.setState({profile: this.props.profile})
+        }
+    }
+
     handleNameChange(e) {
         let profile = this.state.profile
         profile.name = e.currentTarget.value
