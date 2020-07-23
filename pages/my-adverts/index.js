@@ -4,16 +4,8 @@ import { getMyAdverts, deleteAdvert } from '../../api/advertsAPI'
 import { Link } from '../../routes'
 import { HeaderForPages } from '../../components/header/header'
 import EditIcon from '../../styles/icons/editIcon'
-import DeleteIcon from '../../styles/icons/closeIconInCircle'
+import DeleteIcon from '../../styles/icons/deleteAdvertIcon'
 import Footer from '../../components/footer/footerComponent'
-/*
- <button style={{ marginLeft: '10px' }} onClick={e => { this.props.onAdvertDelete(e, advert.advertid) }}>Ištrinti</button>
-<div className="ad-action-btn-div">
-                    <Link href="my-adverts/edit" params={{ id: advert.advertid }}>
-                    <button>Redaguoti</button>
-                </Link>
-                </div>
-*/
 
 class StandartActionButtons extends React.Component {
     constructor(props) {

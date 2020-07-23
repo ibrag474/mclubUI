@@ -35,7 +35,7 @@ class ImagePreviewList extends React.Component {
     render() {
         return <div style={{float: "left", width: "100%", height: "38vw",
             maxHeight: "768px", backgroundImage: `url(data:image/jpeg;base64,${this.state.images[0]})`,
-            backgroundRepeat: "no-repeat", backgroundSize: "cover", cursor: "pointer"}}>
+            backgroundRepeat: "no-repeat", backgroundSize: "cover", borderRadius: "15px", cursor: "pointer"}}>
             <div onClick={() => {this.handleImageClick(0)}} className="mainImgPreview"></div>
             <div className="smallImgDiv" style={{width: `${(this.state.images.length - 1 ) * 13}%`}}>
                 {this.state.images.map((img, index) => {
@@ -220,6 +220,7 @@ class Advert extends React.Component {
                             background: #9bbabf;
                             width: 100%;
                             height: 50px;
+                            border-radius: 15px 15px 0px 0px;
                         }
 
                         .advert-status-bar > p {
@@ -251,13 +252,13 @@ class Advert extends React.Component {
                             border: 1px solid #000;
                             margin-bottom: 20px;
                             padding-bottom: 10px;
+                            border-radius: 15px;
                         }
 
                         .title {
                             float: left;
                             margin: 0px;
                             font-size: 23px;
-                            width: 80%;
                             word-break: break-all;
                         }
 
@@ -274,9 +275,8 @@ class Advert extends React.Component {
 
                         .price {
                             float: right;
-                            margin-top: 0px;
                             font-size: 32px; 
-                            margin-bottom: 0px;
+                            margin: 0px 10px 0px 0px;
                         }
 
                         .publisher > p.name {
