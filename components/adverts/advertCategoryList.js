@@ -45,7 +45,7 @@ export default class AdvertCategoryList extends React.Component {
     render() {
         return <div style={{float: "left", width:"100%", marginTop: "25px"}}>
             {this.state.categories.map(cat => {
-                return <Link href="search" params={{ category: cat.id }}>
+                return <Link href="search" key={cat.id} params={{ category: cat.id }}>
                     <a>
                         <div className="categoryBtn">
                             <div className="iconDiv">

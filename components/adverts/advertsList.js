@@ -3,7 +3,7 @@ import { Link } from '../../routes'
 import BookmarkIcon from '../../styles/icons/bookmarkIcon'
 import {bookmarkAdvert} from '../../api/userAPI'
 
-class ActionButtons extends React.Component {
+class StandartActionButtons extends React.Component {
     constructor(props) {
         super(props)
         this.handleBookmarkClick = this.handleBookmarkClick.bind(this)
@@ -61,7 +61,7 @@ export class AdvertsList extends React.Component {
             return <div className="advert" key={advert.advertid} style={{ float: "left" }}>
                 <div className="advert-img-div" style={{backgroundImage: `url(data:image/jpeg;base64,${advert.image})`,
                     backgroundRepeat: "no-repeat", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
-                    <ActionButtons advertid={advert.advertid}/>
+                    <StandartActionButtons advertid={advert.advertid}/>
                     <Link href="advert" params={{ ad: advert.advertid }}>
                         <div className="overlay"></div>
                     </Link>

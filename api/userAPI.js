@@ -7,6 +7,16 @@ export function getMyProfile(callback) {
       })
 }
 
+export function getBookmarkedAdverts(callback) {
+  API.get('/adverts/bookmarked')
+  .then(res => {
+    callback(false, res.data.adverts)
+  })
+  .catch(err => {
+    callback(true, err.response.data.error)
+  })
+}
+
 export function bookmarkAdvert(advertid, callback) {
   API.post('/user/ad_bookmark', {
     advertid: advertid
@@ -44,12 +54,15 @@ export function deleteProfile(callback) {
 
 export function removeAdvertbookmark(advertid, callback) {
   API.delete('/user/ad_bookmark', {
-    advertid: advertid
+    data: {
+      advertid: advertid
+    }
   })
   .then(res => {
     callback(false, res.data.success)
   })
-  .catch(err => {
-    callback(true, err.response.data.error)
+  .catch(error => {
+    console.log(error)
+    callback(true, error.response.data.error)
   })
 }
