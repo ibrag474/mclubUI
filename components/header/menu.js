@@ -45,7 +45,7 @@ export default class Menu extends React.Component {
             let links = document.getElementsByTagName("a")
             for (let i = 0; i < links.length; i++) {
                 if (links[i].title === activePage) {
-                    links[i].style.borderBottom = "5px solid #FF4352"
+                    links[i].style.borderBottom = "2px solid #FF4352"
                     links[i].style.color = "#FF4352"
                     window.sessionStorage.removeItem("activePage")
                     break

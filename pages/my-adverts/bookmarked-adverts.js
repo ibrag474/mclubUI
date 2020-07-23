@@ -3,7 +3,7 @@ import Footer from '../../components/footer/footerComponent'
 import { Link } from '../../routes'
 import {getBookmarkedAdverts, removeAdvertbookmark} from '../../api/userAPI'
 import { AdvertsList } from '../../components/adverts/advertsList'
-import DeleteIcon from '../../styles/icons/closeIconInCircle'
+import DeleteIcon from '../../styles/icons/deleteAdvertIcon'
 
 class BookmarkedAdActionBtns extends React.Component {
     constructor(props) {

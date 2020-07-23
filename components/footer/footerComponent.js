@@ -11,18 +11,19 @@ class Footer extends React.Component {
             <div className="container">
                 <div className="grid-container">
                     <div className="col-1">
-                        <p>&copy; {new Date().getFullYear()} Cravitus.lt. Visos teisės saugomos.</p>
+                        <p>&copy; {new Date().getFullYear()} Cravitus.lt.{<br/>} Visos teisės saugomos.</p>
                     </div>
                     <div className="col-2">
                         <ul>
                             <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
                             <li><Link href="search"><a title="Detali paieška">Detali paieška</a></Link></li>
-                            <li><Link href="#"><a>Privatumo politika</a></Link></li>
-                            <li><Link href="#"><a>Naudojimosi taisyklės</a></Link></li>
                         </ul>
                     </div>
                     <div className="col-3">
-                          
+                          <ul>
+                            <li><Link href="#"><a>Privatumo politika</a></Link></li>
+                            <li><Link href="#"><a>Naudojimosi taisyklės</a></Link></li>
+                          </ul>
                     </div>
                 </div>
             </div>
@@ -63,8 +64,8 @@ class Footer extends React.Component {
 
                 [class*="col-"] {
                     width: 100%;
-                    margin-bottom: 20px;
-                    padding-bottom 30px;
+                    margin-bottom: 40px;
+                    padding-bottom 0px;
                     float: left;
                 }
                 
@@ -74,15 +75,15 @@ class Footer extends React.Component {
                     }
 
                     .col-1 {
-                        width: 32%;
+                        width: 30%;
                     }
 
                     .col-2 {
-                        width: 32%;
+                        width: 20%;
                     }
 
                     .col-3 {
-                        width: 32%;
+                        width: 20%;
                     }
                     
                     li {
