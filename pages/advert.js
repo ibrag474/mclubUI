@@ -228,7 +228,8 @@ class Advert extends React.Component {
 
                         .advert-desc-wrapper {
                             float: left;
-                            padding: 20px 5px 0px 5px;
+                            width: 94%;
+                            padding: 20px;
                         }
 
                         .advert-desc-wrapper > div {
@@ -272,7 +273,7 @@ class Advert extends React.Component {
                         }
 
                         .price {
-                            float: left;
+                            float: right;
                             margin-top: 0px;
                             font-size: 32px; 
                             margin-bottom: 0px;
@@ -322,19 +323,20 @@ class Advert extends React.Component {
                             }
 
                             .advert-desc-wrapper {
-                                padding: 30px 40px 40px 40px;
+                                width: 100%;
+                                margin: 10px 10px;
                                 overflow: hidden;
                             }
 
                             .title {
                                 font-size: 32px;
+                                width: auto;
                             }
 
                             .price {
                                 float: right;
-                                margin-top: 0px;
                                 font-size: 32px; 
-                                margin-bottom: 0px;
+                                margin-right: 60px;
                             }
                         }
 
