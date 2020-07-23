@@ -2,7 +2,7 @@ import React from 'react'
 import { getMyProfile } from '../../api/userAPI'
 import { EditProfileForm } from '../../components/user/editProfileForm'
 
-export default class editProfileTab extends React.Component {
+export default class EditProfileTab extends React.Component {
     constructor() {
         super()
         this.updateDetails = this.updateDetails.bind(this)
@@ -22,7 +22,7 @@ export default class editProfileTab extends React.Component {
     }
 
     render() {
-        return <div style={{float: "left"}}>
+        return <div style={{float: "left", width: "100%"}}>
             <EditProfileForm profile={this.state.profile} onProfileUpdate={this.updateDetails} />
         </div>
     }
