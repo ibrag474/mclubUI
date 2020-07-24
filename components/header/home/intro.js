@@ -27,7 +27,10 @@ export default class Intro extends React.Component {
                         <HeaderMin title="Pagrindinis" />
                         <div className="intro-content-container">
                             <div className="callToActionDiv">
-                                <h1>Rankų darbo produktai tiems, kurie nori ne tik daikto, bet ir į jį įdėtos meilės – apsižvalgyk ir rask sau tinkamą rankdarbį!</h1>
+                                <h1 className="introText">
+                                    Rankų darbo produktai tiems,{<br/>} kurie nori ne tik daikto, bet ir į jį įdėtos{<br/>}
+                                    meilės – apsižvalgyk ir rask sau tinkamą rankdarbį!
+                                </h1>
                             </div>
                             <div className="callToSearchDiv">
                                 <form onSubmit={this.handleSearchSubmit}>
@@ -50,6 +53,10 @@ export default class Intro extends React.Component {
                 <style jsx>{global}</style>
                 <style jsx>{intro}</style>
                 <style jsx>{`
+                    .introText {
+                        font-size: min(1.7vw, 23px);
+                    }
+
                     a {
                         color: #272b2e;
                         float: right;

@@ -59,27 +59,46 @@ export default class AdvertForm extends React.Component {
         return (
             <div>
                 <form onSubmit={this.handleOnSubmit}>
-                    <input name="title" type="text" placeholder="Antraštė" onChange={ this.handleTitleChange} required /><br/>
-                    <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" onChange={this.handleDescriptionChange} required />
-                    <input name="city" type="text" placeholder="Miestas" onChange={this.handleCityChange} required />
-                    <input name="priceincents" type="text" placeholder="Kaina" onChange={this.handlePriceChange} required />
+                    <div className="field">
+                        <label>Antraštė</label>
+                        <input name="title" type="text" placeholder="Antraštė" onChange={ this.handleTitleChange} required /><br/>
+                    </div>
+                    <div className="field">
+                        <label>Aprašymas</label>
+                        <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" onChange={this.handleDescriptionChange} required />
+                    </div>
+                    <div className="field">
+                        <label>Miestas</label>
+                        <input name="city" type="text" placeholder="Miestas" onChange={this.handleCityChange} required /> 
+                    </div>
+                    <div className="field">
+                        <label>Kaina</label>
+                        <input name="priceincents" type="text" placeholder="Kaina" onChange={this.handlePriceChange} required />  
+                    </div>
                     <AdvertCategorySelect handleCategory={this.handleCategory}/><br/>
                     <AdvertAddImgForm onImagesUpload={this.props.onImagesUpload}/>
                     <input type="submit" value="Paskelbti"/>
                 </form>
                 <style jsx>
                     {`
-                        form {
-                            padding-right: 20px;
+                        .field {
+                            width: 100%;
                         }
-
-                        input[type=text] {
+    
+                        .field > label {
+                            float: left;
+                            width: 37%;
+                        }
+    
+                        .field > input {
+                            width: 95%;
+                            float: left;
                             padding: 10px;
-                            margin-bottom: 10px;
+                            margin: 5px 0px 10px 0px;
                             border: none;
                             border-radius: 15px;
                             background: #e0eaeb;
-                            width: 100%;
+                            font-size: 12px;
                         }
 
                         input[type=submit] {
@@ -87,13 +106,28 @@ export default class AdvertForm extends React.Component {
                             float: left;
                         }
 
-                        textarea {
+                        .field > textarea {
                             border: none;
                             border-radius: 15px;
                             background: #e0eaeb;
                             padding: 10px;
                             margin-bottom: 10px;
-                            width: 100%;
+                            width: 95%;
+                            font-size: 12px;
+                        }
+
+                        @media only screen and (min-width: 768px) {
+                            .field > input{
+                                width: 60%;
+                            }
+
+                            .field > textarea {
+                                width: 60%;
+                            }
+    
+                            .field > label {
+                                margin-top: 14px;
+                            }
                         }
                     `}
                 </style>

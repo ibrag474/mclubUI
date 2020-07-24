@@ -24,6 +24,10 @@ const global = css.global `
         font-family: Roboto, sans-serif;
     }
 
+    input, textarea {
+        font-family: "Roboto",Helvetica,sans-serif;
+    }
+
     input[type=submit] {
         float: left;
         background: #9bbabf;
