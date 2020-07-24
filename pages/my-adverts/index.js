@@ -11,7 +11,7 @@ class StandartActionButtons extends React.Component {
     constructor(props) {
         super(props)
         this.handleDeleteClick = this.handleDeleteClick.bind(this)
-        this.state = {advertid: this.props.advertid}
+        this.state = {advertid: this.props.advertid, deleteClicks: 0}
     }
 
     componentDidUpdate() {
@@ -21,7 +21,16 @@ class StandartActionButtons extends React.Component {
     }
 
     handleDeleteClick() {
-        this.props.onAdvertDelete(this.state.advertid)
+        this.setState({deleteClicks: this.state.deleteClicks + 1})
+        if ((this.state.deleteClicks + 1) > 1) {
+            this.props.onAdvertDelete(this.state.advertid)
+            this.setState({deleteClicks: 0})
+        } else {
+            setTimeout(() => { 
+                if (this.state.deleteClicks != 0)
+                    this.setState({deleteClicks: 0}) 
+            }, 5000)
+        } 
     }
 
     render() {
@@ -31,6 +40,8 @@ class StandartActionButtons extends React.Component {
                     <a><EditIcon onClick={() => {}}/></a>
                 </Link>
                 <DeleteIcon onClick={this.handleDeleteClick}/>
+                {this.state.deleteClicks > 0 ? <p style={{position: "absolute", zIndex: "1",
+                marginLeft: "10px", fontSize: "24px", color: "#fff"}}>Paspauskite dar kartą</p> : ''}
             </div>
         </div>
     }

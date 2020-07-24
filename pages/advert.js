@@ -209,12 +209,27 @@ class Advert extends React.Component {
                             </div>
                         </div>
                         <div className="col-2 publisher">
+                            <div className="profilePicture">
+                                <img src="/defaultProfilePic.jpg" alt="Profilio nuotrauka"/>
+                            </div>
                             <p className="name">{this.state.publisher}</p>
                             <p className="city">Miestas: {this.state.city}</p>
                             <a className="call-btn" href={`tel:${this.state.phoneNumber}`}>{this.state.phoneNumber}</a>
                         </div>
                     </div>
                     <style jsx>{`
+                        .profilePicture {
+                            width: 100px;
+                            margin: 25px auto 17px;
+                        }
+        
+                        .profilePicture > img {
+                            width: 100px;
+                            height: 95px;
+                            border-radius: 50%;
+                            margin-bottom: 0px;
+                        }
+
                         .advert-status-bar {
                             float: left;
                             background: #9bbabf;
@@ -281,7 +296,7 @@ class Advert extends React.Component {
 
                         .publisher > p.name {
                             text-align: center;
-                            margin-bottom: 0px;
+                            margin: 0px;
                             font-size: 26px;
                         }
 
