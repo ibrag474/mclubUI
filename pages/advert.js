@@ -175,7 +175,10 @@ class Advert extends React.Component {
                     images: res.images,
                     publisher: res.name,
                     phoneNumber: res.phone,
-                    city: res.city
+                    city: res.city,
+                    with_postbox_price: res.with_postbox_price,
+                    with_courier_price: res.with_courier_price,
+                    with_post_price: res.with_post_price
                 })
             })
         }
@@ -196,7 +199,12 @@ class Advert extends React.Component {
                     <div className="grid-container">
                         <div className="col-1">
                             <div className="advert-status-bar">
-                                <p>Įkelta: {this.state.uploadDate}</p>
+                                <p>
+                                    Įkelta: {this.state.uploadDate}
+                                    {" "}Siuntimas: į paštomatą – {this.state.with_postbox_price != null ? `${this.state.with_postbox_price / 100} €` : 'ne'}
+                                    , kurjeriu – {this.state.with_courier_price != null ? `${this.state.with_courier_price / 100} €` : 'ne'}
+                                    , paštu – {this.state.with_post_price != null ? `${this.state.with_post_price / 100} €` : 'ne'}
+                                </p>
                             </div>
                             <div className="advert-desc-wrapper">
                                 <div>

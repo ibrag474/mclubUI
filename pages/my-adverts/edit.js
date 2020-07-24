@@ -43,6 +43,18 @@ class EditAdvertForm extends AdvertForm {
                         <label>Kaina</label>
                         <input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents / 100} onChange={this.handlePriceChange} required />  
                     </div>
+                    <div className="field">
+                        <label>Siuntimas į paštomatą</label>
+                        <input name="with_postbox_price" type="text" placeholder="Siuntimo paštomatą kaina(nebūtina)" defaultValue={this.state.with_postbox_price / 100} onChange={this.handlePostboxPriceChange} />  
+                    </div>
+                    <div className="field">
+                        <label>Siuntimas kurjeriu</label>
+                        <input name="with_courier_price" type="text" placeholder="Siuntimo kurjeriu kaina(nebūtina)" defaultValue={this.state.with_courier_price / 100} onChange={this.handleCourierPriceChange} />  
+                    </div>
+                    <div className="field">
+                        <label>Siuntimas paštu</label>
+                        <input name="with_courier_price" type="text" placeholder="Siuntimo paštu kaina(nebūtina)" defaultValue={this.state.with_post_price / 100} onChange={this.handlePostPriceChange} />  
+                    </div>
                     <input type="submit" value="Paskelbti"/>
                 </form>
                 <div style={{marginTop: "20px"}}>
