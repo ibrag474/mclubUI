@@ -175,7 +175,10 @@ class Advert extends React.Component {
                     images: res.images,
                     publisher: res.name,
                     phoneNumber: res.phone,
-                    city: res.city
+                    city: res.city,
+                    with_postbox_price: res.with_postbox_price,
+                    with_courier_price: res.with_courier_price,
+                    with_post_price: res.with_post_price
                 })
             })
         }
@@ -196,7 +199,12 @@ class Advert extends React.Component {
                     <div className="grid-container">
                         <div className="col-1">
                             <div className="advert-status-bar">
-                                <p>Įkelta: {this.state.uploadDate}</p>
+                                <p>
+                                    Įkelta: {this.state.uploadDate}
+                                    {" "}Siuntimas: į paštomatą – {this.state.with_postbox_price != null ? `${this.state.with_postbox_price / 100} €` : 'ne'}
+                                    , kurjeriu – {this.state.with_courier_price != null ? `${this.state.with_courier_price / 100} €` : 'ne'}
+                                    , paštu – {this.state.with_post_price != null ? `${this.state.with_post_price / 100} €` : 'ne'}
+                                </p>
                             </div>
                             <div className="advert-desc-wrapper">
                                 <div>
@@ -209,12 +217,27 @@ class Advert extends React.Component {
                             </div>
                         </div>
                         <div className="col-2 publisher">
+                            <div className="profilePicture">
+                                <img src="/defaultProfilePic.jpg" alt="Profilio nuotrauka"/>
+                            </div>
                             <p className="name">{this.state.publisher}</p>
                             <p className="city">Miestas: {this.state.city}</p>
                             <a className="call-btn" href={`tel:${this.state.phoneNumber}`}>{this.state.phoneNumber}</a>
                         </div>
                     </div>
                     <style jsx>{`
+                        .profilePicture {
+                            width: 100px;
+                            margin: 25px auto 17px;
+                        }
+        
+                        .profilePicture > img {
+                            width: 100px;
+                            height: 95px;
+                            border-radius: 50%;
+                            margin-bottom: 0px;
+                        }
+
                         .advert-status-bar {
                             float: left;
                             background: #9bbabf;
@@ -281,7 +304,7 @@ class Advert extends React.Component {
 
                         .publisher > p.name {
                             text-align: center;
-                            margin-bottom: 0px;
+                            margin: 0px;
                             font-size: 26px;
                         }
 

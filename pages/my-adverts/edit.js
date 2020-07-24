@@ -27,11 +27,35 @@ class EditAdvertForm extends AdvertForm {
         return (
             <div>
                 <form onSubmit={this.handleOnSubmit}>
-                    <input name="title" type="text" placeholder="Antraštė" defaultValue={this.state.title} onChange={ this.handleTitleChange} required /><br/>
-                    <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" defaultValue={this.state.description} onChange={this.handleDescriptionChange} required />
-                    <br/><input name="city" type="text" placeholder="Miestas" defaultValue={this.state.city} onChange={this.handleCityChange} required />
-                    <br/><input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents / 100} onChange={this.handlePriceChange} required />
-                    <br/><input type="submit" value="Paskelbti"/>
+                    <div className="field">
+                        <label>Antraštė</label>
+                        <input name="title" type="text" placeholder="Antraštė" defaultValue={this.state.title} onChange={ this.handleTitleChange} required /><br/>
+                    </div>
+                    <div className="field">
+                        <label>Aprašymas</label>
+                        <textarea rows="5" cols="50" name="description" type="text" placeholder="Aprašymas" defaultValue={this.state.description} onChange={this.handleDescriptionChange} required />
+                    </div>
+                    <div className="field">
+                        <label>Miestas</label>
+                        <input name="city" type="text" placeholder="Miestas" defaultValue={this.state.city} onChange={this.handleCityChange} required /> 
+                    </div>
+                    <div className="field">
+                        <label>Kaina</label>
+                        <input name="priceincents" type="text" placeholder="Kaina" defaultValue={this.state.priceincents / 100} onChange={this.handlePriceChange} required />  
+                    </div>
+                    <div className="field">
+                        <label>Siuntimas į paštomatą</label>
+                        <input name="with_postbox_price" type="text" placeholder="Siuntimo paštomatą kaina(nebūtina)" defaultValue={this.state.with_postbox_price / 100} onChange={this.handlePostboxPriceChange} />  
+                    </div>
+                    <div className="field">
+                        <label>Siuntimas kurjeriu</label>
+                        <input name="with_courier_price" type="text" placeholder="Siuntimo kurjeriu kaina(nebūtina)" defaultValue={this.state.with_courier_price / 100} onChange={this.handleCourierPriceChange} />  
+                    </div>
+                    <div className="field">
+                        <label>Siuntimas paštu</label>
+                        <input name="with_courier_price" type="text" placeholder="Siuntimo paštu kaina(nebūtina)" defaultValue={this.state.with_post_price / 100} onChange={this.handlePostPriceChange} />  
+                    </div>
+                    <input type="submit" value="Paskelbti"/>
                 </form>
                 <div style={{marginTop: "20px"}}>
                 {
@@ -46,13 +70,24 @@ class EditAdvertForm extends AdvertForm {
                             overflow: auto;
                         }
 
-                        input[type=text] {
+                        .field {
+                            width: 100%;
+                        }
+    
+                        .field > label {
+                            float: left;
+                            width: 37%;
+                        }
+    
+                        .field > input {
+                            width: 100%;
+                            float: left;
                             padding: 10px;
-                            margin-bottom: 10px;
+                            margin: 5px 0px 10px 0px;
                             border: none;
                             border-radius: 15px;
                             background: #e0eaeb;
-                            width: 100%;
+                            font-size: 12px;
                         }
 
                         input[type=submit] {
@@ -60,13 +95,28 @@ class EditAdvertForm extends AdvertForm {
                             float: left;
                         }
 
-                        textarea {
+                        .field > textarea {
                             border: none;
                             border-radius: 15px;
                             background: #e0eaeb;
                             padding: 10px;
                             margin-bottom: 10px;
                             width: 100%;
+                            font-size: 12px;
+                        }
+
+                        @media only screen and (min-width: 768px) {
+                            .field > input{
+                                width: 60%;
+                            }
+
+                            .field > textarea {
+                                width: 60%;
+                            }
+    
+                            .field > label {
+                                margin-top: 14px;
+                            }
                         }
                     `}
                 </style>
