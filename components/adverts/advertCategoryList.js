@@ -69,6 +69,10 @@ export default class AdvertCategoryList extends React.Component {
                     background: #dfe1d5;
                 }
 
+                .categoryBtn:hover {
+                    background: #9BBABF;
+                } 
+
                 .iconDiv {
                     float: left;
                     padding: 15px;

@@ -40,7 +40,7 @@ class BookmarkedAdvertList extends AdvertsList {
         return this.state.adverts.map(advert => {
             return <div className="advert" key={advert.advertid} style={{ float: "left" }}>
                 <div className="advert-img-div" style={{backgroundImage: `url(data:image/jpeg;base64,${advert.image})`,
-                    backgroundRepeat: "no-repeat", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
+                    backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover"}} onMouseOver={this.handleAdvertHover} onMouseOut={this.handleMouseOutOfAdvert}>
                     <BookmarkedAdActionBtns advertid={advert.advertid} onClick={this.props.onDeleteBookmark} />
                     <Link href="advert" params={{ ad: advert.advertid }}>
                         <div className="overlay"></div>

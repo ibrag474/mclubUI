@@ -9,14 +9,20 @@ export default class ClothesCategorySvgIcon extends React.Component {
 	}
 
 	render() {
-		return <svg  xmlns="http://www.w3.org/2000/svg" width="90px" viewBox="0 0 1024 1024">
-            <style>{`.cls-1{fill:#415f63;}.cls-2{fill:none;stroke:#000;stroke-miterlimit:10;stroke-width:7px;}`}</style>
-            <circle className="cls-1" cx="512" cy="512" r="512"/>
-            <polyline className="cls-2" points="330.6 352.38 330.6 461.64 330.6 831.25 718.11 831.25 718.11 352.38"/>
-            <path className="cls-2" d="M333.18,269.16" transform="translate(-141.1)"/>
-            <path className="cls-2" d="M471.7,438.4Q414,409.15,356.43,379.76l105-161,101-25.92C597,197,631.46,201,666.06,205.17c33.66-4.14,67.32-8.14,101-12.29L868,218.8l105,161q-56.91,29.06-113.81,58" transform="translate(-141.1)"/>
-            <path className="cls-2" d="M768.51,193.15c-11.35,8.68-48.35,34.73-102.45,34.87-54.9.13-92.44-26.59-103.66-35.27" transform="translate(-141.1)"/>
-            <polyline className="cls-2" points="648.38 359.86 648.38 415.16 603.37 415.16 603.37 359.86"/>
-        </svg>
+		return <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+		viewBox="0 0 1024 1024" style={{enableBackground:"new 0 0 1024 1024", width: "90px"}} space="preserve">
+			<style jsx>{`
+				.st0{fill:none;stroke:#000000;stroke-width:7;stroke-miterlimit:10;}
+				.st1{fill:#9BBABF;stroke:#000000;stroke-width:7;stroke-miterlimit:10;}
+			`}</style>
+			<path className="st0" d="M192.1,269.2"/>
+			<g>
+				<path className="st1" d="M330.6,438.4c-38.5-19.5-76.9-39-115.3-58.6l105-161l101-25.9c34.6,4.2,69,8.2,103.6,12.3
+					c33.7-4.1,67.3-8.1,101-12.3l100.9,25.9l105,161c-37.9,19.4-75.9,38.7-113.8,58"/>
+				<polyline className="st1" points="330.6,352.4 330.6,461.6 330.6,831.3 718.1,831.3 718.1,352.4 	"/>
+				<path className="st0" d="M627.4,193.2c-11.3,8.7-48.3,34.7-102.5,34.9c-54.9,0.1-92.4-26.6-103.7-35.3"/>
+				<polyline className="st0" points="648.4,359.9 648.4,415.2 603.4,415.2 603.4,359.9 	"/>
+			</g>
+   		</svg>
 	}
 }

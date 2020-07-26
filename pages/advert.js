@@ -35,7 +35,7 @@ class ImagePreviewList extends React.Component {
     render() {
         return <div style={{float: "left", width: "100%", height: "38vw",
             maxHeight: "768px", backgroundImage: `url(data:image/jpeg;base64,${this.state.images[0]})`,
-            backgroundRepeat: "no-repeat", backgroundSize: "cover", borderRadius: "15px", cursor: "pointer"}}>
+            backgroundRepeat: "no-repeat", backgroundSize: "cover", backgroundPosition: "center", borderRadius: "15px", cursor: "pointer"}}>
             <div onClick={() => {this.handleImageClick(0)}} className="mainImgPreview"></div>
             <div className="smallImgDiv" style={{width: `${(this.state.images.length - 1 ) * 13}%`}}>
                 {this.state.images.map((img, index) => {
