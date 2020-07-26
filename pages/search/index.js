@@ -29,7 +29,6 @@ class Search extends React.Component {
     }
 
     handleFormSubmit(filters) {
-        console.log('sdgsfd')
         filters.cursor = 0
         searchAdverts(filters, res => {
             this.setState({ adverts: res, filters: filters, showLoadMoreBtn: res.length > 0 ? true : false })

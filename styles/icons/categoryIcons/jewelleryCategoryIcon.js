@@ -9,18 +9,25 @@ export default class JewelleryCategorySvgIcon extends React.Component {
 	}
 
 	render() {
-		return <svg xmlns="http://www.w3.org/2000/svg" width="90px" viewBox="0 0 1024 1024">
-            <style>{`.cls-1{fill:#415f63;}.cls-2{fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:11px;}`}</style>
-            <circle className="cls-1" cx="512" cy="512" r="512"/>
-            <polyline className="cls-2" points="810.41 534.04 702.08 386.84 511.33 832.85 506.92 828.44 214.52 536.04 810.41 536.04 513.6 832.85 310.17 386.84 513.6 386.84 696.87 386.84 310.17 386.84 214.52 531.1"/>
-            <path className="cls-2" d="M438.17,386.84" transform="translate(-128)"/>
-            <polygon className="cls-2" points="513.6 386.84 378.29 536.04 638.23 536.04 513.6 386.84"/>
-            <line className="cls-2" x1="511.06" y1="191.01" x2="512.27" y2="300.41"/>
-            <path className="cls-2" d="M485.18,312" transform="translate(-128)"/>
-            <line className="cls-2" x1="304.82" y1="218.26" x2="347.17" y2="322.99"/>
-            <line className="cls-2" x1="130.91" y1="312.04" x2="227.08" y2="393.65"/>
-            <line className="cls-2" x1="718.38" y1="218.26" x2="676.03" y2="322.99"/>
-            <line className="cls-2" x1="893.09" y1="312.04" x2="796.92" y2="393.65"/>
+		return <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+        viewBox="0 0 1024 1024" style={{enableBackground: "new 0 0 1024 1024", width: "90px"}} space="preserve">
+            <style jsx>{`
+                .st0{fill:#9BBABF;stroke:#000000;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;}
+                .st1{fill:none;stroke:#000000;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;}
+            `}</style>
+            <polygon className="st0" points="511.3,832.8 810.4,536 702.1,386.8 310.2,386.8 212.5,534.2 "/>
+            <path className="st1" d="M310.2,386.8"/>
+            <g>
+                <polyline className="st1" points="810.4,534 702.1,386.8 511.3,832.8 506.9,828.4 214.5,536 810.4,536 513.6,832.8 310.2,386.8 
+                    513.6,386.8 696.9,386.8 310.2,386.8 214.5,531.1 	"/>
+                <polygon className="st1" points="513.6,386.8 378.3,536 638.2,536 	"/>
+            </g>
+            <line className="st1" x1="511.1" y1="191" x2="512.3" y2="300.4"/>
+            <path className="st1" d="M357.2,312"/>
+            <line className="st1" x1="304.8" y1="218.3" x2="347.2" y2="323"/>
+            <line className="st1" x1="130.9" y1="312" x2="227.1" y2="393.7"/>
+            <line className="st1" x1="718.4" y1="218.3" x2="676" y2="323"/>
+            <line className="st1" x1="893.1" y1="312" x2="796.9" y2="393.7"/>
         </svg>
 	}
 }

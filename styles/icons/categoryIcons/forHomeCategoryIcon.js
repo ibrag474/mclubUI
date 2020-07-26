@@ -9,12 +9,17 @@ export default class ForHomeCategorySvgIcon extends React.Component {
     }
 
     render() {
-        return <svg xmlns="http://www.w3.org/2000/svg" width="90px" viewBox="0 0 1024 1024">
-            <style jsx>{`.cls-1{fill:#415f63;}.cls-2{fill:none;stroke:#000;stroke-linecap:round;stroke-miterlimit:10;stroke-width:13px;}`}</style>
-            <circle className="cls-1" cx="512" cy="512" r="512"/>
-            <path className="cls-2" d="M349,487.42,629.38,207a17,17,0,0,1,24.18.14l273,279.31" transform="translate(-125.8)"/>
-            <path className="cls-2" d="M896.14,459.37V804.93a17,17,0,0,1-17,17H396.43a17,17,0,0,1-17-17V459.37" transform="translate(-125.8)"/>
-            <path className="cls-2" d="M737.85,822V625.81a17,17,0,0,0-17-17H555.65a17,17,0,0,0-17,17V822" transform="translate(-125.8)"/>
+        return <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+        viewBox="0 0 1024 1024" style={{enableBackground: "new 0 0 1024 1024", width: "90px"}} space="preserve">
+            <style jsx>{`
+                .st0{fill:#9BBABF;stroke:#000000;stroke-width:13;stroke-linecap:round;stroke-miterlimit:10;}
+                .st1{fill:none;stroke:#000000;stroke-width:13;stroke-linecap:round;stroke-miterlimit:10;}
+            `}</style>
+            <g>
+                <path className="st0" d="M223.2,487.4L503.6,207c6.6-6.6,17.4-6.6,24,0c0,0,0.1,0.1,0.1,0.1l273,279.3"/>
+                <path className="st0" d="M770.3,459.4v345.6c0,9.4-7.6,17-17,17H270.6c-9.4,0-17-7.6-17-17V459.4"/>
+            </g>
+            <path className="st1" d="M612,822V625.8c0-9.4-7.6-17-17-17l0,0H429.9c-9.4,0-17,7.6-17,17l0,0V822"/>
         </svg>
     }
 }

@@ -64,7 +64,6 @@ export default class AdvertCategorySelect extends React.Component {
         const matchedSubCats = findSubCategories(this.state.allSubCategories, catId)
         this.setState({ category: catId, matchedSubCategories: matchedSubCats })
         this.props.handleCategory(catId)
-        console.log(catId)
     }
 
     handleSubCategory(e) {
@@ -77,7 +76,7 @@ export default class AdvertCategorySelect extends React.Component {
             <div style={{ float: "left", width: "100%", marginTop: "20px"}}>
                 <label style={{float: "left", width: "100%", marginBottom: "10px"}}>Pasirinkite kategoriją</label>
                 {this.state.categories.map((cat, index) => {
-                    return <div key={index} style={{ background: this.state.category == cat.id ? '#9bbabf' : '' }}
+                    return <div key={index} style={{ background: this.state.category == cat.id ? '#9BBABF' : '' }}
                         onClick={() => { this.handleCategory(cat.id) }} className="categoryBtn">
                         <div className="iconDiv">
                             {icons[cat.id]}
@@ -139,6 +138,12 @@ export default class AdvertCategorySelect extends React.Component {
 }
 
 export class AdvertCatSelectDetailedSearch extends AdvertCategorySelect {
+    handleCategory(e) {
+        const matchedSubCats = findSubCategories(this.state.allSubCategories, e.currentTarget.value)
+        this.setState({ category: e.currentTarget.value, matchedSubCategories: matchedSubCats })
+        this.props.handleCategory(e.currentTarget.value)
+    }
+
     render() {
         return <div>
             <select className="leftCatSelectorDiv" name="category" value={this.state.category} onChange={this.handleCategory}>
