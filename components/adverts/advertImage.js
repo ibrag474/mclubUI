@@ -46,6 +46,7 @@ export class AdvertAddImgForm extends React.Component {
         return (
             <div>
                 <input type="file" multiple onChange={this.handleFileSelection}/>
+                <p style={{margin: "10px 0px 0px 0px"}}>(Galima pažymėti iš karto iki 8 nuotraukų.)</p>
             </div>
         )
     }
@@ -84,10 +85,14 @@ export class ManageImages extends React.Component {
 
     uploadImages(images) {
         if (images.length > 0) {
-            addAdditionalAdvertImage(this.state.advertid, images, (res) => {
-                let newImagesList = this.state.images
-                newImagesList = newImagesList.concat(images)
-                this.setState({images: newImagesList})
+            addAdditionalAdvertImage(this.state.advertid, images, (err, res) => {
+                if (!err) {
+                    let newImagesList = this.state.images
+                    newImagesList = newImagesList.concat(images)
+                    this.setState({images: newImagesList})
+                } else {
+                    alert(res)
+                }
             })
         }
     }

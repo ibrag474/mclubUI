@@ -243,7 +243,7 @@ class Advert extends React.Component {
                             background: #9bbabf;
                             width: 100%;
                             height: 50px;
-                            border-radius: 15px 15px 0px 0px;
+                            border-radius: 13px 13px 0px 0px;
                         }
 
                         .advert-status-bar > p {
@@ -346,7 +346,7 @@ class Advert extends React.Component {
                             }
 
                             .advert-desc-wrapper {
-                                width: 100%;
+                                width: 96%;
                                 margin: 10px 10px;
                                 overflow: hidden;
                             }
@@ -359,7 +359,7 @@ class Advert extends React.Component {
                             .price {
                                 float: right;
                                 font-size: 32px; 
-                                margin-right: 60px;
+                                margin-right: 30px;
                             }
                         }
 

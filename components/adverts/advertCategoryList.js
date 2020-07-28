@@ -57,8 +57,6 @@ export default class AdvertCategoryList extends React.Component {
                 </Link>
             })}
 
-            
-
             <style jsx>{`
                 .categoryBtn {
                     float: left;
