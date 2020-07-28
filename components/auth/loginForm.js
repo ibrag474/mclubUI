@@ -18,6 +18,10 @@ export default class LoginForm extends React.Component {
         this.state = {email: "", password: "", uiMsg: "", resendActivationUrlBtn: false}
     }
 
+    componentDidMount() {
+        //this.setState({show})
+    }
+
     handleEmailChange(e) {
         this.setState({email: e.currentTarget.value})
     }
@@ -109,7 +113,7 @@ export default class LoginForm extends React.Component {
                 <FacebookLogin
                     appId={process.env.FBAppKey}
                     fields="name,email"
-                    autoload={false}
+                    autoload={true}
                     callback={this.handleFBResponse}
                     render={renderProps => (
                         <button className="facebook-login-btn" onClick={renderProps.onClick}>Prisijunkite su Facebook</button>

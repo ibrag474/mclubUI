@@ -25,11 +25,14 @@ export default class Menu extends React.Component {
     }
 
     componentDidMount() {
-        if (this.token.getToken()) this.setState({ loggedIn: true })
-        else this.setState({ loggedIn: false })
+        if (this.token.getToken()) {
+            this.setState({ loggedIn: true })
+            this.initFBSdk()
+        } else {
+            this.setState({ loggedIn: false })
+        }
         this.updateWindowDimensions()
         window.addEventListener('resize', this.updateWindowDimensions)
-        this.initFBSdk()
     }
 
     componentDidUpdate() {
