@@ -39,7 +39,7 @@ export function register(credentials, callback) {
         callback(res.data.success)
     })
     .catch(function (error) {
-        alert(error.response.data.error.message)
+        alert(error.response.data.error.message + " " + error.response.data.error.exception)
     })
 }
 

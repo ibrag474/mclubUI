@@ -86,7 +86,10 @@ export function addAdditionalAdvertImage(advertid, images, callback) {
     }
   })
     .then(res => {
-      callback(res.data.success)
+      callback(false, res.data.success)
+    })
+    .catch(err => {
+      callback(true, err.response.data.error.message)
     })
 }
 
