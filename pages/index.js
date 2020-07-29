@@ -56,13 +56,14 @@ export default class Home extends React.Component {
             .linkToQuestionnaire {
               margin-top: 10px;
               background: #e6a39e;
-              padding: 20px;
               width: 100%;
               float: left;
               border-radius: 15px;
             }
 
             .linkToQuestionnaire > a {
+              display: inline-block;
+              margin: 20px;
               color: #333;
             }
         `}</style>
