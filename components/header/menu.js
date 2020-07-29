@@ -142,7 +142,6 @@ export default class Menu extends React.Component {
                         <ul>
                             <li><Link href="/"><a onClick={this.handleLinkClick} title="Pagrindinis">Pagrindinis</a></Link></li>
                             <li><Link href="login"><a onClick={this.handleLinkClick} title="Prisijungti">Prisijungti</a></Link></li>
-                            <li><Link href="register"><a onClick={this.handleLinkClick} title="Sukurti paskyrą">Sukurti paskyrą</a></Link></li>
                             <li><Link href="login"><a onClick={this.handleLinkClick} className="addJob-action-btn">Įkelti darbą</a></Link></li>
                         </ul>
                 ) : ""}

@@ -4,6 +4,7 @@ import Intro from '../components/header/home/intro'
 import { AdvertsList } from '../components/adverts/advertsList'
 import AdvertCategoryList from '../components/adverts/advertCategoryList'
 import Footer from '../components/footer/footerComponent'
+import Link from 'next/link'
 
 export default class Home extends React.Component {
   constructor() {
@@ -22,6 +23,11 @@ export default class Home extends React.Component {
       <div>
         <Intro />
         <div className="container">
+          <div className="linkToQuestionnaire">
+            <a target="_blank" href="https://docs.google.com/forms/d/1MtwZEBVW7rqKD23lVtYLQbgreXqFPK4YqZ0GSOnVuFc/viewform?fbclid=IwAR2NOvWwp7TFu8QyAlt2r4SUQybmWqBNJHD4tA3cQp6yZ8Bzp7lMPfA_CCY&edit_requested=true">
+              Pranešti apie nesklandumą arba pasiūlyt pakeitimus
+            </a>
+          </div>
           <div>
             <h1 className="sectionHeader">Naujausi skelbimai</h1>
             <AdvertsList adverts={this.state.adverts} />
@@ -45,6 +51,19 @@ export default class Home extends React.Component {
               font-style: italic;
               font-size: 25px; 
               color: #c2c2c2;
+            }
+
+            .linkToQuestionnaire {
+              margin-top: 10px;
+              background: #e6a39e;
+              padding: 20px;
+              width: 100%;
+              float: left;
+              border-radius: 15px;
+            }
+
+            .linkToQuestionnaire > a {
+              color: #333;
             }
         `}</style>
       </div>
