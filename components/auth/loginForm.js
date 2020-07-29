@@ -104,9 +104,12 @@ export default class LoginForm extends React.Component {
                     <input name="email" type="email" placeholder="El. paštas" onChange={this.handleEmailChange} required/><br/>
                     <input name="password" type="password" placeholder="Slaptažodis" onChange={this.handlePasswordChange} required/><br/>
                     <input type="submit" value="Prisijungti"/>
-                    <div>
-                        <Link href="forgot_password">
+                    <Link href="forgot_password">
                             <a>Pamiršau slaptažodį</a>
+                    </Link>
+                    <div className="underLoginDiv">
+                        <Link href="register">
+                            <a onClick={this.handleLinkClick} title="Sukurti paskyrą">Registruotis su el. paštu</a>
                         </Link>
                     </div>
                 </form>
@@ -115,8 +118,9 @@ export default class LoginForm extends React.Component {
                     fields="name,email"
                     autoload={true}
                     callback={this.handleFBResponse}
+                    disableMobileRedirect={true}
                     render={renderProps => (
-                        <button className="facebook-login-btn" onClick={renderProps.onClick}>Prisijunkite su Facebook</button>
+                        <button className="facebook-login-btn" onClick={renderProps.onClick}>Prisijungti su Facebook</button>
                     )}/>
             <style jsx>{`
                 .facebook-login-btn {
@@ -125,11 +129,21 @@ export default class LoginForm extends React.Component {
                     width: 100%;
                     border: none;
                     padding: 10px 0px 10px 0px;
-                    margin-top: 30px;
+                    margin-top: 12px;
                     border-radius: 15px;
                     font-size: 14px;
                     cursor: pointer;
                     font-weight: bold;
+                }
+
+                .underLoginDiv {
+                    float: left;
+                    width: 100%;
+                    margin-top: 10px;
+                }
+
+                .underLoginDiv > a {
+                    font-size: 14px;
                 }
 
                 .loginFormWrapper {
@@ -161,9 +175,9 @@ export default class LoginForm extends React.Component {
                     font-size: 14px;
                 }
 
-                .loginFormWrapper > form > div {
+                .loginFormWrapper > form > a {
                     float: left;
-                    margin: 12px 0px 0px 10px;
+                    margin: 10px 0px 0px 10px;
                     font-size: 14px;
                 }
                 
