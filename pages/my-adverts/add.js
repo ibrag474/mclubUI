@@ -26,7 +26,7 @@ class AddAdvert extends React.Component {
                         this.setState({uiMsg: res.message})
                     }
             } else {
-                    this.setState({uiMsg: res.message})
+                    this.setState({uiMsg: res.message + " " + res.exception})
             }
         })
     }

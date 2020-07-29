@@ -20,7 +20,7 @@ export default class AdvertForm extends React.Component {
             description: "",
             priceincents: 0, 
             city: "",
-            category: 1,
+            category: 0,
             images: []}
     }
 
@@ -77,7 +77,6 @@ export default class AdvertForm extends React.Component {
 
     handleOnSubmit(e) {
         e.preventDefault()
-        console.log(e.currentTarget.with_post_price)
         this.props.onFormSubmit(this.state);
     }
 

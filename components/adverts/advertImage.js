@@ -2,23 +2,91 @@ import React from 'react'
 import { deleteAdvertImage } from '../../api/advertsAPI'
 import { addAdditionalAdvertImage } from '../../api/advertsAPI'
 import { reorderAdvertImages } from '../../api/advertsAPI'
+import ArrowLeftIcon from '../../styles/icons/arrowLeftIcon'
+import ArrowRightIcon from '../../styles/icons/arrowRightIcon'
+import CloseIcon from '../../styles/icons/closeIcon'
 
 // add advert
+class ManageImagesBeforeUpload extends React.Component {
+    constructor(props) {
+        super(props)
+    }
+
+    render() {
+        return <div className="imgManagerWrapper">
+            {
+                this.props.files.map((image, index) => {
+                    return <div className="imgWrapper" style={{backgroundImage: `url(data:image/jpeg;base64,${image})`}}>
+                        <div className="btnWrapper">
+                            <a><ArrowLeftIcon onClick={ () =>{ this.props.onImgReorder(1, index)} } style={{width: "20px"}}/></a>
+                            <a><ArrowRightIcon onClick={ () =>{ this.props.onImgReorder(0, index)} } style={{width: "20px"}}/></a>
+                            <a><CloseIcon onClick={ () =>{this.props.onImgDelete(index)} } style={{width: "20px"}}/></a>
+                        </div>
+                        
+                    </div>
+                })
+            }
+            <style jsx>{`
+                .imgManagerWrapper {
+                    float: left;
+                    width: 100%;
+                }
+
+                .imgWrapper {
+                    float: left;
+                    width: 98%;
+                    height: 40vw;
+                    margin: 0px 5px 40px 5px; 
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-position: center; 
+                    border-radius: 15px;
+                }
+
+                .btnWrapper {
+                    position: relative;
+                    top: 42vw;
+                    width: 140px;
+                    margin: 0 auto;
+                }
+
+                .btnWrapper > a {
+                    margin-right: 40px;
+                }
+
+                @media only screen and (min-width: 768px) {
+                    .imgWrapper {
+                        width: 200px;
+                        height: 112px;
+                        margin: 0;                  
+                    }
+
+                    .btnWrapper {
+                        top: 120px;
+                    }
+                }
+            `}</style>
+        </div>
+    }
+}
+
 export class AdvertAddImgForm extends React.Component {
     constructor(props) {
         super(props)
         this.handleFileSelection = this.handleFileSelection.bind(this)
+        this.handleImgReorder = this.handleImgReorder.bind(this)
+        this.handleImageDelete = this.handleImageDelete.bind(this)
         this.state = { files: [], expectedQuantity: 0 }
     }
 
     handleFileSelection(e) {
-        const upload = e.currentTarget.files
+        let upload = e.currentTarget.files
         let invalid = false
         Array.from(upload).forEach(file => {
             if (file.type !== "image/jpeg") invalid = true
         })
         if (!invalid) {
-            this.setState({expectedQuantity: upload.length})
+            this.setState({expectedQuantity: this.state.files.length + upload.length})
             for (let i = 0; i < upload.length; i++) {
                 const reader = new FileReader
                 reader.readAsDataURL(upload[i])
@@ -34,17 +102,37 @@ export class AdvertAddImgForm extends React.Component {
         }
     }
 
+    handleImgReorder(direction, imgIndex) {
+        let files = this.state.files, tmp
+        if (direction == 1 && imgIndex > 0) {
+            tmp = files[imgIndex]
+            files[imgIndex] = files[imgIndex - 1]
+            files[imgIndex - 1] = tmp
+            this.setState({files: files})
+        } else if (direction == 0 && imgIndex < (this.state.files.length - 1)) {
+            tmp = files[imgIndex]
+            files[imgIndex] = files[imgIndex + 1]
+            files[imgIndex + 1] = tmp
+            this.setState({files: files})
+        }
+    }
+
+    handleImageDelete(imgIndex) {
+        const newFileList = this.state.files.filter((file, index) => index != imgIndex)
+        this.setState({files: newFileList, expectedQuantity: this.state.expectedQuantity - 1})
+    }
+
     componentDidUpdate() {
-        if (this.state.expectedQuantity == this.state.files.length
-            && this.state.files.length > 0) {
+        if (this.state.expectedQuantity == this.state.files.length) {
             this.props.onImagesUpload(this.state.files)
-            this.setState({files: [], expectedQuantity: 0})
         }
     }
 
     render() {
         return (
-            <div>
+            <div style={{float: "left", width: "100%", marginTop: "20px"}}>
+                <label style={{float: "left", width: "100%", marginBottom: "10px"}}>Įkelkite nuotraukas:</label>
+                <ManageImagesBeforeUpload files={this.state.files} onImgReorder={this.handleImgReorder} onImgDelete={this.handleImageDelete} />
                 <input type="file" multiple onChange={this.handleFileSelection}/>
                 <p style={{margin: "10px 0px 0px 0px"}}>(Galima pažymėti iš karto iki 8 nuotraukų.)</p>
             </div>
