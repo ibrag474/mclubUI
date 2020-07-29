@@ -2,7 +2,7 @@ export default class ArrowRightSvgIcon extends React.Component {
     constructor(props) {
         super(props)
         this.click = this.click.bind(this)
-        this.state = {style: {position: "fixed", zIndex: 3, fill: "#fff", top: "47%", left: 20, width: "40px", cursor: "pointer"}}
+        this.state = {style: {position: "fixed", zIndex: 3, fill: "#fff", top: "47%", right: 20, width: "40px", cursor: "pointer"}}
     }
 
     componentDidMount() {

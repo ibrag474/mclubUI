@@ -57,8 +57,7 @@ class ManageImagesBeforeUpload extends React.Component {
                 @media only screen and (min-width: 768px) {
                     .imgWrapper {
                         width: 200px;
-                        height: 112px;
-                        margin: 0;                  
+                        height: 112px;                  
                     }
 
                     .btnWrapper {
