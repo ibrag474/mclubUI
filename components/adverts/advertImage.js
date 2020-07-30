@@ -45,7 +45,7 @@ class ManageImagesBeforeUpload extends React.Component {
 
                 .btnWrapper {
                     position: relative;
-                    top: 42vw;
+                    top: 41.5vw;
                     width: 140px;
                     margin: 0 auto;
                 }
@@ -56,12 +56,13 @@ class ManageImagesBeforeUpload extends React.Component {
 
                 @media only screen and (min-width: 768px) {
                     .imgWrapper {
-                        width: 200px;
-                        height: 112px;                  
+                        width: 24%;
+                        height: 160px;
+                        min-width: 220px;               
                     }
 
                     .btnWrapper {
-                        top: 120px;
+                        top: 170px;
                     }
                 }
             `}</style>

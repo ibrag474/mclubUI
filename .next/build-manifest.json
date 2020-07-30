@@ -28,7 +28,7 @@
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
-    "/my-adverts": [
+    "/my-adverts/add": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]
