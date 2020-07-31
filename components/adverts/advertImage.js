@@ -18,8 +18,8 @@ class ManageImagesBeforeUpload extends React.Component {
                 this.props.files.map((image, index) => {
                     return <div className="imgWrapper" style={{backgroundImage: `url(data:image/jpeg;base64,${image})`}}>
                         <div className="btnWrapper">
-                            <a><ArrowLeftIcon onClick={ () =>{ this.props.onImgReorder(1, index)} } style={{width: "20px"}}/></a>
-                            <a><ArrowRightIcon onClick={ () =>{ this.props.onImgReorder(0, index)} } style={{width: "20px"}}/></a>
+                            <a><ArrowLeftIcon onClick={ () =>{ this.props.onImgReorder(1, index)} } style={{width: "20px", marginRight: "40px"}}/></a>
+                            <a><ArrowRightIcon onClick={ () =>{ this.props.onImgReorder(0, index)} } style={{width: "20px", marginRight: "40px"}}/></a>
                             <a><CloseIcon onClick={ () =>{this.props.onImgDelete(index)} } style={{width: "20px"}}/></a>
                         </div>
                         
@@ -38,8 +38,7 @@ class ManageImagesBeforeUpload extends React.Component {
                     height: 40vw;
                     margin: 0px 5px 40px 5px; 
                     background-repeat: no-repeat;
-                    background-size: cover;
-                    background-position: center; 
+                    background-size: cover; 
                     border-radius: 15px;
                 }
 
@@ -48,10 +47,6 @@ class ManageImagesBeforeUpload extends React.Component {
                     top: 41.5vw;
                     width: 140px;
                     margin: 0 auto;
-                }
-
-                .btnWrapper > a {
-                    margin-right: 40px;
                 }
 
                 @media only screen and (min-width: 768px) {

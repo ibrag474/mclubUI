@@ -35,14 +35,12 @@ class ImagePreviewList extends React.Component {
     render() {
         return <div style={{float: "left", width: "100%", height: "38vw",
             maxHeight: "768px", backgroundImage: `url(data:image/jpeg;base64,${this.state.images[0]})`,
-            backgroundRepeat: "no-repeat", backgroundSize: "cover", backgroundPosition: "center", borderRadius: "15px", cursor: "pointer"}}>
+            backgroundRepeat: "no-repeat", backgroundSize: "cover", borderRadius: "15px", cursor: "pointer"}}>
             <div onClick={() => {this.handleImageClick(0)}} className="mainImgPreview"></div>
-            <div className="smallImgDiv" style={{width: `${(this.state.images.length - 1 ) * 13}%`}}>
+            <div className="smallImgDiv" style={{width: `${((this.state.images.length > 4 ? 4 : this.state.images.length) - 1 ) * 17}%`}}>
                 {this.state.images.map((img, index) => {
-                    if (index < 5) {
-                        if (index > 0) {
-                            return <img key={index} onClick={() => {this.handleImageClick(index)}} src={`data:image/jpeg;base64,${img}`} />
-                        }
+                    if (index > 0 && index < 5) {
+                        return <img key={index} onClick={() => {this.handleImageClick(index)}} src={`data:image/jpeg;base64,${img}`} />
                     }
                 })}
             </div>
@@ -54,7 +52,7 @@ class ImagePreviewList extends React.Component {
                 
                     img {
                         width: 10vw;
-                        max-width: 170px;
+                        max-width: 150px;
                         height: 5vw;
                         max-height: 86px;
                         object-fit: cover;

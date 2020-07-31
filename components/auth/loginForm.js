@@ -163,6 +163,7 @@ export default class LoginForm extends React.Component {
                     border: none;
                     border-radius: 15px;
                     background: #e0eaeb;
+                    outline: none;
                 }
             
                 .loginFormWrapper > form > input[type=submit] {
@@ -173,6 +174,7 @@ export default class LoginForm extends React.Component {
                     border-radius: 15px;
                     border: none;
                     font-size: 14px;
+                    outline: none;
                 }
 
                 .loginFormWrapper > form > a {
