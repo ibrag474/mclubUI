@@ -86,6 +86,7 @@ class Register extends React.Component {
                     border: none;
                     border-radius: 15px;
                     background: #e0eaeb;
+                    outline: none;
                 }
             
                 .callToLoginDiv > form > input[type=submit] {
@@ -96,6 +97,7 @@ class Register extends React.Component {
                     border-radius: 15px;
                     border: none;
                     font-size: 14px;
+                    outline: none;
                 }
             `}</style>
             </div>

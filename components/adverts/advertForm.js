@@ -136,6 +136,7 @@ export default class AdvertForm extends React.Component {
                             border-radius: 15px;
                             background: #e0eaeb;
                             font-size: 12px;
+                            outline: none;
                         }
 
                         input[type=submit] {
