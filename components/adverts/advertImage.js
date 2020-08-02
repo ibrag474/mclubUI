@@ -5,6 +5,7 @@ import { reorderAdvertImages } from '../../api/advertsAPI'
 import ArrowLeftIcon from '../../styles/icons/arrowLeftIcon'
 import ArrowRightIcon from '../../styles/icons/arrowRightIcon'
 import CloseIcon from '../../styles/icons/closeIcon'
+import AddIcon from '../../styles/icons/addIcon'
 
 // add advert
 class ManageImagesBeforeUpload extends React.Component {
@@ -22,10 +23,13 @@ class ManageImagesBeforeUpload extends React.Component {
                             <a><ArrowRightIcon onClick={ () =>{ this.props.onImgReorder(0, index)} } style={{width: "20px", marginRight: "40px"}}/></a>
                             <a><CloseIcon onClick={ () =>{this.props.onImgDelete(index)} } style={{width: "20px"}}/></a>
                         </div>
-                        
                     </div>
                 })
             }
+            <div className="fileInput imgWrapper">
+                <AddIcon onClick={() => {}}/>
+                <input type="file" multiple onChange={this.props.onImgUpload}/>
+            </div>
             <style jsx>{`
                 .imgManagerWrapper {
                     float: left;
@@ -47,6 +51,18 @@ class ManageImagesBeforeUpload extends React.Component {
                     top: 41.5vw;
                     width: 140px;
                     margin: 0 auto;
+                }
+
+                .fileInput {
+                    position: relative;
+                    background: #e0eaeb;
+                }
+
+                .fileInput > input {
+                    width: 100%;
+                    height: 100%;
+                    opacity: 0;
+                    z-index: 2;
                 }
 
                 @media only screen and (min-width: 768px) {
@@ -126,10 +142,8 @@ export class AdvertAddImgForm extends React.Component {
     render() {
         return (
             <div style={{float: "left", width: "100%", marginTop: "20px"}}>
-                <label style={{float: "left", width: "100%", marginBottom: "10px"}}>Įkelkite nuotraukas:</label>
-                <ManageImagesBeforeUpload files={this.state.files} onImgReorder={this.handleImgReorder} onImgDelete={this.handleImageDelete} />
-                <input type="file" multiple onChange={this.handleFileSelection}/>
-                <p style={{margin: "10px 0px 0px 0px"}}>(Galima pažymėti iš karto iki 8 nuotraukų.)</p>
+                <label style={{float: "left", width: "100%", marginBottom: "10px"}}>Įkelkite nuotraukas(iki JPEG/JPG 8 nuotraukų.):</label>
+                <ManageImagesBeforeUpload files={this.state.files} onImgUpload={this.handleFileSelection} onImgReorder={this.handleImgReorder} onImgDelete={this.handleImageDelete} />
             </div>
         )
     }
