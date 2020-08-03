@@ -135,6 +135,7 @@ export class AdvertAddImgForm extends React.Component {
 
     componentDidUpdate() {
         if (this.state.expectedQuantity == this.state.files.length) {
+            console.log("updated")
             this.props.onImagesUpload(this.state.files)
         }
     }
@@ -186,7 +187,7 @@ export class ManageImages extends React.Component {
                 if (!err) {
                     let newImagesList = this.state.images
                     newImagesList = newImagesList.concat(images)
-                    this.setState({images: newImagesList})
+                    this.setState({images: newImagesList, showAddImgForm: false})
                 } else {
                     alert(res)
                 }
@@ -222,49 +223,142 @@ export class ManageImages extends React.Component {
     }
 
     render() {
-        return [
-            this.state.showAddImgForm ? <AdvertAddAdditionalImgForm onImagesUpload={this.uploadImages}/> : <button onClick={this.handleImageUploadBtn}>Pridėti</button>,
-            this.state.images.map((image, index) => {
-                return (
-                    <div>
-                        <img width="200px" src={`data:image/jpeg;base64,${image}`}/>
-                        <button onClick={ () =>{this.handleImgReorder(1, index)} }>Pirmyn</button>
-                        <button onClick={ () =>{this.handleImgReorder(0, index)} }>Atgal</button>
-                        <button onClick={ () =>{this.handleImageDelete(index)} }>Ištrinti</button>
+        return <div style={{borderTop: "1px solid #e3e3e3", paddingTop: "10px" }}>
+            <div className="imgManagerWrapper">
+            {this.state.images.map((image, index) => {
+                return <div className="imgWrapper" style={{backgroundImage: `url(data:image/jpeg;base64,${image})`}}>
+                    <div className="btnWrapper">
+                        <a><ArrowLeftIcon onClick={ () =>{ this.handleImgReorder(1, index)} } style={{width: "20px", marginRight: "40px"}}/></a>
+                        <a><ArrowRightIcon onClick={ () =>{ this.handleImgReorder(0, index)} } style={{width: "20px", marginRight: "40px"}}/></a>
+                        <a><CloseIcon onClick={ () =>{this.handleImageDelete(index)} } style={{width: "20px"}}/></a>
                     </div>
-                )
-            })
-        ]
+                </div>
+            })}
+            <AdvertAddAdditionalImgBtn onImagesUpload={this.uploadImages}/>
+            </div>
+            <style jsx>{`
+                .newImgAddBtn  {
+                    float: left;
+                    background: #9bbabf;
+                    padding: 5px 25px 5px 25px;
+                    color: #272b2e;
+                    border-radius: 15px;
+                    border: none;
+                    font-size: 14px;
+                    cursor: pointer;
+                }
+
+                .imgManagerWrapper {
+                    float: left;
+                    width: 100%;
+                }
+
+                .imgWrapper {
+                    float: left;
+                    width: 98%;
+                    height: 40vw;
+                    margin: 0px 5px 40px 5px; 
+                    background-repeat: no-repeat;
+                    background-size: cover; 
+                    border-radius: 15px;
+                }
+
+                .btnWrapper {
+                    position: relative;
+                    top: 41.5vw;
+                    width: 140px;
+                    margin: 0 auto;
+                }
+
+                @media only screen and (min-width: 768px) {
+                    .imgWrapper {
+                        width: 24%;
+                        height: 160px;
+                        min-width: 220px;               
+                    }
+
+                    .btnWrapper {
+                        top: 170px;
+                    }
+                }
+            `}</style>
+        </div>
     }
 }
 
-class AdvertAddAdditionalImgForm extends React.Component {
+class AdvertAddAdditionalImgBtn extends React.Component {
     constructor(props) {
         super(props)
-        this.saveImages = this.saveImages.bind(this)
-        this.handleImages = this.handleImages.bind(this)
-        this.state = {images: []}
+        this.handleFileSelection = this.handleFileSelection.bind(this)
+        this.state = {files: [], expectedQuantity: 0}
     }
 
-    handleImages(images) {
-        if (this.state.images != images) {
-            this.setState({images: images})
+    handleFileSelection(e) {
+        let upload = e.currentTarget.files
+        let invalid = false
+        Array.from(upload).forEach(file => {
+            if (file.type !== "image/jpeg") invalid = true
+        })
+        if (!invalid) {
+            this.setState({expectedQuantity: upload.length})
+            for (let i = 0; i < upload.length; i++) {
+                const reader = new FileReader
+                reader.readAsDataURL(upload[i])
+                const _this = this
+                reader.onload = function () {
+                    let files = _this.state.files
+                    files.push(reader.result.split(',')[1])
+                    _this.setState({files: files})
+                }
+            }
+        } else {
+            alert("Neteisingas failo formatas!")
         }
     }
 
-    saveImages() {
-        const images = this.state.images
-        this.setState({ images: [] })
-
-        this.props.onImagesUpload(images)
+    componentDidUpdate() {
+        if (this.state.files.length > 0 && this.state.files.length == this.state.expectedQuantity) {
+            const images = this.state.files
+            this.setState({ files: [] })
+            this.props.onImagesUpload(images)
+        }
     }
 
     render() {
-        return (
-            <div>
-                <AdvertAddImgForm onImagesUpload={this.handleImages}/>
-                <button onClick={this.saveImages}>Išsaugoti</button>
-            </div>
-        )
+        return <div className="fileInput imgWrapper">
+            <AddIcon onClick={() => {}}/>
+            <input type="file" multiple onChange={this.handleFileSelection}/>
+            <style jsx>{`
+                .imgWrapper {
+                    float: left;
+                    width: 98%;
+                    height: 40vw;
+                    margin: 0px 5px 40px 5px; 
+                    background-repeat: no-repeat;
+                    background-size: cover; 
+                    border-radius: 15px;
+                }
+
+                .fileInput {
+                    position: relative;
+                    background: #e0eaeb;
+                }
+
+                .fileInput > input {
+                    width: 100%;
+                    height: 100%;
+                    opacity: 0;
+                    z-index: 2;
+                }
+
+                @media only screen and (min-width: 768px) {
+                    .imgWrapper {
+                        width: 24%;
+                        height: 160px;
+                        min-width: 220px;               
+                    }
+                }
+            `}</style>
+        </div>
     }
 }

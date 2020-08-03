@@ -1,5 +1,5 @@
 import React from 'react'
-import {getAdvert, loadCategories} from '../../api/advertsAPI'
+import {getAdvert} from '../../api/advertsAPI'
 import { AdvertAddImgForm } from '../../components/adverts/advertImage'
 import AdvertCategorySelect from './advertCategorySelect'
 

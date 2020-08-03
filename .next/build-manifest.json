@@ -20,11 +20,23 @@
     "/_polyfills": [
       "static/runtime/polyfills.js"
     ],
+    "/advert": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
     "/my-adverts": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ],
+    "/my-adverts/add": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
     "/my-adverts/edit": [
+      "static/runtime/webpack.js",
+      "static/runtime/main.js"
+    ],
+    "/next/dist/pages/_error": [
       "static/runtime/webpack.js",
       "static/runtime/main.js"
     ]
