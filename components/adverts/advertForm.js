@@ -1,5 +1,6 @@
 import React from 'react'
-import {getAdvert, loadCategories} from '../../api/advertsAPI'
+import {getAdvert} from '../../api/advertsAPI'
+import {getMyProfile} from '../../api/userAPI'
 import { AdvertAddImgForm } from '../../components/adverts/advertImage'
 import AdvertCategorySelect from './advertCategorySelect'
 
@@ -21,10 +22,17 @@ export default class AdvertForm extends React.Component {
             priceincents: 0, 
             city: "",
             category: 0,
-            images: []}
+            images: []
+        }
     }
 
     componentDidMount() {
+        getMyProfile(res => {
+            if (res.phone == null || res.phone == "") {
+                window.scrollTo(0, 0)
+                this.setState({uiMsg: "Jus nepridėjote savo telefono numerio."})
+            }
+        })
         if (this.props.advertid != null) {
             getAdvert(this.props.advertid, res => {
                 this.setState({
@@ -77,12 +85,15 @@ export default class AdvertForm extends React.Component {
 
     handleOnSubmit(e) {
         e.preventDefault()
-        this.props.onFormSubmit(this.state);
+        let advert = this.state
+        delete advert.uiMsg
+        this.props.onFormSubmit(advert);
     }
 
     render() {
         return (
             <div>
+                {this.state.uiMsg != undefined ? <p style={{float: "left", width: "100%"}}>{this.state.uiMsg}</p> : ''}
                 <form onSubmit={this.handleOnSubmit}>
                     <div className="field">
                         <label>Antraštė</label>

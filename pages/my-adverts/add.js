@@ -40,7 +40,7 @@ class AddAdvert extends React.Component {
     render() {
         return (
             <div className="container">
-                <p style={{float: "left"}}>{this.state.uiMsg}</p>
+                {this.state.uiMsg.length > 0 ? <p style={{float: "left", width: "100%"}}>{this.state.uiMsg}</p> : ''}
                 <AdvertForm onFormSubmit={this.handleOnSubmit} onImagesUpload={this.handleImages}/>
             </div>
         )
