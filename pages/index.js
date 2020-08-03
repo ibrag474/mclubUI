@@ -25,7 +25,7 @@ export default class Home extends React.Component {
         <div className="container">
           <div className="linkToQuestionnaire">
             <a target="_blank" href="https://docs.google.com/forms/d/1MtwZEBVW7rqKD23lVtYLQbgreXqFPK4YqZ0GSOnVuFc/viewform?fbclid=IwAR2NOvWwp7TFu8QyAlt2r4SUQybmWqBNJHD4tA3cQp6yZ8Bzp7lMPfA_CCY&edit_requested=true">
-              Pranešti apie nesklandumą arba pasiūlyt pakeitimus
+              Pranešti apie nesklandumą arba pasiūlyti pakeitimus
             </a>
           </div>
           <div>

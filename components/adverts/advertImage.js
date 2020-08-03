@@ -135,7 +135,6 @@ export class AdvertAddImgForm extends React.Component {
 
     componentDidUpdate() {
         if (this.state.expectedQuantity == this.state.files.length) {
-            console.log("updated")
             this.props.onImagesUpload(this.state.files)
         }
     }
