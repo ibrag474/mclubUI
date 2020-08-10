@@ -45,10 +45,17 @@ export function editProfile(details, callback) {
   })
 }
 
-export function deleteProfile(callback) {
-  API.delete('/user/profile')
+export function deleteProfile(password, callback) {
+  API.delete('/user/profile', {
+    data: {
+      password: password
+    }
+  })
   .then(res => {
-    callback(res.data.success)
+    callback(false, res.data.success)
+  })
+  .catch(err => {
+    callback(true, err.response.data.error)
   })
 }
 

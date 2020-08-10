@@ -10,11 +10,16 @@ export default class DeleteAccountForm extends React.Component {
         this.handleCancel = this.handleCancel.bind(this)
     } 
 
-    handleDelete() {
-        deleteProfile(res => {
-            const token = new Token()
-            token.removeToken()
-            Router.push("/")
+    handleDelete(e) {
+        e.preventDefault()
+        deleteProfile(e.currentTarget.children[0].value, (err, res) => {
+            if (!err) {
+                const token = new Token()
+                token.removeToken()
+                Router.push("/")
+            } else {
+                alert(res.message)
+            }
         })
     }
 
@@ -26,14 +31,28 @@ export default class DeleteAccountForm extends React.Component {
         return (
             <div>
                 <h3>Patvirtinkite</h3>
-                <button className="delete-btn" onClick={this.handleDelete}>Ištrinti</button>
-                <button onClick={this.handleCancel}>Atšaukti</button>
+                <form onSubmit={this.handleDelete}>
+                    <input type="password" placeholder="Slaptažodis" required/><br/>
+                    <input className="delete-btn" type="submit" value="Ištrinti"/>
+                    <button onClick={this.handleCancel}>Atšaukti</button>
+                </form>
 
                 <style jsx>{`
+                    input[type=password] {
+                        float: left;
+                        width: 280px;
+                        padding: 10px;
+                        margin-bottom: 10px;
+                        border: none;
+                        border-radius: 15px;
+                        background: #e0eaeb;
+                        outline: none;
+                    }
+
                     button {
                         background: #9bbabf;
                         padding: 10px 30px 10px 30px;
-                        margin: 0px 10px 0px 0px;
+                        margin: 0px 0px 0px 10px;
                         color: #272b2e;
                         border-radius: 15px;
                         border: none;

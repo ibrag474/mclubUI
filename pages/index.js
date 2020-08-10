@@ -56,7 +56,7 @@ export default class Home extends React.Component {
             .linkToQuestionnaire {
               margin-top: 10px;
               background: #e6a39e;
-              width: 100%;
+              width: 99%;
               float: left;
               border-radius: 15px;
             }
