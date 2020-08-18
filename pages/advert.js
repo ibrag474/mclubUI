@@ -174,6 +174,7 @@ class Advert extends React.Component {
                     publisher: res.name,
                     phoneNumber: res.phone,
                     city: res.city,
+                    views: res.views,
                     with_postbox_price: res.with_postbox_price,
                     with_courier_price: res.with_courier_price,
                     with_post_price: res.with_post_price
@@ -208,7 +209,7 @@ class Advert extends React.Component {
                                 <div>
                                     <p className="title">{this.state.title}</p>
                                     <p className="price">{this.state.price} &euro;</p>
-                                    <p className="city">Miestas: {this.state.city}</p>
+                                    <p className="city">Miestas: {this.state.city} | Peržiūros: {this.state.views}</p>
                                 </div>
                                 <p style={{float: "left", width: "100%", fontSize: "23px", margin: "10px 0px 0px 0px"}}>Aprašymas</p>
                                 <p className="description">{this.state.description}</p>
