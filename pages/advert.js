@@ -151,7 +151,7 @@ class Advert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOpenCloseImgViewer = this.handleOpenCloseImgViewer.bind(this)
-        this.state = {title: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0, category_id: 0, uploadDate: ''}
+        this.state = {title: '', description: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0, category_id: 0, uploadDate: ''}
     }
 
     componentDidMount() {
@@ -190,7 +190,7 @@ class Advert extends React.Component {
     render() {
         return (
             <div>
-                <HeaderForPages key={0} title={this.state.title} />
+                <HeaderForPages title={this.state.title} description={this.state.description} />
                 {this.state.imageViewerDisplay ? <ImageViewer onClick={this.handleOpenCloseImgViewer} imgToShow={this.state.clickedImageIndex} images={this.state.images} /> : ''}
                 <div className="container">
                     <BreadcrumbNav advertCat={this.state.category_id} advertTitle={this.state.title}/>

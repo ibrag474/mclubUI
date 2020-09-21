@@ -107,7 +107,8 @@ class Register extends React.Component {
 
 export default () => {
     return <div>
-        <HeaderForPages title="Sukurti paskyrą"/>
+        <HeaderForPages title="Sukurti paskyrą" description="Užsiregistruokite Cravitus.lt. Paskyros pagalba
+        Jūs ne tik galėsite prekiauti savo dirbiniais, bet ir pirkti kitų kūrėjų dirbinius lengviau."/>
         <Register />
         <Footer/>
     </div>   

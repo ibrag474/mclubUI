@@ -140,6 +140,7 @@ export default class Menu extends React.Component {
                             <li><LogoutSvgIcon onClick={this.handleLogout} /></li>
                         </ul> :
                         <ul>
+                            <li><Link href="/apie"><a onClick={this.handleLinkClick} title="Apie Mus">Apie Mus</a></Link></li>
                             <li><Link href="/"><a onClick={this.handleLinkClick} title="Pagrindinis">Pagrindinis</a></Link></li>
                             <li><Link href="login"><a onClick={this.handleLinkClick} title="Prisijungti">Prisijungti</a></Link></li>
                             <li><Link href="login"><a onClick={this.handleLinkClick} className="addJob-action-btn">Įkelti darbą</a></Link></li>
