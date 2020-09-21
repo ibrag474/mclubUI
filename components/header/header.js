@@ -15,6 +15,10 @@ export class HeaderMin extends React.Component {
         if (this.state.title !== this.props.title) {
             this.setState({ title: this.props.title })
         }
+
+        if (this.state.description !== this.props.description) {
+            this.setState({description: this.props.description})
+        }
     }
 
     render() {
@@ -29,7 +33,7 @@ export class HeaderForPages extends HeaderMin {
     render() {
         return <div className="intro">
             <div className="container">
-                <Head title={this.state.title} />
+                <Head title={this.state.title} description={this.state.description} />
                 <Menu />
                 <h1>{this.state.title}</h1>
             </div>

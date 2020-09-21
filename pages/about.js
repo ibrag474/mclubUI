@@ -74,7 +74,7 @@ class About extends React.Component {
 
 export default () => {
     return <div>
-        <HeaderForPages title="Apie mus" description="Mes – tai Cravitus.lt kolektyvas. Jauni,
+        <HeaderForPages title="Apie Mus" description="Mes – tai Cravitus.lt kolektyvas. Jauni,
         perspektyvūs žmonės, kurie nori paskatinti unikalių daiktų prekybą Lietuvoje.
         Sužinokite apie mus daugiau!" />
         <About />

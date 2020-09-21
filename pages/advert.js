@@ -151,7 +151,7 @@ class Advert extends React.Component {
     constructor(props) {
         super(props)
         this.handleOpenCloseImgViewer = this.handleOpenCloseImgViewer.bind(this)
-        this.state = {title: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0, category_id: 0, uploadDate: ''}
+        this.state = {title: '', description: '', images: [], imageViewerDisplay: false, clickedImageIndex: 0, category_id: 0, uploadDate: ''}
     }
 
     componentDidMount() {
