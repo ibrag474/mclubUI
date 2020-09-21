@@ -2,7 +2,9 @@ const routes = module.exports = require('next-routes-with-locale')({ locale: 'lt
 
 routes
 .add('home', 'lt', '/', '/')
-.add('about', 'lt', 'apie')
+.add('about', 'lt', '/apie')
+.add('privacy', 'lt', '/privatumo_politika', '/privacy_policy')
+.add('terms', 'lt', '/naudojimosi_taisykles', '/terms_of_use')
 .add('login', 'lt', '/prisijungti', 'auth/login')
 .add('confirm_email', 'lt', '/patvirtinti_elpasta', 'auth/confirm')
 .add('forgot_password', 'lt', '/pamirsau_slaptazodi', 'auth/forgot-pswd')

@@ -5,7 +5,10 @@ import Menu from '../header/menu'
 export class HeaderMin extends React.Component {
     constructor(props) {
         super(props)
-        this.state = { title: this.props.title }
+        this.state = { 
+            title: this.props.title,
+            description: this.props.description
+        }
     }
 
     componentDidUpdate() {
@@ -16,7 +19,7 @@ export class HeaderMin extends React.Component {
 
     render() {
         return <div>
-            <Head title={this.state.title} />
+            <Head title={this.state.title} description={this.state.description} />
             <Menu />
         </div>
     }

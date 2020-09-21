@@ -98,7 +98,8 @@ class Search extends React.Component {
 export default () => {
     const router = useRouter();
     return <div>
-        <HeaderForPages title="Detali paieška" />
+        <HeaderForPages title="Detali paieška" description="Su detalios paieškos
+        įrankio pagalba, Jūs lengvai galite rasti sau tinkamą dirbinį pagal kriterijus ir raktažodžius." />
         <Search query={router.query} />
         <Footer />
     </div>

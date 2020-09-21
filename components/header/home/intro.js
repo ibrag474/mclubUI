@@ -24,7 +24,9 @@ export default class Intro extends React.Component {
             <div>
                 <div className="intro">
                     <div className="container">
-                        <HeaderMin title="Pagrindinis" />
+                        <HeaderMin title="Pagrindinis" description="Sveiki atvykę į Cravitus.lt! Čia rasite platų
+                        pasirinkimą įvairiausių rankdarbių ir kitų dirbinių. Nuo vėrinių, aksesuarų,
+                        iki drabužių ar net baldų."/>
                         <div className="intro-content-container">
                             <div className="callToActionDiv">
                                 <h1 className="introText">

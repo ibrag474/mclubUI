@@ -76,14 +76,14 @@ export class AdvertsList extends React.Component {
                 <style jsx>{`
                     .advert {
                         width: 100%;
-                        height: 56vw;
+                        height: 73vw;
                         margin: 20px 10px 10px 0px;
                     }
 
                     .advert-img-div {
                         position: relative;
                         width: 100%;
-                        height: 50vw;
+                        height: 67vw;
                         border-radius: 17px;
                         margin-bottom: 5px;
                     }
@@ -107,13 +107,13 @@ export class AdvertsList extends React.Component {
                     .title {
                         float: left;
                         margin-top: 5px;
-                        font-size: 22px; 
+                        font-size: 15px; 
                     }
 
                     .price {
                         float: right;
                         margin-top: 5px;
-                        font-size: 22px; 
+                        font-size: 15px; 
                     }
 
                     p {
@@ -123,12 +123,12 @@ export class AdvertsList extends React.Component {
                     @media only screen and (min-width: 768px) {
                         .advert {
                             width: 24%;
-                            max-height: 224px;
+                            max-height: 254px;
                             min-width: 240px;
                         }
 
                         img, .advert-img-div {
-                            max-height: 168px;
+                            max-height: 216px;
                         }
 
                         .title {
