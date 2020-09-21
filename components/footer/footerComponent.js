@@ -15,7 +15,7 @@ class Footer extends React.Component {
                     </div>
                     <div className="col-2">
                         <ul>
-                            <li><Link href="/apie"><a title="Apie Mus">Apie Mus</a></Link></li>
+                            <li><Link href="about"><a title="Apie Mus">Apie Mus</a></Link></li>
                             <li><Link href="/"><a title="Pagrindinis">Pagrindinis</a></Link></li>
                             <li><Link href="search"><a title="Detali paieška">Detali paieška</a></Link></li>
                         </ul>
